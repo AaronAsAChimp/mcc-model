@@ -8,6 +8,9 @@ The game axis is fixed at MAX_GAMES because the coin multiplier schedules
 (COIN_MULTIPLIERS_6/8) are traced as length-8 constants; callers must pad
 game id sequences to 8 with 0s. The player axis is dynamic since teams can
 be 4 or 5 players.
+
+The model predicts coins divided by COINS_SCALE, matching the training labels,
+so callers must multiply the output by COINS_SCALE to get scoreboard coins.
 """
 
 import json
@@ -81,6 +84,9 @@ def export(model: TeamPlacementPredictor, inputs: dict[str, torch.Tensor]) -> No
             "game_ids": {0: batch},
         },
         opset_version=18,
+        # Keep the artifact self-contained; a sidecar .data file would not be
+        # committed with the tracked model.onnx.
+        external_data=False,
     )
 
     onnx.checker.check_model(OUTPUT_PATH)
@@ -92,12 +98,12 @@ def verify(model: TeamPlacementPredictor, inputs: dict[str, torch.Tensor]) -> No
     extra = [inputs, make_inputs(batch_size=1), make_inputs(batch_size=2)]
 
     with torch.no_grad():
-        expected = [model(*case.values()).squeeze(-1).numpy() for case in extra]
+        expected = [model(*case.values()).numpy() for case in extra]
 
     session = ort.InferenceSession(OUTPUT_PATH, providers=["CPUExecutionProvider"])
 
     for case, want in zip(extra, expected):
-        got = session.run(["coins"], {name: tensor.numpy() for name, tensor in case.items()})[0].squeeze(-1)
+        got = session.run(["coins"], {name: tensor.numpy() for name, tensor in case.items()})[0]
         np.testing.assert_allclose(got, want, rtol=1e-4, atol=1e-6)
         print(f"batch {len(want)}: max error {np.abs(got - want).max():.2e}")
 

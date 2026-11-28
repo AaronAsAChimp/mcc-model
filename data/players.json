@@ -2047,20 +2047,6 @@
 		},
 		"uuid": "75144cf1514045b096387287dc53cd48"
 	},
-	"Hannahxxrose": {
-		"pandora": {
-			"events_won": 0,
-			"player_ranking": [
-				0.34375,
-				0.3125
-			],
-			"team_ranking": [
-				0.375,
-				0.375
-			],
-			"total_events": 2
-		}
-	},
 	"Heliodor": {
 		"pandora": {
 			"events_won": 3,
@@ -2107,18 +2093,6 @@
 			"lastupdate": "2026-10-25T16:23:55.189615+00:00"
 		},
 		"uuid": "015455598c144932b6a9cb0df192be18"
-	},
-	"Highkeyhateme": {
-		"pandora": {
-			"events_won": 0,
-			"player_ranking": [
-				0.28125
-			],
-			"team_ranking": [
-				0.5
-			],
-			"total_events": 1
-		}
 	},
 	"Hrry": {
 		"aliases": [
@@ -4090,6 +4064,22 @@
 		"uuid": "84555089add149b1a26d8021270a40f0"
 	},
 	"PhazeRay": {
+		"ign": "PhazeRay",
+		"island": {
+			"battlebox": {
+				"games": 9109,
+				"wins": 7133
+			},
+			"lastupdate": "2026-11-21T15:23:09.743625+00:00",
+			"skybattle": {
+				"games": 6573,
+				"wins": 2510
+			},
+			"tgttos": {
+				"games": 311,
+				"wins": 137
+			}
+		},
 		"pandora": {
 			"events_won": 1,
 			"player_ranking": [
@@ -4099,7 +4089,8 @@
 				0.75
 			],
 			"total_events": 1
-		}
+		},
+		"uuid": "76850c68589643abae2d4e2b1e957e9e"
 	},
 	"Piso": {
 		"aliases": [
@@ -6503,6 +6494,16 @@
 		"ign": "highkeyoli",
 		"island": {
 			"lastupdate": "2026-10-25T17:43:18.586902+00:00"
+		},
+		"pandora": {
+			"events_won": 0,
+			"player_ranking": [
+				0.28125
+			],
+			"team_ranking": [
+				0.5
+			],
+			"total_events": 1
 		},
 		"uuid": "bad1560ec4934ca5982a4c6997f243bc"
 	},

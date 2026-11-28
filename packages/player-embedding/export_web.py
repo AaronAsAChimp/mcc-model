@@ -45,8 +45,7 @@ def write_model(model: TeamPlacementPredictor) -> None:
 
 
 def write_player_features() -> None:
-    with PlayerDataFile(str(ROOT / "data" / "players.json")) as player_data:
-        dataset = PlayerDataset(EXTRACTS_FILENAME, CONFIG_FILENAME, date.today(), player_data)
+    dataset = PlayerDataset(EXTRACTS_FILENAME, CONFIG_FILENAME, date.today())
 
     with open(CONFIG_FILENAME, "r") as fd:
         config = json.load(fd)
@@ -75,7 +74,7 @@ def write_player_features() -> None:
     path = WEB_MODEL_DIR / "player-features.json"
 
     with open(path, "w") as fd:
-        json.dump(payload, fd, separators=(",", ":"))
+        json.dump(payload, fd, separators=(",", ":"), indent=4)
 
     print(f"Wrote {path} ({len(players)} players)")
 

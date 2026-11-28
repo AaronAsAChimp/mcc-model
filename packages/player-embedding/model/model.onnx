@@ -1,5 +1,5 @@
 
-pytorch2.12.0:ªÀ
+pytorch2.12.0:ÂÓ
 ›
 
 player_idsval_3node_Shape_3"Shape*
@@ -21,12 +21,12 @@ player_idsval_3node_Shape_3"Shape*
 »
 
 player_ids
-val_15eq_4	node_eq_4"EqualJ?
+val_22eq_4	node_eq_4"EqualJ?
 	namespace2: main.TeamPlacementPredictor/eq_4: aten.eq.ScalarJS
 pkg.torch.onnx.class_hierarchy1['main.TeamPlacementPredictor', 'aten.eq.Scalar']J†
 pkg.torch.onnx.fx_nodel%eq_4 : [num_users=1] = call_function[target=torch.ops.aten.eq.Scalar](args = (%player_ids, 0), kwargs = {})J*
 pkg.torch.onnx.name_scopes['', 'eq_4']JÁ
-pkg.torch.onnx.stack_trace¢File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 633, in forward
+pkg.torch.onnx.stack_trace¢File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 390, in forward
     unknown_mask = (player_ids == 0).unsqueeze(-1)
 ä
 eq_4
@@ -35,9 +35,38 @@ player_ids
 pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.unsqueeze.default']J
 pkg.torch.onnx.fx_nodet%unsqueeze : [num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%eq_4, -1), kwargs = {})J/
 pkg.torch.onnx.name_scopes['', 'unsqueeze']JÁ
-pkg.torch.onnx.stack_trace¢File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 633, in forward
+pkg.torch.onnx.stack_trace¢File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 390, in forward
     unknown_mask = (player_ids == 0).unsqueeze(-1)
-ú
+è
+team_features
+val_8selectnode_select"Gather*
+axis JB
+	namespace5: main.TeamPlacementPredictor/select: aten.select.intJT
+pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.select.int']J
+pkg.torch.onnx.fx_nodev%select : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%team_features, 2, 16), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'select']JÊ
+pkg.torch.onnx.stack_trace«File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 392, in forward
+    has_history = team_features[:, :, 16].unsqueeze(-1) > 0
+û
+select
+val_7unsqueeze_1node_unsqueeze_1"	UnsqueezeJN
+	namespaceA: main.TeamPlacementPredictor/unsqueeze_1: aten.unsqueeze.defaultJ[
+pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.unsqueeze.default']J’
+pkg.torch.onnx.fx_nodex%unsqueeze_1 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%select, -1), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'unsqueeze_1']JÊ
+pkg.torch.onnx.stack_trace«File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 392, in forward
+    has_history = team_features[:, :, 16].unsqueeze(-1) > 0
+ã
+unsqueeze_1
+scalar_tensor_defaultgtnode_gt"GreaterJ=
+	namespace0: main.TeamPlacementPredictor/gt: aten.gt.TensorJS
+pkg.torch.onnx.class_hierarchy1['main.TeamPlacementPredictor', 'aten.gt.Tensor']J›
+pkg.torch.onnx.fx_node€%gt : [num_users=1] = call_function[target=torch.ops.aten.gt.Tensor](args = (%unsqueeze_1, %scalar_tensor_default), kwargs = {})J(
+pkg.torch.onnx.name_scopes
+['', 'gt']JÊ
+pkg.torch.onnx.stack_trace«File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 392, in forward
+    has_history = team_features[:, :, 16].unsqueeze(-1) > 0
+ñ
 
 team_features
 player_encoder.0.weight
@@ -50,188 +79,292 @@ stash_type *
 	namespace²: main.TeamPlacementPredictor/player_encoder: torch.nn.modules.container.Sequential/player_encoder.0: torch.nn.modules.normalization.LayerNorm/layer_norm: aten.layer_norm.defaultJ²
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.normalization.LayerNorm', 'aten.layer_norm.default']Jà
 pkg.torch.onnx.fx_nodeÅ%layer_norm : [num_users=1] = call_function[target=torch.ops.aten.layer_norm.default](args = (%team_features, [29], %p_player_encoder_0_weight, %p_player_encoder_0_bias, 1e-05, False), kwargs = {})JV
-pkg.torch.onnx.name_scopes8['', 'player_encoder', 'player_encoder.0', 'layer_norm']J˜
-pkg.torch.onnx.stack_traceùFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 636, in forward
-    encoded = self.player_encoder(team_features)
+pkg.torch.onnx.name_scopes8['', 'player_encoder', 'player_encoder.0', 'layer_norm']J
+pkg.torch.onnx.stack_traceğFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 397, in forward
+    self.player_encoder(team_features),
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/normalization.py", line 228, in forward
     return F.layer_norm(
-Ñ	
+É	
 
 layer_norm
-val_10val_11node_MatMul_9"MatMulJ®
+val_11val_12node_MatMul_10"MatMulJ®
 	namespace : main.TeamPlacementPredictor/player_encoder: torch.nn.modules.container.Sequential/player_encoder.1: torch.nn.modules.linear.Linear/linear: aten.linear.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JÁ
 pkg.torch.onnx.fx_node¦%linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%layer_norm, %p_player_encoder_1_weight, %p_player_encoder_1_bias), kwargs = {})JR
-pkg.torch.onnx.name_scopes4['', 'player_encoder', 'player_encoder.1', 'linear']J«
-pkg.torch.onnx.stack_traceŒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 636, in forward
-    encoded = self.player_encoder(team_features)
+pkg.torch.onnx.name_scopes4['', 'player_encoder', 'player_encoder.1', 'linear']J¢
+pkg.torch.onnx.stack_traceƒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 397, in forward
+    self.player_encoder(team_features),
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
     return F.linear(input, self.weight, self.bias)
-×	
-val_11
+Î	
+val_12
 player_encoder.1.biaslinearnode_linear"AddJ®
 	namespace : main.TeamPlacementPredictor/player_encoder: torch.nn.modules.container.Sequential/player_encoder.1: torch.nn.modules.linear.Linear/linear: aten.linear.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JÁ
 pkg.torch.onnx.fx_node¦%linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%layer_norm, %p_player_encoder_1_weight, %p_player_encoder_1_bias), kwargs = {})JR
-pkg.torch.onnx.name_scopes4['', 'player_encoder', 'player_encoder.1', 'linear']J«
-pkg.torch.onnx.stack_traceŒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 636, in forward
-    encoded = self.player_encoder(team_features)
+pkg.torch.onnx.name_scopes4['', 'player_encoder', 'player_encoder.1', 'linear']J¢
+pkg.torch.onnx.stack_traceƒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 397, in forward
+    self.player_encoder(team_features),
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
     return F.linear(input, self.weight, self.bias)
-û
+ò
 linearrelu	node_relu"ReluJ¬
 	namespace: main.TeamPlacementPredictor/player_encoder: torch.nn.modules.container.Sequential/player_encoder.2: torch.nn.modules.activation.ReLU/relu: aten.relu.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jƒ
 pkg.torch.onnx.fx_nodei%relu : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear,), kwargs = {})JP
-pkg.torch.onnx.name_scopes2['', 'player_encoder', 'player_encoder.2', 'relu']J«
-pkg.torch.onnx.stack_traceŒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 636, in forward
-    encoded = self.player_encoder(team_features)
+pkg.torch.onnx.name_scopes2['', 'player_encoder', 'player_encoder.2', 'relu']J¢
+pkg.torch.onnx.stack_traceƒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 397, in forward
+    self.player_encoder(team_features),
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-Í	
+Ä	
 relu
-val_12val_13node_MatMul_11"MatMulJ°
+val_13val_14node_MatMul_12"MatMulJ°
 	namespace¢: main.TeamPlacementPredictor/player_encoder: torch.nn.modules.container.Sequential/player_encoder.4: torch.nn.modules.linear.Linear/linear_1: aten.linear.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J¾
 pkg.torch.onnx.fx_node£%linear_1 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%clone, %p_player_encoder_4_weight, %p_player_encoder_4_bias), kwargs = {})JT
-pkg.torch.onnx.name_scopes6['', 'player_encoder', 'player_encoder.4', 'linear_1']J«
-pkg.torch.onnx.stack_traceŒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 636, in forward
-    encoded = self.player_encoder(team_features)
+pkg.torch.onnx.name_scopes6['', 'player_encoder', 'player_encoder.4', 'linear_1']J¢
+pkg.torch.onnx.stack_traceƒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 397, in forward
+    self.player_encoder(team_features),
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
     return F.linear(input, self.weight, self.bias)
-Ü	
-val_13
+Ó	
+val_14
 player_encoder.4.biaslinear_1node_linear_1"AddJ°
 	namespace¢: main.TeamPlacementPredictor/player_encoder: torch.nn.modules.container.Sequential/player_encoder.4: torch.nn.modules.linear.Linear/linear_1: aten.linear.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J¾
 pkg.torch.onnx.fx_node£%linear_1 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%clone, %p_player_encoder_4_weight, %p_player_encoder_4_bias), kwargs = {})JT
-pkg.torch.onnx.name_scopes6['', 'player_encoder', 'player_encoder.4', 'linear_1']J«
-pkg.torch.onnx.stack_traceŒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 636, in forward
-    encoded = self.player_encoder(team_features)
+pkg.torch.onnx.name_scopes6['', 'player_encoder', 'player_encoder.4', 'linear_1']J¢
+pkg.torch.onnx.stack_traceƒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 397, in forward
+    self.player_encoder(team_features),
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
     return F.linear(input, self.weight, self.bias)
-‰	
+€	
 linear_1relu_1node_relu_1"ReluJ®
 	namespace : main.TeamPlacementPredictor/player_encoder: torch.nn.modules.container.Sequential/player_encoder.5: torch.nn.modules.activation.ReLU/relu_1: aten.relu.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
 pkg.torch.onnx.fx_nodem%relu_1 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_1,), kwargs = {})JR
-pkg.torch.onnx.name_scopes4['', 'player_encoder', 'player_encoder.5', 'relu_1']J«
-pkg.torch.onnx.stack_traceŒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 636, in forward
-    encoded = self.player_encoder(team_features)
+pkg.torch.onnx.name_scopes4['', 'player_encoder', 'player_encoder.5', 'relu_1']J¢
+pkg.torch.onnx.stack_traceƒFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 397, in forward
+    self.player_encoder(team_features),
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-
-	unsqueeze
-unknown_encoded
-relu_1where
+Ÿ
+team_features
+cold_start_encoder.0.weight
+cold_start_encoder.0.biaslayer_norm_1node_layer_norm_1"LayerNormalization*
+
+stash_type *
+epsilon¬Å'7 *
+axisÿÿÿÿÿÿÿÿÿ JÊ
+	namespace¼: main.TeamPlacementPredictor/cold_start_encoder: torch.nn.modules.container.Sequential/cold_start_encoder.0: torch.nn.modules.normalization.LayerNorm/layer_norm_1: aten.layer_norm.defaultJ²
+pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.normalization.LayerNorm', 'aten.layer_norm.default']Jê
+pkg.torch.onnx.fx_nodeÏ%layer_norm_1 : [num_users=1] = call_function[target=torch.ops.aten.layer_norm.default](args = (%team_features, [29], %p_cold_start_encoder_0_weight, %p_cold_start_encoder_0_bias, 1e-05, False), kwargs = {})J`
+pkg.torch.onnx.name_scopesB['', 'cold_start_encoder', 'cold_start_encoder.0', 'layer_norm_1']J“
+pkg.torch.onnx.stack_traceôFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 398, in forward
+    self.cold_start_encoder(team_features),
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/normalization.py", line 228, in forward
+    return F.layer_norm(
+ï	
+layer_norm_1
+val_17val_18node_MatMul_14"MatMulJ¸
+	namespaceª: main.TeamPlacementPredictor/cold_start_encoder: torch.nn.modules.container.Sequential/cold_start_encoder.1: torch.nn.modules.linear.Linear/linear_2: aten.linear.defaultJ¤
+pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JÍ
+pkg.torch.onnx.fx_node²%linear_2 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%layer_norm_1, %p_cold_start_encoder_1_weight, %p_cold_start_encoder_1_bias), kwargs = {})J\
+pkg.torch.onnx.name_scopes>['', 'cold_start_encoder', 'cold_start_encoder.1', 'linear_2']J¦
+pkg.torch.onnx.stack_trace‡File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 398, in forward
+    self.cold_start_encoder(team_features),
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+ú	
+val_18
+cold_start_encoder.1.biaslinear_2node_linear_2"AddJ¸
+	namespaceª: main.TeamPlacementPredictor/cold_start_encoder: torch.nn.modules.container.Sequential/cold_start_encoder.1: torch.nn.modules.linear.Linear/linear_2: aten.linear.defaultJ¤
+pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JÍ
+pkg.torch.onnx.fx_node²%linear_2 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%layer_norm_1, %p_cold_start_encoder_1_weight, %p_cold_start_encoder_1_bias), kwargs = {})J\
+pkg.torch.onnx.name_scopes>['', 'cold_start_encoder', 'cold_start_encoder.1', 'linear_2']J¦
+pkg.torch.onnx.stack_trace‡File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 398, in forward
+    self.cold_start_encoder(team_features),
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+”	
+linear_2relu_2node_relu_2"ReluJ¶
+	namespace¨: main.TeamPlacementPredictor/cold_start_encoder: torch.nn.modules.container.Sequential/cold_start_encoder.2: torch.nn.modules.activation.ReLU/relu_2: aten.relu.defaultJ¤
+pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
+pkg.torch.onnx.fx_nodem%relu_2 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_2,), kwargs = {})JZ
+pkg.torch.onnx.name_scopes<['', 'cold_start_encoder', 'cold_start_encoder.2', 'relu_2']J¦
+pkg.torch.onnx.stack_trace‡File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 398, in forward
+    self.cold_start_encoder(team_features),
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ã	
+relu_2
+val_19val_20node_MatMul_16"MatMulJ¸
+	namespaceª: main.TeamPlacementPredictor/cold_start_encoder: torch.nn.modules.container.Sequential/cold_start_encoder.3: torch.nn.modules.linear.Linear/linear_3: aten.linear.defaultJ¤
+pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JÇ
+pkg.torch.onnx.fx_node¬%linear_3 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%relu_2, %p_cold_start_encoder_3_weight, %p_cold_start_encoder_3_bias), kwargs = {})J\
+pkg.torch.onnx.name_scopes>['', 'cold_start_encoder', 'cold_start_encoder.3', 'linear_3']J¦
+pkg.torch.onnx.stack_trace‡File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 398, in forward
+    self.cold_start_encoder(team_features),
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+ô	
+val_20
+cold_start_encoder.3.biaslinear_3node_linear_3"AddJ¸
+	namespaceª: main.TeamPlacementPredictor/cold_start_encoder: torch.nn.modules.container.Sequential/cold_start_encoder.3: torch.nn.modules.linear.Linear/linear_3: aten.linear.defaultJ¤
+pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JÇ
+pkg.torch.onnx.fx_node¬%linear_3 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%relu_2, %p_cold_start_encoder_3_weight, %p_cold_start_encoder_3_bias), kwargs = {})J\
+pkg.torch.onnx.name_scopes>['', 'cold_start_encoder', 'cold_start_encoder.3', 'linear_3']J¦
+pkg.torch.onnx.stack_trace‡File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 398, in forward
+    self.cold_start_encoder(team_features),
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+”	
+linear_3relu_3node_relu_3"ReluJ¶
+	namespace¨: main.TeamPlacementPredictor/cold_start_encoder: torch.nn.modules.container.Sequential/cold_start_encoder.4: torch.nn.modules.activation.ReLU/relu_3: aten.relu.defaultJ¤
+pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
+pkg.torch.onnx.fx_nodem%relu_3 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_3,), kwargs = {})JZ
+pkg.torch.onnx.name_scopes<['', 'cold_start_encoder', 'cold_start_encoder.4', 'relu_3']J¦
+pkg.torch.onnx.stack_trace‡File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 398, in forward
+    self.cold_start_encoder(team_features),
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+²
+gt
+relu_1
+relu_3where
 node_where"WhereJA
 	namespace4: main.TeamPlacementPredictor/where: aten.where.selfJT
-pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.where.self']J¢
-pkg.torch.onnx.fx_node‡%where : [num_users=2] = call_function[target=torch.ops.aten.where.self](args = (%unsqueeze, %p_unknown_encoded, %relu_1), kwargs = {})J+
-pkg.torch.onnx.name_scopes['', 'where']JÕ
-pkg.torch.onnx.stack_trace¶File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 640, in forward
+pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.where.self']J
+pkg.torch.onnx.fx_nodeu%where : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%gt, %relu_1, %relu_3), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'where']J©
+pkg.torch.onnx.stack_traceŠFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 395, in forward
+    encoded = torch.where(
+‰
+	unsqueeze
+unknown_encoded
+wherewhere_1node_where_1"WhereJC
+	namespace6: main.TeamPlacementPredictor/where_1: aten.where.selfJT
+pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.where.self']J£
+pkg.torch.onnx.fx_nodeˆ%where_1 : [num_users=2] = call_function[target=torch.ops.aten.where.self](args = (%unsqueeze, %p_unknown_encoded, %where), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'where_1']JÕ
+pkg.torch.onnx.stack_trace¶File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 403, in forward
     encoded = torch.where(unknown_mask, self.unknown_encoded, encoded)
 –
-val_15
+val_22
 sym_size_int_10
-val_17arangenode_arange"RangeJF
+val_24arangenode_arange"RangeJF
 	namespace9: main.TeamPlacementPredictor/arange: aten.arange.defaultJX
 pkg.torch.onnx.class_hierarchy6['main.TeamPlacementPredictor', 'aten.arange.default']J¯
 pkg.torch.onnx.fx_node”%arange : [num_users=1] = call_function[target=torch.ops.aten.arange.default](args = (%sym_size_int_10,), kwargs = {device: cpu, pin_memory: False})J,
 pkg.torch.onnx.name_scopes['', 'arange']JÔ
-pkg.torch.onnx.stack_traceµFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 645, in forward
+pkg.torch.onnx.stack_traceµFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 408, in forward
     player_mask = torch.arange(max_players, device=device).unsqueeze(
 …
 arange
-val_18unsqueeze_1node_unsqueeze_1"	UnsqueezeJN
-	namespaceA: main.TeamPlacementPredictor/unsqueeze_1: aten.unsqueeze.defaultJ[
+val_25unsqueeze_2node_unsqueeze_2"	UnsqueezeJN
+	namespaceA: main.TeamPlacementPredictor/unsqueeze_2: aten.unsqueeze.defaultJ[
 pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.unsqueeze.default']J‘
-pkg.torch.onnx.fx_nodew%unsqueeze_1 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%arange, 0), kwargs = {})J1
-pkg.torch.onnx.name_scopes['', 'unsqueeze_1']JÔ
-pkg.torch.onnx.stack_traceµFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 645, in forward
+pkg.torch.onnx.fx_nodew%unsqueeze_2 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%arange, 0), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'unsqueeze_2']JÔ
+pkg.torch.onnx.stack_traceµFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 408, in forward
     player_mask = torch.arange(max_players, device=device).unsqueeze(
 ç
 
 team_sizes
-val_19unsqueeze_2node_unsqueeze_2"	UnsqueezeJN
-	namespaceA: main.TeamPlacementPredictor/unsqueeze_2: aten.unsqueeze.defaultJ[
+val_26unsqueeze_3node_unsqueeze_3"	UnsqueezeJN
+	namespaceA: main.TeamPlacementPredictor/unsqueeze_3: aten.unsqueeze.defaultJ[
 pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.unsqueeze.default']J•
-pkg.torch.onnx.fx_node{%unsqueeze_2 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%team_sizes, 1), kwargs = {})J1
-pkg.torch.onnx.name_scopes['', 'unsqueeze_2']J®
-pkg.torch.onnx.stack_traceFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 647, in forward
+pkg.torch.onnx.fx_node{%unsqueeze_3 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%team_sizes, 1), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'unsqueeze_3']J®
+pkg.torch.onnx.stack_traceFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 410, in forward
     ) < team_sizes.unsqueeze(1)
 Õ
-unsqueeze_1
-unsqueeze_2ltnode_lt"LessJ=
+unsqueeze_2
+unsqueeze_3ltnode_lt"LessJ=
 	namespace0: main.TeamPlacementPredictor/lt: aten.lt.TensorJS
 pkg.torch.onnx.class_hierarchy1['main.TeamPlacementPredictor', 'aten.lt.Tensor']J
-pkg.torch.onnx.fx_nodev%lt : [num_users=1] = call_function[target=torch.ops.aten.lt.Tensor](args = (%unsqueeze_1, %unsqueeze_2), kwargs = {})J(
+pkg.torch.onnx.fx_nodev%lt : [num_users=1] = call_function[target=torch.ops.aten.lt.Tensor](args = (%unsqueeze_2, %unsqueeze_3), kwargs = {})J(
 pkg.torch.onnx.name_scopes
 ['', 'lt']JÔ
-pkg.torch.onnx.stack_traceµFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 645, in forward
+pkg.torch.onnx.stack_traceµFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 408, in forward
     player_mask = torch.arange(max_players, device=device).unsqueeze(
 ë
 lt
-val_7unsqueeze_3node_unsqueeze_3"	UnsqueezeJN
-	namespaceA: main.TeamPlacementPredictor/unsqueeze_3: aten.unsqueeze.defaultJ[
+val_7unsqueeze_4node_unsqueeze_4"	UnsqueezeJN
+	namespaceA: main.TeamPlacementPredictor/unsqueeze_4: aten.unsqueeze.defaultJ[
 pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.unsqueeze.default']J
-pkg.torch.onnx.fx_nodet%unsqueeze_3 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%lt, -1), kwargs = {})J1
-pkg.torch.onnx.name_scopes['', 'unsqueeze_3']JÂ
-pkg.torch.onnx.stack_trace£File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 648, in forward
+pkg.torch.onnx.fx_nodet%unsqueeze_4 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%lt, -1), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'unsqueeze_4']JÂ
+pkg.torch.onnx.stack_trace£File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 411, in forward
     player_mask = player_mask.unsqueeze(-1).float()
 ü
-unsqueeze_3_to_copynode__to_copy"Cast*	
+unsqueeze_4_to_copynode__to_copy"Cast*	
 to JJ
 	namespace=: main.TeamPlacementPredictor/_to_copy: aten._to_copy.defaultJZ
 pkg.torch.onnx.class_hierarchy8['main.TeamPlacementPredictor', 'aten._to_copy.default']J¥
-pkg.torch.onnx.fx_nodeŠ%_to_copy : [num_users=2] = call_function[target=torch.ops.aten._to_copy.default](args = (%unsqueeze_3,), kwargs = {dtype: torch.float32})J.
+pkg.torch.onnx.fx_nodeŠ%_to_copy : [num_users=2] = call_function[target=torch.ops.aten._to_copy.default](args = (%unsqueeze_4,), kwargs = {dtype: torch.float32})J.
 pkg.torch.onnx.name_scopes['', '_to_copy']JÂ
-pkg.torch.onnx.stack_trace£File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 648, in forward
+pkg.torch.onnx.stack_trace£File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 411, in forward
     player_mask = player_mask.unsqueeze(-1).float()
-®
-where
-val_20val_21node_MatMul_19"MatMulJy
-	namespacel: main.TeamPlacementPredictor/player_attention: torch.nn.modules.linear.Linear/linear_2: aten.linear.defaultJz
-pkg.torch.onnx.class_hierarchyX['main.TeamPlacementPredictor', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J¾
-pkg.torch.onnx.fx_node£%linear_2 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%where, %p_player_attention_weight, %p_player_attention_bias), kwargs = {})JB
-pkg.torch.onnx.name_scopes$['', 'player_attention', 'linear_2']J€
-pkg.torch.onnx.stack_traceáFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 650, in forward
+²
+where_1
+val_27val_28node_MatMul_24"MatMulJy
+	namespacel: main.TeamPlacementPredictor/player_attention: torch.nn.modules.linear.Linear/linear_4: aten.linear.defaultJz
+pkg.torch.onnx.class_hierarchyX['main.TeamPlacementPredictor', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JÀ
+pkg.torch.onnx.fx_node¥%linear_4 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%where_1, %p_player_attention_weight, %p_player_attention_bias), kwargs = {})JB
+pkg.torch.onnx.name_scopes$['', 'player_attention', 'linear_4']J€
+pkg.torch.onnx.stack_traceáFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 413, in forward
     attn_logits = self.player_attention(encoded)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
     return F.linear(input, self.weight, self.bias)
-¼
-val_21
-player_attention.biaslinear_2node_linear_2"AddJy
-	namespacel: main.TeamPlacementPredictor/player_attention: torch.nn.modules.linear.Linear/linear_2: aten.linear.defaultJz
-pkg.torch.onnx.class_hierarchyX['main.TeamPlacementPredictor', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J¾
-pkg.torch.onnx.fx_node£%linear_2 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%where, %p_player_attention_weight, %p_player_attention_bias), kwargs = {})JB
-pkg.torch.onnx.name_scopes$['', 'player_attention', 'linear_2']J€
-pkg.torch.onnx.stack_traceáFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 650, in forward
+¾
+val_28
+player_attention.biaslinear_4node_linear_4"AddJy
+	namespacel: main.TeamPlacementPredictor/player_attention: torch.nn.modules.linear.Linear/linear_4: aten.linear.defaultJz
+pkg.torch.onnx.class_hierarchyX['main.TeamPlacementPredictor', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JÀ
+pkg.torch.onnx.fx_node¥%linear_4 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%where_1, %p_player_attention_weight, %p_player_attention_bias), kwargs = {})JB
+pkg.torch.onnx.name_scopes$['', 'player_attention', 'linear_4']J€
+pkg.torch.onnx.stack_traceáFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 413, in forward
     attn_logits = self.player_attention(encoded)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
     return F.linear(input, self.weight, self.bias)
 
-linear_2
+linear_4
 val_7squeezenode_squeeze"SqueezeJD
 	namespace7: main.TeamPlacementPredictor/squeeze: aten.squeeze.dimJU
 pkg.torch.onnx.class_hierarchy3['main.TeamPlacementPredictor', 'aten.squeeze.dim']JŠ
-pkg.torch.onnx.fx_nodep%squeeze : [num_users=1] = call_function[target=torch.ops.aten.squeeze.dim](args = (%linear_2, -1), kwargs = {})J-
+pkg.torch.onnx.fx_nodep%squeeze : [num_users=1] = call_function[target=torch.ops.aten.squeeze.dim](args = (%linear_4, -1), kwargs = {})J-
 pkg.torch.onnx.name_scopes['', 'squeeze']Jô
-pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 651, in forward
+pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 414, in forward
     attn_logits = attn_logits.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
 ‹
 _to_copy
@@ -240,7 +373,7 @@ team_sizes
 pkg.torch.onnx.class_hierarchy3['main.TeamPlacementPredictor', 'aten.squeeze.dim']JŒ
 pkg.torch.onnx.fx_noder%squeeze_1 : [num_users=1] = call_function[target=torch.ops.aten.squeeze.dim](args = (%_to_copy, -1), kwargs = {})J/
 pkg.torch.onnx.name_scopes['', 'squeeze_1']Jô
-pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 651, in forward
+pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 414, in forward
     attn_logits = attn_logits.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
 ±
 	squeeze_1
@@ -250,7 +383,7 @@ _to_copy_1node__to_copy_1"Cast*
 pkg.torch.onnx.class_hierarchy8['main.TeamPlacementPredictor', 'aten._to_copy.default']J¢
 pkg.torch.onnx.fx_node‡%_to_copy_1 : [num_users=1] = call_function[target=torch.ops.aten._to_copy.default](args = (%squeeze_1,), kwargs = {dtype: torch.bool})J0
 pkg.torch.onnx.name_scopes['', '_to_copy_1']Jô
-pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 651, in forward
+pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 414, in forward
     attn_logits = attn_logits.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
 £
 
@@ -259,17 +392,17 @@ _to_copy_1bitwise_notnode_bitwise_not"NotJP
 pkg.torch.onnx.class_hierarchy;['main.TeamPlacementPredictor', 'aten.bitwise_not.default']J•
 pkg.torch.onnx.fx_node{%bitwise_not : [num_users=1] = call_function[target=torch.ops.aten.bitwise_not.default](args = (%_to_copy_1,), kwargs = {})J1
 pkg.torch.onnx.name_scopes['', 'bitwise_not']Jô
-pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 651, in forward
+pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 414, in forward
     attn_logits = attn_logits.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
 Å
 bitwise_not
-val_23
+val_30
 squeezemasked_fillnode_masked_fill"WhereJO
 	namespaceB: main.TeamPlacementPredictor/masked_fill: aten.masked_fill.ScalarJ\
 pkg.torch.onnx.class_hierarchy:['main.TeamPlacementPredictor', 'aten.masked_fill.Scalar']J¥
 pkg.torch.onnx.fx_nodeŠ%masked_fill : [num_users=1] = call_function[target=torch.ops.aten.masked_fill.Scalar](args = (%squeeze, %bitwise_not, -inf), kwargs = {})J1
 pkg.torch.onnx.name_scopes['', 'masked_fill']Jô
-pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 651, in forward
+pkg.torch.onnx.stack_traceÕFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 414, in forward
     attn_logits = attn_logits.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
 ø
 masked_fillsoftmaxnode_softmax"Softmax*
@@ -278,37 +411,37 @@ _to_copy_1bitwise_notnode_bitwise_not"NotJP
 pkg.torch.onnx.class_hierarchy3['main.TeamPlacementPredictor', 'aten.softmax.int']J
 pkg.torch.onnx.fx_nodes%softmax : [num_users=1] = call_function[target=torch.ops.aten.softmax.int](args = (%masked_fill, -1), kwargs = {})J-
 pkg.torch.onnx.name_scopes['', 'softmax']JÖ
-pkg.torch.onnx.stack_trace·File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 652, in forward
+pkg.torch.onnx.stack_trace·File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 415, in forward
     player_attention = torch.softmax(attn_logits, dim=-1).unsqueeze(-1)
 ‰
 softmax
-val_7unsqueeze_4node_unsqueeze_4"	UnsqueezeJN
-	namespaceA: main.TeamPlacementPredictor/unsqueeze_4: aten.unsqueeze.defaultJ[
+val_7unsqueeze_5node_unsqueeze_5"	UnsqueezeJN
+	namespaceA: main.TeamPlacementPredictor/unsqueeze_5: aten.unsqueeze.defaultJ[
 pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.unsqueeze.default']J“
-pkg.torch.onnx.fx_nodey%unsqueeze_4 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%softmax, -1), kwargs = {})J1
-pkg.torch.onnx.name_scopes['', 'unsqueeze_4']JÖ
-pkg.torch.onnx.stack_trace·File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 652, in forward
+pkg.torch.onnx.fx_nodey%unsqueeze_5 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%softmax, -1), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'unsqueeze_5']JÖ
+pkg.torch.onnx.stack_trace·File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 415, in forward
     player_attention = torch.softmax(attn_logits, dim=-1).unsqueeze(-1)
-Ô
-where
-unsqueeze_4mul_45node_mul_45"MulJB
-	namespace5: main.TeamPlacementPredictor/mul_45: aten.mul.TensorJT
-pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.mul.Tensor']J
-pkg.torch.onnx.fx_nodeu%mul_45 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%where, %unsqueeze_4), kwargs = {})J,
-pkg.torch.onnx.name_scopes['', 'mul_45']JÉ
-pkg.torch.onnx.stack_traceªFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 653, in forward
+Ø
+where_1
+unsqueeze_5mul_70node_mul_70"MulJB
+	namespace5: main.TeamPlacementPredictor/mul_70: aten.mul.TensorJT
+pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.mul.Tensor']J‘
+pkg.torch.onnx.fx_nodew%mul_70 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%where_1, %unsqueeze_5), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'mul_70']JÉ
+pkg.torch.onnx.stack_traceªFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 416, in forward
     team_encoded = (encoded * player_attention).sum(dim=1)
 †
-mul_45
-val_19sum_1
+mul_70
+val_26sum_1
 node_sum_1"	ReduceSum*
 noop_with_empty_axes  *
 keepdims  JF
 	namespace9: main.TeamPlacementPredictor/sum_1: aten.sum.dim_IntListJY
 pkg.torch.onnx.class_hierarchy7['main.TeamPlacementPredictor', 'aten.sum.dim_IntList']J‹
-pkg.torch.onnx.fx_nodeq%sum_1 : [num_users=1] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%mul_45, [1]), kwargs = {})J+
+pkg.torch.onnx.fx_nodeq%sum_1 : [num_users=1] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%mul_70, [1]), kwargs = {})J+
 pkg.torch.onnx.name_scopes['', 'sum_1']JÉ
-pkg.torch.onnx.stack_traceªFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 653, in forward
+pkg.torch.onnx.stack_traceªFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 416, in forward
     team_encoded = (encoded * player_attention).sum(dim=1)
 Í
 player_embeddings.weight
@@ -319,50 +452,69 @@ player_ids	embeddingnode_embedding"Gather*
 pkg.torch.onnx.class_hierarchy^['main.TeamPlacementPredictor', 'torch.nn.modules.sparse.Embedding', 'aten.embedding.default']J®
 pkg.torch.onnx.fx_node“%embedding : [num_users=1] = call_function[target=torch.ops.aten.embedding.default](args = (%p_player_embeddings_weight, %player_ids), kwargs = {})JD
 pkg.torch.onnx.name_scopes&['', 'player_embeddings', 'embedding']Jö
-pkg.torch.onnx.stack_trace×File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 655, in forward
+pkg.torch.onnx.stack_trace×File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 418, in forward
     individual_player_embeds = self.player_embeddings(player_ids)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/sparse.py", line 189, in forward
     return F.embedding(
-ú
+‹
+gtbitwise_not_1node_bitwise_not_1"NotJR
+	namespaceE: main.TeamPlacementPredictor/bitwise_not_1: aten.bitwise_not.defaultJ]
+pkg.torch.onnx.class_hierarchy;['main.TeamPlacementPredictor', 'aten.bitwise_not.default']J‘
+pkg.torch.onnx.fx_nodew%bitwise_not_1 : [num_users=1] = call_function[target=torch.ops.aten.bitwise_not.default](args = (%gt_1,), kwargs = {})J3
+pkg.torch.onnx.name_scopes['', 'bitwise_not_1']Jà
+pkg.torch.onnx.stack_traceÁFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 424, in forward
+    unknown_mask | ~has_history, self.unknown_embedding, individual_player_embeds
+ 
 	unsqueeze
+bitwise_not_1
+bitwise_ornode_bitwise_or"OrJM
+	namespace@: main.TeamPlacementPredictor/bitwise_or: aten.bitwise_or.TensorJ[
+pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.bitwise_or.Tensor']J¡
+pkg.torch.onnx.fx_node†%bitwise_or : [num_users=1] = call_function[target=torch.ops.aten.bitwise_or.Tensor](args = (%unsqueeze, %bitwise_not_1), kwargs = {})J0
+pkg.torch.onnx.name_scopes['', 'bitwise_or']Jà
+pkg.torch.onnx.stack_traceÁFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 424, in forward
+    unknown_mask | ~has_history, self.unknown_embedding, individual_player_embeds
+ü
+
+bitwise_or
 unknown_embedding
-	embeddingwhere_1node_where_1"WhereJC
-	namespace6: main.TeamPlacementPredictor/where_1: aten.where.selfJT
-pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.where.self']J©
-pkg.torch.onnx.fx_node%where_1 : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%unsqueeze, %p_unknown_embedding, %embedding), kwargs = {})J-
-pkg.torch.onnx.name_scopes['', 'where_1']Jº
-pkg.torch.onnx.stack_trace›File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 656, in forward
+	embeddingwhere_2node_where_2"WhereJC
+	namespace6: main.TeamPlacementPredictor/where_2: aten.where.selfJT
+pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.where.self']Jª
+pkg.torch.onnx.fx_node%where_2 : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%bitwise_or, %p_unknown_embedding, %embedding), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'where_2']Jº
+pkg.torch.onnx.stack_trace›File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 423, in forward
     individual_player_embeds = torch.where(
 ş
-where_1
-_to_copymul_57node_mul_57"MulJB
-	namespace5: main.TeamPlacementPredictor/mul_57: aten.mul.TensorJT
+where_2
+_to_copymul_91node_mul_91"MulJB
+	namespace5: main.TeamPlacementPredictor/mul_91: aten.mul.TensorJT
 pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.mul.Tensor']J
-pkg.torch.onnx.fx_nodet%mul_57 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%where_1, %_to_copy), kwargs = {})J,
-pkg.torch.onnx.name_scopes['', 'mul_57']Jõ
-pkg.torch.onnx.stack_traceÖFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 659, in forward
+pkg.torch.onnx.fx_nodet%mul_91 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%where_2, %_to_copy), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'mul_91']Jõ
+pkg.torch.onnx.stack_traceÖFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 426, in forward
     team_embed = (individual_player_embeds * player_mask).sum(dim=1) / team_sizes.unsqueeze(1).float()
 ²
-mul_57
-val_19sum_2
+mul_91
+val_26sum_2
 node_sum_2"	ReduceSum*
 noop_with_empty_axes  *
 keepdims  JF
 	namespace9: main.TeamPlacementPredictor/sum_2: aten.sum.dim_IntListJY
 pkg.torch.onnx.class_hierarchy7['main.TeamPlacementPredictor', 'aten.sum.dim_IntList']J‹
-pkg.torch.onnx.fx_nodeq%sum_2 : [num_users=1] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%mul_57, [1]), kwargs = {})J+
+pkg.torch.onnx.fx_nodeq%sum_2 : [num_users=1] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%mul_91, [1]), kwargs = {})J+
 pkg.torch.onnx.name_scopes['', 'sum_2']Jõ
-pkg.torch.onnx.stack_traceÖFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 659, in forward
+pkg.torch.onnx.stack_traceÖFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 426, in forward
     team_embed = (individual_player_embeds * player_mask).sum(dim=1) / team_sizes.unsqueeze(1).float()
 ¹
-unsqueeze_2
+unsqueeze_3
 _to_copy_2node__to_copy_2"Cast*	
 to JL
 	namespace?: main.TeamPlacementPredictor/_to_copy_2: aten._to_copy.defaultJZ
 pkg.torch.onnx.class_hierarchy8['main.TeamPlacementPredictor', 'aten._to_copy.default']J§
-pkg.torch.onnx.fx_nodeŒ%_to_copy_2 : [num_users=1] = call_function[target=torch.ops.aten._to_copy.default](args = (%unsqueeze_5,), kwargs = {dtype: torch.float32})J0
+pkg.torch.onnx.fx_nodeŒ%_to_copy_2 : [num_users=1] = call_function[target=torch.ops.aten._to_copy.default](args = (%unsqueeze_7,), kwargs = {dtype: torch.float32})J0
 pkg.torch.onnx.name_scopes['', '_to_copy_2']Jõ
-pkg.torch.onnx.stack_traceÖFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 659, in forward
+pkg.torch.onnx.stack_traceÖFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 426, in forward
     team_embed = (individual_player_embeds * player_mask).sum(dim=1) / team_sizes.unsqueeze(1).float()
 ï
 sum_2
@@ -372,7 +524,7 @@ _to_copy_2divnode_div"DivJ?
 pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.div.Tensor']J‹
 pkg.torch.onnx.fx_nodeq%div : [num_users=1] = call_function[target=torch.ops.aten.div.Tensor](args = (%sum_2, %_to_copy_2), kwargs = {})J)
 pkg.torch.onnx.name_scopes['', 'div']Jõ
-pkg.torch.onnx.stack_traceÖFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 659, in forward
+pkg.torch.onnx.stack_traceÖFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 426, in forward
     team_embed = (individual_player_embeds * player_mask).sum(dim=1) / team_sizes.unsqueeze(1).float()
 Ç
 game_id_embedding.weight
@@ -382,28 +534,28 @@ _to_copy_2divnode_div"DivJ?
 pkg.torch.onnx.class_hierarchy^['main.TeamPlacementPredictor', 'torch.nn.modules.sparse.Embedding', 'aten.embedding.default']J±
 pkg.torch.onnx.fx_node–%embedding_1 : [num_users=1] = call_function[target=torch.ops.aten.embedding.default](args = (%p_game_id_embedding_weight, %game_ids, 0), kwargs = {})JF
 pkg.torch.onnx.name_scopes(['', 'game_id_embedding', 'embedding_1']Jç
-pkg.torch.onnx.stack_traceÈFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 661, in forward
+pkg.torch.onnx.stack_traceÈFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 428, in forward
     game_embeds = self.game_id_embedding(game_ids)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/sparse.py", line 189, in forward
     return F.embedding(
 º
 game_ids
-val_15val_26node_Equal_24"EqualJ=
+val_22val_33node_Equal_29"EqualJ=
 	namespace0: main.TeamPlacementPredictor/ne: aten.ne.ScalarJS
 pkg.torch.onnx.class_hierarchy1['main.TeamPlacementPredictor', 'aten.ne.Scalar']J‚
 pkg.torch.onnx.fx_nodeh%ne : [num_users=2] = call_function[target=torch.ops.aten.ne.Scalar](args = (%game_ids, 0), kwargs = {})J(
 pkg.torch.onnx.name_scopes
 ['', 'ne']JÄ
-pkg.torch.onnx.stack_trace¥File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 662, in forward
+pkg.torch.onnx.stack_trace¥File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 429, in forward
     game_mask = (game_ids != 0)  # (batch, max_games)
 ¤
-val_26nenode_ne"NotJ=
+val_33nenode_ne"NotJ=
 	namespace0: main.TeamPlacementPredictor/ne: aten.ne.ScalarJS
 pkg.torch.onnx.class_hierarchy1['main.TeamPlacementPredictor', 'aten.ne.Scalar']J‚
 pkg.torch.onnx.fx_nodeh%ne : [num_users=2] = call_function[target=torch.ops.aten.ne.Scalar](args = (%game_ids, 0), kwargs = {})J(
 pkg.torch.onnx.name_scopes
 ['', 'ne']JÄ
-pkg.torch.onnx.stack_trace¥File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 662, in forward
+pkg.torch.onnx.stack_trace¥File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 429, in forward
     game_mask = (game_ids != 0)  # (batch, max_games)
 ğ
 neconvert_element_type_default!node_convert_element_type_default"Cast*	
@@ -412,11 +564,11 @@ _to_copy_2divnode_div"DivJ?
 pkg.torch.onnx.class_hierarchyE['main.TeamPlacementPredictor', 'prims.convert_element_type.default']J»
 pkg.torch.onnx.fx_node %convert_element_type_default : [num_users=1] = call_function[target=torch.ops.prims.convert_element_type.default](args = (%ne,), kwargs = {dtype: torch.int64})JB
 pkg.torch.onnx.name_scopes$['', 'convert_element_type_default']J¿
-pkg.torch.onnx.stack_trace File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 666, in forward
+pkg.torch.onnx.stack_trace File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 433, in forward
     num_games = game_mask.sum(dim=1)  # (batch,)
 ©
 convert_element_type_default
-val_19sum_3
+val_26sum_3
 node_sum_3"	ReduceSum*
 noop_with_empty_axes  *
 keepdims  JF
@@ -424,36 +576,36 @@ node_sum_3"	ReduceSum*
 pkg.torch.onnx.class_hierarchy7['main.TeamPlacementPredictor', 'aten.sum.dim_IntList']J¢
 pkg.torch.onnx.fx_node‡%sum_3 : [num_users=1] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%convert_element_type_default, [1]), kwargs = {})J+
 pkg.torch.onnx.name_scopes['', 'sum_3']J¿
-pkg.torch.onnx.stack_trace File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 666, in forward
+pkg.torch.onnx.stack_trace File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 433, in forward
     num_games = game_mask.sum(dim=1)  # (batch,)
 ¿
 sum_3
-val_28eq_68
-node_eq_68"EqualJ@
-	namespace3: main.TeamPlacementPredictor/eq_68: aten.eq.ScalarJS
+val_35eq_96
+node_eq_96"EqualJ@
+	namespace3: main.TeamPlacementPredictor/eq_96: aten.eq.ScalarJS
 pkg.torch.onnx.class_hierarchy1['main.TeamPlacementPredictor', 'aten.eq.Scalar']J‚
-pkg.torch.onnx.fx_nodeh%eq_68 : [num_users=1] = call_function[target=torch.ops.aten.eq.Scalar](args = (%sum_3, 6), kwargs = {})J+
-pkg.torch.onnx.name_scopes['', 'eq_68']JÊ
-pkg.torch.onnx.stack_trace«File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 667, in forward
+pkg.torch.onnx.fx_nodeh%eq_96 : [num_users=1] = call_function[target=torch.ops.aten.eq.Scalar](args = (%sum_3, 6), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'eq_96']JÊ
+pkg.torch.onnx.stack_trace«File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 434, in forward
     is_6_game = (num_games == 6).unsqueeze(1)  # (batch, 1)
 ù
-eq_68
-val_19unsqueeze_6node_unsqueeze_6"	UnsqueezeJN
-	namespaceA: main.TeamPlacementPredictor/unsqueeze_6: aten.unsqueeze.defaultJ[
+eq_96
+val_26unsqueeze_8node_unsqueeze_8"	UnsqueezeJN
+	namespaceA: main.TeamPlacementPredictor/unsqueeze_8: aten.unsqueeze.defaultJ[
 pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.unsqueeze.default']J
-pkg.torch.onnx.fx_nodev%unsqueeze_6 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%eq_68, 1), kwargs = {})J1
-pkg.torch.onnx.name_scopes['', 'unsqueeze_6']JÊ
-pkg.torch.onnx.stack_trace«File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 667, in forward
+pkg.torch.onnx.fx_nodev%unsqueeze_8 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%eq_96, 1), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'unsqueeze_8']JÊ
+pkg.torch.onnx.stack_trace«File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 434, in forward
     is_6_game = (num_games == 6).unsqueeze(1)  # (batch, 1)
 ÷
-unsqueeze_6
+unsqueeze_8
 lifted_tensor_0
-lifted_tensor_1where_2node_where_2"WhereJC
-	namespace6: main.TeamPlacementPredictor/where_2: aten.where.selfJT
+lifted_tensor_1where_3node_where_3"WhereJC
+	namespace6: main.TeamPlacementPredictor/where_3: aten.where.selfJT
 pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.where.self']J±
-pkg.torch.onnx.fx_node–%where_2 : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%unsqueeze_6, %c_lifted_tensor_0, %c_lifted_tensor_1), kwargs = {})J-
-pkg.torch.onnx.name_scopes['', 'where_2']J©
-pkg.torch.onnx.stack_traceŠFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 668, in forward
+pkg.torch.onnx.fx_node–%where_3 : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%unsqueeze_8, %c_lifted_tensor_0, %c_lifted_tensor_1), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'where_3']J©
+pkg.torch.onnx.stack_traceŠFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 435, in forward
     weights = torch.where(
 “
 ne
@@ -463,69 +615,69 @@ _to_copy_3node__to_copy_3"Cast*
 pkg.torch.onnx.class_hierarchy8['main.TeamPlacementPredictor', 'aten._to_copy.default']J
 pkg.torch.onnx.fx_nodeƒ%_to_copy_3 : [num_users=1] = call_function[target=torch.ops.aten._to_copy.default](args = (%ne,), kwargs = {dtype: torch.float32})J0
 pkg.torch.onnx.name_scopes['', '_to_copy_3']Já
-pkg.torch.onnx.stack_traceÂFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 673, in forward
+pkg.torch.onnx.stack_traceÂFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 440, in forward
     weights = (weights * game_mask.float()).unsqueeze(-1)  # (batch, max_games, 1)
-î
-where_2
+ó
+where_3
 
-_to_copy_3mul_75node_mul_75"MulJB
-	namespace5: main.TeamPlacementPredictor/mul_75: aten.mul.TensorJT
-pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.mul.Tensor']J
-pkg.torch.onnx.fx_nodev%mul_75 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%where_2, %_to_copy_3), kwargs = {})J,
-pkg.torch.onnx.name_scopes['', 'mul_75']Já
-pkg.torch.onnx.stack_traceÂFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 673, in forward
+_to_copy_3mul_109node_mul_109"MulJC
+	namespace6: main.TeamPlacementPredictor/mul_109: aten.mul.TensorJT
+pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.mul.Tensor']J‘
+pkg.torch.onnx.fx_nodew%mul_109 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%where_3, %_to_copy_3), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'mul_109']Já
+pkg.torch.onnx.stack_traceÂFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 440, in forward
     weights = (weights * game_mask.float()).unsqueeze(-1)  # (batch, max_games, 1)
-’
-mul_75
-val_7unsqueeze_7node_unsqueeze_7"	UnsqueezeJN
-	namespaceA: main.TeamPlacementPredictor/unsqueeze_7: aten.unsqueeze.defaultJ[
-pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.unsqueeze.default']J’
-pkg.torch.onnx.fx_nodex%unsqueeze_7 : [num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%mul_75, -1), kwargs = {})J1
-pkg.torch.onnx.name_scopes['', 'unsqueeze_7']Já
-pkg.torch.onnx.stack_traceÂFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 673, in forward
+”
+mul_109
+val_7unsqueeze_9node_unsqueeze_9"	UnsqueezeJN
+	namespaceA: main.TeamPlacementPredictor/unsqueeze_9: aten.unsqueeze.defaultJ[
+pkg.torch.onnx.class_hierarchy9['main.TeamPlacementPredictor', 'aten.unsqueeze.default']J“
+pkg.torch.onnx.fx_nodey%unsqueeze_9 : [num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%mul_109, -1), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'unsqueeze_9']Já
+pkg.torch.onnx.stack_traceÂFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 440, in forward
     weights = (weights * game_mask.float()).unsqueeze(-1)  # (batch, max_games, 1)
-û
+€
 embedding_1
-unsqueeze_7mul_80node_mul_80"MulJB
-	namespace5: main.TeamPlacementPredictor/mul_80: aten.mul.TensorJT
-pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.mul.Tensor']J•
-pkg.torch.onnx.fx_node{%mul_80 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%embedding_1, %unsqueeze_7), kwargs = {})J,
-pkg.torch.onnx.name_scopes['', 'mul_80']Jä
-pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 675, in forward
+unsqueeze_9mul_114node_mul_114"MulJC
+	namespace6: main.TeamPlacementPredictor/mul_114: aten.mul.TensorJT
+pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.mul.Tensor']J–
+pkg.torch.onnx.fx_node|%mul_114 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%embedding_1, %unsqueeze_9), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'mul_114']Jä
+pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 442, in forward
     game_embed = (game_embeds * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1)
-¡
-mul_80
-val_19sum_4
+£
+mul_114
+val_26sum_4
 node_sum_4"	ReduceSum*
 noop_with_empty_axes  *
 keepdims  JF
 	namespace9: main.TeamPlacementPredictor/sum_4: aten.sum.dim_IntListJY
-pkg.torch.onnx.class_hierarchy7['main.TeamPlacementPredictor', 'aten.sum.dim_IntList']J‹
-pkg.torch.onnx.fx_nodeq%sum_4 : [num_users=1] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%mul_80, [1]), kwargs = {})J+
+pkg.torch.onnx.class_hierarchy7['main.TeamPlacementPredictor', 'aten.sum.dim_IntList']JŒ
+pkg.torch.onnx.fx_noder%sum_4 : [num_users=1] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%mul_114, [1]), kwargs = {})J+
 pkg.torch.onnx.name_scopes['', 'sum_4']Jä
-pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 675, in forward
+pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 442, in forward
     game_embed = (game_embeds * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1)
 «
-unsqueeze_7
-val_19sum_5
+unsqueeze_9
+val_26sum_5
 node_sum_5"	ReduceSum*
 noop_with_empty_axes  *
 keepdims  JF
 	namespace9: main.TeamPlacementPredictor/sum_5: aten.sum.dim_IntListJY
 pkg.torch.onnx.class_hierarchy7['main.TeamPlacementPredictor', 'aten.sum.dim_IntList']J
-pkg.torch.onnx.fx_nodev%sum_5 : [num_users=1] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%unsqueeze_7, [1]), kwargs = {})J+
+pkg.torch.onnx.fx_nodev%sum_5 : [num_users=1] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%unsqueeze_9, [1]), kwargs = {})J+
 pkg.torch.onnx.name_scopes['', 'sum_5']Jä
-pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 675, in forward
+pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 442, in forward
     game_embed = (game_embeds * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1)
-…
+‰
 sum_5
-scalar_tensor_defaultclamp
+scalar_tensor_default_2clamp
 node_clamp"MaxJC
 	namespace6: main.TeamPlacementPredictor/clamp: aten.clamp.TensorJV
-pkg.torch.onnx.class_hierarchy4['main.TeamPlacementPredictor', 'aten.clamp.Tensor']J›
-pkg.torch.onnx.fx_node€%clamp : [num_users=1] = call_function[target=torch.ops.aten.clamp.Tensor](args = (%sum_5, %scalar_tensor_default), kwargs = {})J+
+pkg.torch.onnx.class_hierarchy4['main.TeamPlacementPredictor', 'aten.clamp.Tensor']J
+pkg.torch.onnx.fx_node‚%clamp : [num_users=1] = call_function[target=torch.ops.aten.clamp.Tensor](args = (%sum_5, %scalar_tensor_default_2), kwargs = {})J+
 pkg.torch.onnx.name_scopes['', 'clamp']Jä
-pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 675, in forward
+pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 442, in forward
     game_embed = (game_embeds * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1)
 Ş
 sum_4
@@ -535,34 +687,34 @@ node_div_1"DivJA
 pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.div.Tensor']Jˆ
 pkg.torch.onnx.fx_noden%div_1 : [num_users=1] = call_function[target=torch.ops.aten.div.Tensor](args = (%sum_4, %clamp), kwargs = {})J+
 pkg.torch.onnx.name_scopes['', 'div_1']Jä
-pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 675, in forward
+pkg.torch.onnx.stack_traceÅFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 442, in forward
     game_embed = (game_embeds * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1)
 ¢
 
 div_1
 game_encoder.0.weight
-game_encoder.0.biaslinear_3node_linear_3"Gemm*
+game_encoder.0.biaslinear_5node_linear_5"Gemm*
 beta  €? *
 transB *
 alpha  €? *
 transA  J¬
-	namespace: main.TeamPlacementPredictor/game_encoder: torch.nn.modules.container.Sequential/game_encoder.0: torch.nn.modules.linear.Linear/linear_3: aten.linear.defaultJ¤
+	namespace: main.TeamPlacementPredictor/game_encoder: torch.nn.modules.container.Sequential/game_encoder.0: torch.nn.modules.linear.Linear/linear_5: aten.linear.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']Jº
-pkg.torch.onnx.fx_nodeŸ%linear_3 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%div_1, %p_game_encoder_0_weight, %p_game_encoder_0_bias), kwargs = {})JP
-pkg.torch.onnx.name_scopes2['', 'game_encoder', 'game_encoder.0', 'linear_3']J©
-pkg.torch.onnx.stack_traceŠFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 676, in forward
+pkg.torch.onnx.fx_nodeŸ%linear_5 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%div_1, %p_game_encoder_0_weight, %p_game_encoder_0_bias), kwargs = {})JP
+pkg.torch.onnx.name_scopes2['', 'game_encoder', 'game_encoder.0', 'linear_5']J©
+pkg.torch.onnx.stack_traceŠFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 443, in forward
     game_embed = self.game_encoder(game_embed)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
     return F.linear(input, self.weight, self.bias)
 ÿ
-linear_3relu_2node_relu_2"ReluJª
-	namespaceœ: main.TeamPlacementPredictor/game_encoder: torch.nn.modules.container.Sequential/game_encoder.1: torch.nn.modules.activation.ReLU/relu_2: aten.relu.defaultJ¤
+linear_5relu_4node_relu_4"ReluJª
+	namespaceœ: main.TeamPlacementPredictor/game_encoder: torch.nn.modules.container.Sequential/game_encoder.1: torch.nn.modules.activation.ReLU/relu_4: aten.relu.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
-pkg.torch.onnx.fx_nodem%relu_2 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_3,), kwargs = {})JN
-pkg.torch.onnx.name_scopes0['', 'game_encoder', 'game_encoder.1', 'relu_2']J©
-pkg.torch.onnx.stack_traceŠFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 676, in forward
+pkg.torch.onnx.fx_nodem%relu_4 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_5,), kwargs = {})JN
+pkg.torch.onnx.name_scopes0['', 'game_encoder', 'game_encoder.1', 'relu_4']J©
+pkg.torch.onnx.stack_traceŠFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 443, in forward
     game_embed = self.game_encoder(game_embed)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
@@ -571,100 +723,315 @@ node_div_1"DivJA
 ë
 div
 sum_1
-relu_2catnode_cat"Concat*
+relu_4catnode_cat"Concat*
 axis J@
 	namespace3: main.TeamPlacementPredictor/cat: aten.cat.defaultJU
 pkg.torch.onnx.class_hierarchy3['main.TeamPlacementPredictor', 'aten.cat.default']J“
-pkg.torch.onnx.fx_nodey%cat : [num_users=1] = call_function[target=torch.ops.aten.cat.default](args = ([%div, %sum_1, %relu_2], 1), kwargs = {})J)
+pkg.torch.onnx.fx_nodey%cat : [num_users=1] = call_function[target=torch.ops.aten.cat.default](args = ([%div, %sum_1, %relu_4], 1), kwargs = {})J)
 pkg.torch.onnx.name_scopes['', 'cat']JÖ
-pkg.torch.onnx.stack_trace·File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 678, in forward
+pkg.torch.onnx.stack_trace·File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 445, in forward
     combined = torch.cat([team_embed, team_encoded, game_embed], dim=1)
-‰
+‡
 
 cat
 predictor.0.weight
-predictor.0.biaslinear_4node_linear_4"Gemm*
+predictor.0.biaslinear_6node_linear_6"Gemm*
 beta  €? *
 transB *
 alpha  €? *
 transA  J¦
-	namespace˜: main.TeamPlacementPredictor/predictor: torch.nn.modules.container.Sequential/predictor.0: torch.nn.modules.linear.Linear/linear_4: aten.linear.defaultJ¤
+	namespace˜: main.TeamPlacementPredictor/predictor: torch.nn.modules.container.Sequential/predictor.0: torch.nn.modules.linear.Linear/linear_6: aten.linear.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J²
-pkg.torch.onnx.fx_node—%linear_4 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%cat, %p_predictor_0_weight, %p_predictor_0_bias), kwargs = {})JJ
-pkg.torch.onnx.name_scopes,['', 'predictor', 'predictor.0', 'linear_4']J¬
-pkg.torch.onnx.stack_traceFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 679, in forward
-    return self.predictor(combined) / COINS_SCALE
+pkg.torch.onnx.fx_node—%linear_6 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%cat, %p_predictor_0_weight, %p_predictor_0_bias), kwargs = {})JJ
+pkg.torch.onnx.name_scopes,['', 'predictor', 'predictor.0', 'linear_6']Jª
+pkg.torch.onnx.stack_trace‹File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 446, in forward
+    return self.predictor(combined).squeeze(-1)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
     return F.linear(input, self.weight, self.bias)
-ö
-linear_4relu_3node_relu_3"ReluJ¤
-	namespace–: main.TeamPlacementPredictor/predictor: torch.nn.modules.container.Sequential/predictor.1: torch.nn.modules.activation.ReLU/relu_3: aten.relu.defaultJ¤
+ô
+linear_6relu_5node_relu_5"ReluJ¤
+	namespace–: main.TeamPlacementPredictor/predictor: torch.nn.modules.container.Sequential/predictor.1: torch.nn.modules.activation.ReLU/relu_5: aten.relu.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
-pkg.torch.onnx.fx_nodem%relu_3 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_4,), kwargs = {})JH
-pkg.torch.onnx.name_scopes*['', 'predictor', 'predictor.1', 'relu_3']J¬
-pkg.torch.onnx.stack_traceFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 679, in forward
-    return self.predictor(combined) / COINS_SCALE
+pkg.torch.onnx.fx_nodem%relu_5 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_6,), kwargs = {})JH
+pkg.torch.onnx.name_scopes*['', 'predictor', 'predictor.1', 'relu_5']Jª
+pkg.torch.onnx.stack_trace‹File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 446, in forward
+    return self.predictor(combined).squeeze(-1)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-
+
 
-relu_3
+relu_5
 predictor.3.weight
-predictor.3.biaslinear_5node_linear_5"Gemm*
+predictor.3.biaslinear_7node_linear_7"Gemm*
 beta  €? *
 transB *
 alpha  €? *
 transA  J¦
-	namespace˜: main.TeamPlacementPredictor/predictor: torch.nn.modules.container.Sequential/predictor.3: torch.nn.modules.linear.Linear/linear_5: aten.linear.defaultJ¤
+	namespace˜: main.TeamPlacementPredictor/predictor: torch.nn.modules.container.Sequential/predictor.3: torch.nn.modules.linear.Linear/linear_7: aten.linear.defaultJ¤
 pkg.torch.onnx.class_hierarchy['main.TeamPlacementPredictor', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J¶
-pkg.torch.onnx.fx_node›%linear_5 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%clone_1, %p_predictor_3_weight, %p_predictor_3_bias), kwargs = {})JJ
-pkg.torch.onnx.name_scopes,['', 'predictor', 'predictor.3', 'linear_5']J¬
-pkg.torch.onnx.stack_traceFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 679, in forward
-    return self.predictor(combined) / COINS_SCALE
+pkg.torch.onnx.fx_node›%linear_7 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%clone_1, %p_predictor_3_weight, %p_predictor_3_bias), kwargs = {})JJ
+pkg.torch.onnx.name_scopes,['', 'predictor', 'predictor.3', 'linear_7']Jª
+pkg.torch.onnx.stack_trace‹File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 446, in forward
+    return self.predictor(combined).squeeze(-1)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 253, in forward
     input = module(input)
   File "/Users/aaronspaulding/Sites/playground/mcc-model/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
     return F.linear(input, self.weight, self.bias)
-å
-linear_5
-scalar_tensor_default_1coins
-node_div_2"DivJA
-	namespace4: main.TeamPlacementPredictor/div_2: aten.div.TensorJT
-pkg.torch.onnx.class_hierarchy2['main.TeamPlacementPredictor', 'aten.div.Tensor']J
-pkg.torch.onnx.fx_nodeƒ%div_2 : [num_users=1] = call_function[target=torch.ops.aten.div.Tensor](args = (%linear_5, %scalar_tensor_default_1), kwargs = {})J+
-pkg.torch.onnx.name_scopes['', 'div_2']JÀ
-pkg.torch.onnx.stack_trace¡File "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 679, in forward
-    return self.predictor(combined) / COINS_SCALE
-main_graph*IBunknown_embeddingJ0•»›@&3˜ÀÛ¶—@ƒÆ˜@\q˜Àôü˜À‡@!p˜@[:™@Å0š@mš@7„œÀ*WBunknown_encodedJ@‡‰G 6‹G˜ÓŒG4>ŒG{ö‹GÂğŒGáGigŒGXÛ‹Ge™eG ŒG2±‹G‚&G÷‰G¾ZŒG¯•‰G*^®Bplayer_embeddings.weightj
-locationmodel.onnx.dataj
-offset0j
-length20640p*!Bplayer_attention.biasJáä=*“Bplayer_encoder.0.weightJt±ï>6ÉVÀöwÓ@ˆO@}ï@x@™^@ç³8@h‰<@Ô@@³^@A@_@ÁÈ"=[, ¿1Ñ@›Ñ%A‡á¿G†£@-|À?ˆ5H@ı¥]@’šU@Æ–'@¥xÀö6;@%ì_@/}•?Óp_@×N\@*‘Bplayer_encoder.0.biasJtŞ\=Àê®CÀ¥y>@¥C@ñ"6@@BÀ9CÀ`@À¬gAÀÚBÀ.CÀt‰BÀ,B@Cé?@Ùì>@¥JBÀƒºB@Â°E@'¬AÀe%BÀGMCÀECÀƒ…CÀ¤;CÀÃAÀ7ACÀ”CÀrCÀrCÀ*ZHBplayer_encoder.1.biasj
-locationmodel.onnx.dataj
-offset20640j
-length288p*]Bplayer_encoder.4.biasJ@84@ê0@0<@Ö:@‚ñ7@,^3@Ñ6@'º:@™I7@² @õ.@}<@N_;@ã¨,@,õ0@6@*` Bgame_id_embedding.weightj
-locationmodel.onnx.dataj
-offset20928j
-length2944p*]  Bgame_encoder.0.weightj
-locationmodel.onnx.dataj
-offset23872j
-length4096p*œ Bgame_encoder.0.biasJ€" ´@IN°@o&@~u³@¡·@°@Â‡®@Ê2´@‚I¯@Ìê­@­Î²@X©¶@[.´@â1¸@7´@¿¸@Wí·@ÂÀ@òµ@Ç%­@6·¶@$£¯@Â˜°@D³@ÿ±@Ìsµ@2´@İü°@Å¨¯@çµ@„aµ@µñ°@*[@<Bpredictor.0.weightj
-locationmodel.onnx.dataj
-offset27968j
-length15360p*™@Bpredictor.0.biasJ€â°@Îó@œ	€–p€ø.+€ô“ ?¬n¾-]O€Õ.@áû
-@	(
-@,€LÀ@&K@Bİ€)Ö@¢J€Jg@x €ÃZ@Ç@Sİu×€rÑ@º6@¼ò?‚NV€£@²¯	@Øc@ªÍ@s†@÷û€Î,/€¬@ì§@šq@L?
-@-c@ƒ@·®@j‹@Ë@q
-@@)€€@ +Îü?‰ÇÜ?sŒP¼dæ@ıä@£ÿ-@r¡@±ñ‰®€Yğ€(r À8@	@/€õm@J¤@*@Bpredictor.3.weightJ€¥[U@`’V@ªV„¶µê:°#€©WÚ¼ĞóM¼)¶‰»ÿ1¼’óV@z[@:V@W€iÎW@G—S@ÌÍS<]_[@·‹ºœtZ@àZ<rïV@ÛüW@t¤—P'€èW@ãØR@4…ÒÛ˜¯#8W@«Y@á»V@Êó1@U@ğÅ™¼»[º7X@,MX@ç2U@&P@Û…X@¸¸P@ŞxS@æVV@]Q@›—U@×;8;Ë{X@|â±¼zU@rºş?TğÀ¼jªW@ÏV@‰;@zÅT@©€¯™Ôà<')<2VºÔ[@·V@L], h¡R@†X@*Bpredictor.3.biasJë–­@*7Blifted_tensor_0J   €?  À?   @   @   @  @@        *7Blifted_tensor_1J   €?  À?  À?   @   @   @   @  @@*NHBval_10j
-locationmodel.onnx.dataj
-offset43328j
-length8352p*NHBval_12j
-locationmodel.onnx.dataj
-offset51680j
-length4608p*Bval_15J        *Bval_17J       *PBval_20J@-®¶>uè³>àº>§bº>J °>T¾{>ó™u>	Z9?ÑğÂ=‰->€“¥>í¸>ğ‰>¬’>RüØ>Ÿ˜ó=*Bval_23J  €ÿ*Bscalar_tensor_defaultJ  €?*!Bscalar_tensor_default_1J ¸G*Bval_7Jÿÿÿÿÿÿÿÿ*Bval_18J        *Bval_19J       *Bval_28J       Zá
+Ñ
+linear_7
+val_7coinsnode_squeeze_2"SqueezeJF
+	namespace9: main.TeamPlacementPredictor/squeeze_2: aten.squeeze.dimJU
+pkg.torch.onnx.class_hierarchy3['main.TeamPlacementPredictor', 'aten.squeeze.dim']JŒ
+pkg.torch.onnx.fx_noder%squeeze_2 : [num_users=1] = call_function[target=torch.ops.aten.squeeze.dim](args = (%linear_7, -1), kwargs = {})J/
+pkg.torch.onnx.name_scopes['', 'squeeze_2']J¾
+pkg.torch.onnx.stack_traceŸFile "/Users/aaronspaulding/Sites/playground/mcc-model/packages/player-embedding/main.py", line 446, in forward
+    return self.predictor(combined).squeeze(-1)
+main_graph*IBunknown_embeddingJ0ÓÛ¾X€ø>Vãê>%¦¼";>ñš¸½Ë¾+"¾ M(½9bv=ş<P=@G–¼*WBunknown_encodedJ@+Œ<Ò1f>gD ?#½†c¾™d¢>.½4<œj“>Å¡Ğ>v­¾ÇW'?¯Mş>ékw>á&å<sNH>mÊ1>*Å¡®Bplayer_embeddings.weightJ ¡ÓÛ¾X€ø>Vãê>%¦¼";>ñš¸½Ë¾+"¾ M(½9bv=ş<P=@G–¼dî[¿ÒĞW¾L^¾Ø÷Ê?ÃÉ
+¿Õ9ó<pü¿dºõ¿¡u?‚#`>[”>¤Ow¿–‰>ªì…¾N¿„$!?–›	¿ì´ô>\•×¾wÏ¿S2ƒ»u”ø¿|E’¾&Z§¿ÚQ·<4>Ó@Ÿh©?R>’È ?ì1”¾péE>®^Æ?H#?,ô?9—z?ª¾Ùİ$=§p¿á,>nw:¿Ù)S?”S?Õ$¿âÕÀÌ·Ë>#J¾ÙJv¿O:Ó½íä?ÃO¾a¿M<‹?Ú¥z?KLO¿ò²%¿~ö>Ôo¾…Ö›¿ˆ¿¦şB¿º4¿¿£N¿âÔ>¸»õ¾ªV†¿…¿§®¿¾I³>¼Û~¿-,¿òÿ$¾Ô{>™ßš<ˆlã>@º=åq°¿‰m¿®…¿T-á>{JR?Ğµ¿Éÿ¿¾÷ÙN¿ğÕx?™êŒ¿œa¾>Pki?ù;U;BÀ]@o¾n—u>!Ø>`fÀ¦×ş¾ÜıÀüˆ¶¼Jå>HİŸ?Dwš?]ƒ—¿œ!û?‰œ“>_1o¿2l?;¹h¾szF>Ğ|ø¿Ş½Y?’¦?À>?Ç @«r6?-õ ?s7‘?eE¿xâÖ<²–¹?wAi¿L×´?»Ò„¿µË"¿#½#?®3Â¿É>8?›&¿ÁÆi¿å«¿Ô¢$¿X*¾Pu>`J¯>%|r¿íü\¿™y?¨!£>}¿÷
+6>Ë$¾ˆ>^½o4C?Ë¡G»¨š‘¿qÁ?f@È?
+*Î=ğ€?Ü[|?|} ¿Îƒ=×ğ¾8­¬¿Šà´?ß\ò>M™½µ@m¿Ô~¿¶‚ô?íxJ¿©C'>–1?}ßB¿F÷¾¢7¾nÓ½>vT?]ùÇ¾>7@İ<=7
+¿Çƒ´½±Ãæ<;ò?s¦~¿«À×¾xÿ·¾gİî>At·?~g™¿˜?7¿9)=ÎbÄ?‘X?ño¼—¿†2?.·…¿¿Jù¾ÌMó?l=?h·¿U¹÷¿Y2¿9¼@­ÈP?ª2¿ã>¿ÂÎ¿IŸL¿ı#ë>|¦>Ğ†
+Àä?w¿?b¿æ-Ú=K·„¿QÓN¿nôE?Ğ×¿á¾	eç¾¦’è=ÔÃĞ?ßPû¾úˆ{¾l	£¿2¿%Ao?¡¿¾|¸½æ>4y½ÕsÇ¾8Üª¾š¾Í#¾õeè¿Ùâ>Nùé¿ev?XjÍ¿BŠ?Y£
+¿£½¿†ˆ=¾p0À¿Õ¿=¯	ÀË <DêT½;Ğ+¾?¶“>~ß¿Ã¿<©¿Ò 6½kç¡?fÇË¿M¹¿Ë>Ì¿h¾İdğ?à=Š¿>Şª?5úR¾’î^?õï>¤½e¿Q¾å†“½PHú¾™òö>Ñê¾œš¿Y?òD”?%UØ=Å>†5?ƒòÂ>B¦e¾5 5?²:”>cgİ>•q¿?½¼Õ½¾¡ëÒ¿i5?	›ğ¿¸¸?80C:[ õ¿ÆO^¿Ù¶?ó×¾šÄT=Ï$¿[ë¾7ïÌ>kÀˆŸs¿©²^?öĞù½Hç÷>PÉ¿y)¾•'>¸K¾ÜÈ”¾±¤=® >Ùn¿¿ÇZ=©×^>åBx¿z7õ?÷ùR¾Óê,?Ûó~¿Ê£ì¿Š›^¹œ­¿1>l3ƒ?ê¾ùuÃ>B€[<S—?©?[.<¿¤‘>êlî?ò3}?Êì+¿ãi¿}ÿş=#Xš?eÜê¼#1¿ˆ“¿Fñ?0™•¿QEŸ?$‹?Ğ%??‹¿r/¿ %>ñK2¿b¾¾iœQÀ—[|¿5:?˜ô€¾Œ@nU·»Á[„?ÍYÔ¿ÙYƒ?,8¿Ì	¿ws)ÀÃG?Zy&½Š•>™úñ?TA¿öË>Â¡«¿Õoò>Ã@…F¿»?”í+¿I¾­™ÀG¾ÍÉÆ½)/À!‘¾„m ¿q$K>f$>¡¸§?s¦Ñ¿†8%¿h`y¿Ñ.)¾cE‘¿²˜G>~Ê?ş—>xÇ=áVÈ¿)ä¶?ñ§¾š«>İi#¾o}ˆ?¾W
+?è0^?¦³Û¿Íuµ¾ª0„>µï´?tÄ[¿È¿L?9sb?Š¦o½!n?í¿k—@?+«¾
+ë«¾Ğ@¿ãŸœ>êÍı?*ÒY>cıÜ?ÄòÀI*Ú¾^¢I?°àR¿T+¿›¶¾Ùpõ¿ék¿×ùJ¿€>A¿W¤¾íJê½#õ¾¦š„>(œ¿áÁü¾8†¾S#¾­Ä†?nå??p3?™÷?ÚsCÀh¿òÓ+½¨Ä+¿äò?ma<,`¿¿	"?–¼”?;ZE¿eR ¼úÈ¨¾|Õ ?V?ã×û¿ÏêK?cK?´Ãt>cq¿Ãn¾É¿†¼>«xO?³¶¾ ê.¿$Æİ?µu¾dµ>5­Œ¿®Šä¾Ò-¤¾hÁ©¼×§ ?¾ö„?†j¤>DÄ+¼Â	¹¾¥è©>¹©·LĞÂ>"™Ö»Ù
+?vÛ€>“‰¿}¢>‹½ğ>ö¨J½®G‡>cÀ/eŸ?-zâ;ò¡»¿õÙ¿i™ø½d~C? f?w”¿+Úf?;äŠ?8L¾Zôı½»„?á¹V¿®¯¿_ù¬?ÊG€¿­Âê>¾q©¿;?STğ¾Çô¨¾"Òk¿ú: ?Ÿ
+	¿ö¥?hù»Á—\¿O“¿ER>å½7? T…¿û‚¿F™¿øÉ·?Œ:ˆ?”œ?ÇN¿÷‘s?ŸS9¾„§N?¹–(¿¡ä­¿Zæ™¿¤¬ƒ?÷º >ZZ¾)şÕ?pÀ0=·¦½@9°>òª>åá!?O:æ>³ˆ&>†Âd>Tìm¿¤1«?yïJ?µà?»I?êy»8_D?D•Q¿9Cµ¾†¾ç@>Y¦¿}•[?íÒõ¾ÿd¯¾?cn¿¶¡a?1d£¿ÉMF>;Ğ¹¬ĞF>§ÿ%?ï+‹¿!—Î½HÀ>¬ò½é@BÚ¥¿›AŒ¿¿@<|Ë=ŞØ¦<¸Æ>U¢>y¿jb÷¼«y.?ÑD™=Ë7½~½ç½h¿*qî¿ÜÉÛ¿Ä„U?Ih>rš.??U?ÈÇ×¾¿	Æ¾¿N?yI˜?]<½·ï$?á¢W?‰”=<}Æ>XŠè½‰šS?²ı¾\µğ?ÙÄœ? §¹¾Zñû>^ †¾³š¾¹Ÿ¾™iT?¥d±?{A¿&ªµ>ç¹­¿ã?p"j>hŠ‡½£h>—“b?ò<ò?…µ}¿¥¿>dQ?6h¿Ï] ?½õ´>÷Ûƒ¿–å÷>Òq>`£>Ào¥d¿Ğñ?¤gÚ¿‹•ş¾òL>¨Ì«?VÇø;!°0ÀÔ)ö>²Ã¿ÒE…¿`¨HÀ2íÀØ„¬>T³Ğ>ı>Ce¿¾\â¿S°	>kÈc>Lãœ?ˆ±9?[#›?äÚµ>½Ç,¿õÚa¾Ì“í>«`‡?ì«-?/~7¾Ç@?3LÅ?Z´?•§?À^J?üH]?Î
+ş¿®Rª¿^­¿)}4?.½äƒ?A'I>ëqÓ¾¾¿YYĞ?r†¯¾WU>+ç¿­à)?Û§÷?d;Ÿ>Uo?#’¤¾bàr¾6=ù?a¾@ópR?"ğ@ˆ°©?­¦‰¿ù{ñ>h> [¿R*,>ß˜«¿Ã„d¾é®¿!×¾÷?há;¿ïkü¾ÿhİ>'}¥¿-ª½7”¿ˆ•L=•/)¾¾"?a«I½-W'¿(Q~=}ó—?*9¹?ä<õ>ÅZ?>¾Æ>|Ñ+¿ß6ˆ¿ÚÖ>>jO¾“¡‹>ü¤l>ş5²¿¬i3?Po?K‚…?3Bg¿4·JÀ~à¾Où‡¿Büƒ>Á°?³0?xG‹¿úŸ9>ÁU¿ş™³¿Ì¿H#?i»@ãŠ¾N…¹?n„‹¿ÜÀ3=£åî¿™Æ?¡tô=
+”…?PİºÅRÃ¿“‹Ş¾ÿ%>
+æo¿º¢À4›Ñ>ÑØ¿pø¾fc?
+­0=±Q¾‰VØ¾–û·¿(^ =4»?fã¼$?o~•>hQz?G±>îÃï?Í1¯½·-½•¤:¿¼@¿;cñ?›?@¹?(©?³òj>Í$Ö¿-N9¿å—Æ¿«¢l@†K¿³x?}·?‡‘?¦?
+?pY¢>wñò=õÆ¿¨A>¥¶•¿»°À%Z?l2"=ôÇë»­€½Jõè¾Ã S¿êÏ?Mpà?¤_3¿‚)p¾:;‹?çŞÄ¾7Ç•<UŸ[>ÛO¿}+ÀKŞ3¿V±:SÎ<Taú¾!ı(¿Cx$¿œU§¿5p¿ş¥Æ¾ºî½G’@%îõ½Ç×>0vö¿÷¸ï¾öšŸ?ÖÅ?£–¡¿W°E=“|/>™Í÷¾ÈW0?{˜ì?G
+Å>$ãç?´+@ÃY“¿åÜK¿·Ğ?ƒ¨¿>£,Ì>ÌÄ¿Í×†¿€k>Ğª>ƒ–3¾Îû.¾õ¬†¾H¿ğ¾ä\–>âq5¾½ÅI>–²?(Ô—¾¾‡°>+Z?êtv>Jœş>
+Q?+ï´>¸m?¾ì?Àäm;+ÜC?`7Ø¿Ÿ¿äMº=K9¾´o€?YàÉ¿¾8›?‡İ¦¿NßÎ>‹éÒ¿ñ‹¿üÌ@TÖ?¥¶•¾B×¼š€?Oo¨¿ÑÉ ?¿Z ¿ê[Ã¿kp¿Ou?wZ)?’İ>Ã…?±½¶ù—?’Wõ>BÔ‚?ö¿ÌK=¿Í]/?¬gó<Š?İ¿]ª=¿[ˆ¿Z©¨>kC›¿ül'À¤òm¿ ¿Ôğ??×ï™¿'Ø_¾on?y)±>8Vİ¾	“ì?D/S¿rı@^3L>´UE>˜Ã*<îK¿•’¹?Eã¿•ès>CÖ¿¦z|?pÀ<¦ÙW?³ã>ÜŞ?eœ?	78@I¡a?Z‹?  ?•CÕ>Í2:¿™ë¡?È“?² {?Ã=?ö?õ/N?ã\d¿Ì/?}?s3™¾^È;?PJ?§…?5n%¾å;®;d’?ÅĞ›¾½E¿sµ5?#¼Â¿…@?:…è>ˆ¹H¾cÕ¿®>6Á#¾è>T÷¾ùğ¾šæ¾ÎyÔ¾·¾½8Ğ‹?n0ºiël>’Z/?{Ù¾<yÙ?±˜Å>İşÜ>´]¾Fä-¿½68?UîÄ¾ÉŸ½?°<oët?Ç>M#ç¾ğ
+Ø½v7:¿\¬{>. 6¿¬"{?¤Ã¼D>>{¿˜†4¿„”“?Mˆ½é®b¿NÜ€:ÚÄh?Hc¾‘©3¿ƒ!B¿Zâ
+?2«”?*„¿RGe¿oÁ¿£""¿K® ?ë&?A,D¾ö¢¿~d¿şú?K±¿ûŸ?üèÔ¿ÿQ?R2Á¾–S?Î5m½ìÏ¾]z¿¯=¿ÖıÜ¾’®Z?Xl×½U·œ?oô³?Ñ]¶?ô§@ò'Ñ?ñÜá;…“½¾,/¢?‹Ù¾kµ¿io>ÀébÜ>ùŒ?¤<>EÌ+¿şÁÑ?§ í¾~?Ù"¿:8?ƒŞ:L ¾¾>ñ¿Tâm·“él¿İ„¾é;	¿ ûÒ=îcN?‚,v¿‘®À>ì6Å?2Â+?ŒBÁ½aŒí?¿¸¾¶š?6Àávß¾Áğ‰>ü^k?}±I¾´!|>Öã‚>GKë¾ÄÕ@¿n~Ä¿m?F«N?|)¶=ÙB…?=ıÌ¾5¬º?T±Ú?\²²>¥¯ï¾£åÁ¾03œ:Ë†>Eî?È}R>É[Y¿´¸®¿Ğ0¾	+?W!Ï;¼"_?õˆM?KU¿F¥¬¿úÈv¿\X¤¾á p½Ë½è=qã¾şŸ#¿4Á¾ä‡½7wà¾º'¨õ¾‚?Y´¿§­Ô¾¹À¿€{³?Üq¿µÑ>óÔ‹?ù¸¿7œ¸½¡l½š6?³¬y¿xŸ=¥\¾Jx2¿¢¸?Yí+¾âbö¿»¨Ç¾½ì§?)ŞR?>ÙI¾³¬?¥S6½>a[?QÌ ?”Œ!¿K½ü¸v?G™?;:ˆ?æ‡?ë×D?A¹@¿íºà½Öú?›r?¯$*?õı„?»Ü&¿£,<?Nx>áß–¿ª¾Ë¿Z0?/-Ø?Z¢&¾¿'¿b‚½7OÏ>á¿>­(E¿³uÎ¿ëÛ—>o?!U¿Kåá>dÁ†??pÉ>¨)?à¥¿i½.?Ê@SQ?ÿP?~4­¿"–·¾šK|¿AÈU?­I>2jB?ÉAÓ?Z#¿Ö>¥Ü¿;R¿{È@E¯ ?è¾š?zXî?Rëâ?;GE>ôà<‚ÙŸ>Ün¶?€Ÿ¾P¾5?6U?=ø=¢ï¸¼îµF¿èî‹?Öí=¨«ç?¹e™¸t7Ú¾	9¾¹VŞ¾?¾ÛÀD%™=0B??Ò>¿~,¾[U£?%÷Õ¿ez:>Ò!¿ÜÒ¾ªº	@y\¿zß>„F¾şò¨=¤¾ =wû;?z]‡=Ğ>M2±¿¡?bŠ
+¿h1?A¿ĞÂX?‘^¾`A¾½VÂ½¤R¿¨ÿÀö˜ ½~ÜÃ¿Êuš>OË8½ÒÛ“=uÇ½UëF¿ŞÏÉ=™k¿x*¿¿ÔæÏ¾' <õ#?´·?Ú>2ò>yĞk¾öÅ‰=Ã‘¿Ïª>‚»‰?#yÒ>éˆ¦¾ ]÷¿a	Á¾B‹T?ˆ}h?÷¹O>şçF¿ñ‘ ¾KºL?y>J¾Äêå½! >ÎE?è7
+?v/|?_Ë?ew³?õk¿ôv?S‰è?¶¿:ñ°C=¦eM?š|>f°A?u7@OÓ¼på¾@½‚?*G>YV¾Èc•>F½q>;¿·Ùs;2q‡?õ´Ò=µS>Rõ?gT?
+9+?·Íë¾Áİš?§jÅ¿÷O¿gïë?=b¿Ğ¿Š|¿<¿;#9?üîË¾ûŸ>#Œ)¿Á?z¼²¿U!¹>
+>8—Í¾pÃ¿²Óú¾6ĞÇ>|à¿­«å?•MR<æ¿Æ½ÿ+@?â-¾<¢…ê>!®¿WÔ=uw¾?ôg‚?ó?}®n=?0¬¿pm>¿üN¡?;è¾~?í0U¾yµ¾Óê–¾’›=İfm?X›Æ¿BP	=à{€¿îV?Rİ½»ô–?`…’¾è]¾5û?å’«?·)ı¿o]‹¿³å>Å%?½a›¾Š0¿r‘B¿?Lü¾‚nŒ¾ù4“½ÊmP?Û¢÷¾f.q¾Uá½@G{?kú{¾€?êæ¿½ZÓ?Œô)¿•½I?ëy¿êKŸ¾èï½ÿ>•¹ ¾PJ>ù>äóK?)‘Ì>rõ¿_k‰?f±>"F¦½Ñó¾‡o²?ˆÕ¿ôöA¿£ı”¿…³µ»F1?²£›?©)?«‹¿’½>•™+¿Zf-¾eO6¾f=‡¿:gØ?‘k²½9fÈ?‡Ôü>Î®^>‹‡?SÏKÀs”É¾úN-?+Éx¹MÅ?„]Ë?¾.ö¿EêÀ¾‡ëô¾å‚‹¿ÄTí? ã?àÉ?x‘f>º¢„¾şh‰¿[F?~ÚĞ=lgp?6?=Ş½™
+Ò¼gÛÖ?(ü`¿ø¿½¾µÈÀ?‹ŸĞ>tŞƒ¿÷0¿ì>¦u¿×WºL¼â&±?;¥3>Ş¿è¬Â¿Îgµ¾¼Å–>™’?Ô£?§¥¬?¹¾±°N¾xxç½‡V¾c:­¾ir‰¿_»Ç¿Yæ)¿cÕ ¿­¾gtºs0<?›ù\¿>Å†>¿ïB>
+_¾ˆ&¥¿_»?™ºŠ?Pû%<­|¿í)?hVL¿ú²¿4€V>&ˆ¿*·½7`>Êùä>nçp?#Ã<fœ§¿j6·¿#™­¾?½ã¼\Dë> 2i?Çx¼¾h#J@“]"¿[gß¿êÛ¿ŞÿZ8ŸÓÆ=4©¾Í¹2¿K‘¿‚âÛ>«ƒ€¾Ãb ?óº?ßæ\¿¾\N¿j^1?ïT®>>Ã=Äø˜¿É¥¾î1ğ>(”?Ax‡¿¯¾š¾Ÿ½>‘vï¾ùY=]¾C>u‘ƒ¾xÊy>ş¿;Öõ>q0>Rœ?=@¾ÔK?ÍåU¿©Ú¨¾ƒ¤=@ÌÜ¹>>!¿½.0{>vÙö¾ğĞ¾WÂ?$‘…¿ï<ö1…?8iŠ¿úÔt¿÷^2¿«[/¿äÎ€>Œ5¾!"ê>Àÿ ¿WnÅ>¢@¿ô~?‡/¾i‘‘?é)a8p·>]u˜?|µ=Â¾fH(ÀÀö=z÷„?aŸÌ¾§!ç½%öá¿ª’;½õG¿êV‹¿Ÿ{È=Õñ<?¬×?ìp?yt˜¿u5ª¿r•õ¼]WQ¾5õ”¿;B¾!Ÿ@™Mb¿²À_´§¾ß‡…¿œ…¤?C×¶>Tğ½8“>Y>¥ª¡>/Ë5?™~ë>°‡Œ>Ò³r¿&1¿]«J?(¶å¿&Úa¿1¸¿ùß™½ ?M*(?VØ£¿´f¿ğû@±Œ§>vf¿¬ê¿˜që¿]¶ ?@ã@ÊÙ?ÿF…¾9"—¿ e?@JÖ=<š‚¿bAo?|?>û~?X•=¸×¾½öô¾±Ûz¾íQ¼¿–œ¼ÈÃ¿'îã> Ñb¾I¾ıí‘=îÄ?¤€?€5 >É¡M¿éo¾Äå›¿Q½?2@:?#¸^¾³M€½ê¶¿ è†?vé¥=Ñé¼¾b?¾¨ˆ?PsÖ¾>,¬¾¹üç¾î—)¿zİA¿&)ë¾i à¿6ä[>;v?ùÑ:À´µa¿h@Í±>œÆ>©¿S?4[?Qx8¿*ºû>ó.¿*%»®:ä(ö>ŸHÀ¬§¿İÎ“¾¢?“Vœ¾sS=C×<Æº)@0†n>íè ?<Çº?Åã¹VÈÓ¾9[¿T‚´¾|¡¶?˜²¡¾½‘î¼›•m¿iş¾ü\Ó¿Âj>é÷?dì?ƒ!¾ oi¿!…>ább¿IÚ×?aq=µ¢™¿®ú¾³™Ë?ŠYÀã6Š?Èïï<€‰…>šï>r—¿¡Ø]?ŸA>Ër>ÍÛ¿ã\¾íã¿Ë¿?¦Œ*¿ŸïL?á?¿×_İ¿%é@¾’ä¿TÚ¾±•>Õf¾kv2¾.:è¾T‹n½VdŒ¾êæÇ¾.¹?¶?ö}
+¿]Ã¿™Û&¾âò>+ˆ?)ŠÀPõ/@*ÎR¿øs×?pC¿W1Ş>ƒ0…>¹Q=g¶Ã=ı Œ<üN¿°p7½Ó“'?‘MÀ:	¥½¨¤?Jäî>–sD?$…>°ßğ¾>*@ôtp?PÆI¾àşı¾Î ‚>£Ü³¾#6ƒ¾›¼
+?÷ï•?©`²¿ÍQ\?w7°½Q÷l¿ág5=Óß¿é	^?R«ô=±[¾ûb°¾º”>´¸ÀL k?‡”²¿p&=ô½>àT¾ÈÎ¾¨‚¿æDÓ?`œ±?±kÑ=Ö„>.İ>à>µï¾[T¾O2#À(“¿öy?¿zñâ>qóW¿·ˆ¢?í~À>4.Œ¿,>Ÿ»‚×d¾1†¿Ó
+¿"Š?š¶?*Õ’?‘-,¿!ÖŞ¿Â²û¾ÙÓË>ÅÊ@ (=@ˆ4ƒ¾üÙ¶=ji¾0ÖI¼Eo¿¸Z¿³òÈ¿~Ûc?REÀÅn+¿“ı?Ii?î°…?ÃD?¾¤Ï>Å:¿Dƒ¿yc¾?q–?±x«¿Ø·®¿#Èv>i`?µ™ì=Í€S¿ßÒ¾7Ö¿ÑG¿ X>ºŸÁ>Nüô=!8=v¢¾-E?î[?, ½ûĞ¿»:¢?u,E?N+¡> Àl9X>+<Å¿QCç¾‚£±¿R¸@…ˆ†?÷–?YÀO„?1 >mr>7a•>öL'?5??ü5Ó?@ÕÜ=[„Œ>U½±=ê)ä>’.?0ì&¿a¼}?%S·¾œQ?çÙ¾´†û>¢+Ò?éIù¿ªá>#Ç¨½XŸ¥¿ŞÍ?XFU¿~Áú>ßíI?‡ñ+?òñÂ<"‹V?¢-¾:Á@)b¤¿kåf=×N#¿WQ€¿Eû¾·@²•V?£›?gø‚¿"ä¿ñ`Ÿ¾Al®?uÖ©>}©?d5?hŒ ?%.Å?Gù7?-á¤?ôĞ2ÀÔ‡õ¾Ø>	?Ÿ}Å¿©Â$>ÜµH?xr¿‡b¿_ ä¾Æ?¶)¿Rf×=e->óÍâ¾¼+ƒ¾Æ‰÷¿™ÂÃ?U÷]?Ñvğ¿!ÖÌ?÷5²¾ßöƒ¿JZ¶¾gk¿âëû=­Ÿ$@„L¿K¬‹¼D-`¾°ÏÜ>Ó¥Mºwtº(ş@gA‰¿mÁ¿è3‘¿ëQe?C¿zÆû¿;¿<Xí6>ŒR(À{ª¿¿àcû¾*T?t:¿œ]=D:à¾,É>ZV
+@Áõ¿Ñƒø¿JG‘½ìÇÅ>(Û©¿IÉ?ä¼¾!$;l"+?àYî>Ï{>ø›²¾yƒO¿«ĞÕ¿÷ş¾¡~Æ?…MÃ>Pô7¿›z?DÕ>rù?KR›? @«2Ù¾o^V=#%v?eôt?è¬:[…¿V0>û¦É?´¿v“À¿»”è>ëoø>¢½µ<+”J¿ÜØ`¿³¢?p‰¸?7!r?¥¿ÎD7¿Gè¿–­À¾oØ»õp±¿.>ïã¿o *¿W@¤¾s–”¾‘©3¿xÁ9?5ß¾ÂÃ%?H?\À¿Sû•¾Jˆ¿\°©?P¾—Ùp?5">Eİ?éµ?U5?•óŠ?„¸‰?“EW>k
+$?¾¡Ô¿F‰¿²ç­¿&È§¾Ú%Ò¿'·_¿X2Û¼›:6¿]Ÿ< Bƒ¿•¡˜?2ı?ƒà¶¾ˆ#½àö¸Pe‚?àëÎ?·q½¿Œ'µ½èH ¿ãzZ½äy¥¿yÙ‹>~è?ÏGf¿’¿¼Ì?`Ê4?1»Y?ù‹¥½W“S¿&!‚¿ 3Š¿ç®€¿¡v¿3¥‰>J¼ >­ÀSÉ›¾vj‘?N·¡¾1I¿ªÄ¿j?œ#½>Öˆ¿§v‰¾óê¾4ó<‰hq?Ãa»¿'ˆ>°t¼c¾>ô8¿ßÑ>T¸	>şÂÑ?³IÀ°·½ø›$>ysè?œ¤?Äâ?íƒ¾ùal¿6÷_¿Ñÿ½¿v÷¤=·N¨¾‹Ï‰?{„?Œ?uk<~ßºl™¾]!Ã¿3ŒÏ¾àO?ï©@iíA¾h¾Œ½Û¾Ù¿zr½¼A=t©Š?"³¹¿h¡*?ˆyä¾ÛÀâ£q¾ $a¾°5–¼±bi>/W?G)–?ÕVŠ¾i2Ö?O.?ˆu¿i{Ê<	4¿òÙ¾Y"1?Ä ÀÕÜÒ¿s¬£¿å(,¿CsŠ¾¹6v¾4:>˜:‡½æ”…>üõ=èS	@nZå?Ş¿Hß=¯á7>2…/?X¹o¿°	[?	†¿%'?F^“?œï¾ö ?Şm:¸2×¤¿Í!!?"I?"<Y=—â?2î??h¥A¾ªŠõ¿ä~‡? (U¸_a=¶É¦>Ø±¾Ó«Ï?œK¼½ †#¿Çs?L(é¿ë®¿–\‹<it9¾0y²½!Í¾Š§¿¥^i?-ıu?5\¿²“¨¿iİ?Êáó<h˜¿}Ş>Ëá:©‡¿?½î®½ÔX¿l¸>=„—ºzÈÜ¹üä=Y?Ò·l@z?fß¬ºŒ(¾1_•¾àªh¿>şˆ¾Ãb?f£â¿=3¿`ö>œ¦K?*›?úœ>ĞüÈ¾§ªF?Ã)Q?÷@°?tœv¿£z?V¥q=†¤¿‡oí¾9à'¿lh¿3 	=v_ö>—_Ï¿™Ğ>X“>Y=¿Ãsë?¶n?´¼NãÏ9Œe=4¿‰´¿ñd>@QÏ>) ¦:mhû>°‘?#TÑ¿CÉ¿ë¦‚=ò¶?ÿÜç¹&‰(?ç–$¾{W˜>H”¿X¿³ˆV¿÷v>½Cv¾¤`¤¾lƒ:ş¿ôñ“½…~’?±a†¿]Z?ã„?ÜOw?âíİ¾zÕ ¾Yš¿È0ºl9ª?^u?š:—ºFı†¼±I-?ÁN¾ŠL ??=?J8*¿G¯‚¿vÃŞ¿ˆ­M=•fš¿V©Ô:Í[¾·ôÑ?èÖ>\ç¾•ïé>¸4¿<L[?˜|›¿¶6‚¼mó?Ë«O>#yo>‰í;½n9>S`º>A¿¨d'¿Š |?–Ê>q(¿ùæÖ¿Kİù?!¾=­?`®>ä§à¿/¢_?–ô?f½¾ì‹>à°i¿ ì
+¾t^¿wq>µ
+¿T;¿J¼g¾`Ë…¿Í±¿Ò¦‡¿°Es?¢#¿-¤½¾ñÕ¾y:~¾îÕ€¿,E¬=I¿Ñ>zT?¡H?’=­=" ´¿/V™?#Ó‚?F ¿]HO>¨›=u—>Šû¢¾+n²¿ÇÉÀ?ÓÓ?ôI¹=Rˆ&?U=>9QŞ>
+4V¿?‹ÊF¾§Î9¾±`
+@zÊï¾ÉÂÀí
+¾]ƒ¾H€”¿ÈP?3J‰>Ëí,¿úÎ³¾S<¿šŒ?¿¦B?f&£¿¼}¾Æ©”=
+¾ä‹¾>Éºı¾­£Ö=}Î½ª¨Ã?¬äV?µÿ?4ü¢?7u{¾ã˜7?nM%?b5>¶ÅÒ¾ë”Ù<•R>
+_&¾Õ«;¾ßÄ¬¾±ßF¾e38¾y‰Ÿ>v!û¾1ê·¿±ïœ>bR€¾+Ô?Ä™€>öe¿!‘÷¾Š&º¿ÆJ<:ë@¾]×¿…ëc?†ƒz¾Qê¿ãLS¿Ú8Œ»/‰M?ŠÈ>3s²¿ Å£>·]¼ br?ióo¿@Ú³?Bu’>ˆf¿–Jo¿T+[?•8?5@¤åG=
+f¯¾ÚCI?‘šÚ¾ã+h?;‘¾ğğX>«¿w¿¼V€¾¬Ò?T@¾µsµ¾4F=­Öâ>ú°¿½¶ ¾58?v±?$BÀ?ˆ¥Á¾›Ï¾Gğ¾ñ¾¿8?Ï¥á>şX!¿hR@$º¸?Û¿Gmw?ƒ­v?ºvş½ö·„>Ã1¡?+w¿$Ÿ²¿Dz?Q^j?Ù¿ôç7?¤{T=?Ğ¾}j?íù¿‰`q½í÷?Ò&,=œ½?†’ò¿»	¦¿ê|¾ó)¿ SÙ¿Bl¨¿2{¼?ü'¿¢j'»ü;Ù¸¤?–ÄÕ¾-„²>b>¬Z¾?°æK?ìx@Ë¡I¿Vt½3Ã;k»?ËŸ>Y<?œ?wY<ÓÓ¾SÎ?¡ÑP¾{De?ù>ŠÌ?Û?«n9?õ€-¿ó~Í¿ù<oßZ¿ÃŠ?8Ÿ±>Æk?Çd¿'g>’\m>¢?ø>Ê¾eƒ¦¿hå”¿°Ô”¿0å×¾l«¾Şü?Aç]¿30?¾:Ç¾)A?šî‘>8ı‹¿]O}½Çˆ=?‘ĞP½@8> ì²=À0S¿¾†d?;h…?l“ã;TĞÌ>çø:O
+?@f¿*à¿b¬ç¾”Ä¶¿iÉ<XJ?+ı@ı ³¾D†Ó?âö­>u1?B+K¿îÒ6¾Q£?ªaÉ<B8¿àÕÕ¾ÄŞ¿pŸ‹?›jO¾½’×?9Ê¿óÈ¿’YB¾êÄC?!*¿F–o¾§0>‡î@>[‰æ>¦Æƒ½XÇa¿¶ƒü¾„ôˆ¿Ì6æºštÅ¾L£¿Ú"?iÉ8>­ Z?)NŞ¾ÃÆ…¿C?ªf?ôí<¾$Û&¿—À?—ÁÚ>IÆ|¿0øj¾¯?‰¿Œ™i¿«#˜>I?Û&%?E?¯/?ğ»¿Çf?n¸W?o
+$¿tö½¤ßæ>†°Å¼!–?÷T[¿b‰ù>¿	ø¾z‚¿W
+¥=÷½Ğ¿	Æ?éÜ¿9ãe¾ƒÙˆ¿Ê{¿¾P‡¿Ò‚?"aÜ¿eÁ?ùˆz¿Èïä¿`†?W¿E`ˆ?0 ?À ş?ä?	`µ¿;>?_C†>¿[R¾¡+[¿>£)?ËÂ¿2Ëö¿?ƒP?3ş?ûÚ>æL?&Ìò?kÌ?Xú~¿ û›¿È“é>Pk"?**n¾VÉÎ¿Î`Á?Í!¿"ÑÙ>µ8½ióq?XŸ;>$L¡?:¿@U¿1“¿¢¨?õY’¿§9¿m·?—¤B?]DË¾rïŸ¾ù,h¿ô.Ï>Ÿ=?s^¿ínĞ¾S¿”L?’Ü¾H·?iÔ¿,Š¾ZÜ¾óAÒ?c·?d–?ê*Ñ?ÌrÖ¿b‘n>|Åu?Nİ?n"?xwï¾Hİ?+#ï¾ú¸•>Áğ?á ³¿‡B?(-¾3ëÏ¿ıƒ¾=R-e< m{?îi¦?uÁò>‡lØ?ô¼¾Ø‹n?#F=Ò=Çã>â’¾ÃéI?xáƒ;û|Š?¢ûm?,¿™Ğ˜¿p„?º*r?VDK?ñlj>‡Â°?Ó‘—?~³>Å•?ñ¡¾)¤<_PU?OPê¾8…Ã?à@wå”?cE!>
+®X>Hßd>N8©¿ëG?³ê¹<]G¼?ıL¿8¡Ñ¾~Á¿Â‰¿Ò«¾Øs¾.Ô¿0-¿ÜÓ>şDh?ÖWù>‹\˜?wM‚=r?+Xß=«`@ºêÇ…¿b™Ğ¾É‰®¿8Sœ?&«ò½DÃ‚¿Â¼t¾ƒ—S>$–«<f~&¿JS>Ÿ†c¿o “>½îá=‘Á¼¿|<,>ô'‘¿Ÿq¿}È÷¿<E?1¹c¿ÔW@=Ú8›½é½¨<B
+?šêæ=}¥İ¾kÊÉ>•-Z¾ZZ9¿³*	¿Âš ¿Q¿bÖã¾l…@°!x?{ñª¿ÜıÕ¿’§)>:T¿µa¿ègl½•G›¿/}7?X$§=xóß½VÃ>²¦Í¾UBg>\İq>ˆn/¾±Ü°¾{Ò‚¿)È>Ğ<?9>;h‘>5—¾v!–½&Bş?>:¿ÂK?5Z2¾«#†?È¡=|¡ğ¾şÓ>tv¾8K?„)¿N·¿àhh¿^àâ;\Ä>üR1¿y¿ã£¿Á@·¾Å/À¾ŸI¾mö¸>~ªÂ¿„ù’¿Q·Y¿Å’%¾Vİ«>ƒÚƒ¿¾€?ıÕ©>Eñë>V©>…\]>buÂ?±S‚¿»?âÔá>GD$¿A$š?•Ò6¿§˜ƒ?î¶¾B¦?D‡¶¿Ÿ¼„?(B)@v??…(†¿zİ¯>D–<¿¬¹> 9X¿0å¬?‰l¢?Z{¿`Š¾`^€¿iŞ@¿z'¿tÀœ$¿^æ?“¿Á?!?Õ@ãK¾Ü?±e¾1û@?øu¬>üØ.¿1¿Û½½7ò?v=»_=ÜåÕ¿b‚eºíÂ?jÊß>G<‡¿ìú?/ø¸?(eÀ=<Û†¾ËX–>|ç–?¦Ñ¾Ws€¿V´£½l­Y?;?=vq¾›x9=Æt?»Óä¿¿¬,?„	¾E´`>¾ÈÔ¾ÀCı¾_y“?-Œá>•Òš¾½–7¿è­?˜¨Q¿ÿ…¿?/¾µ¿¥>:ª-? M¾¾†?ï­>LÇ=×õ¥?JNn¿Ä]ç¾¼ ¬>”¼|Êx¼Z•;?vC­¾©ÓA? ®9æ‡?˜Ôç?¡´Ñ?ÔaZ¿­‰£¿d: ?nÊNºƒá#¿ÆÏ¿?Éî€¾à2
+@k}?l?>Uà+?¨ß¼U«>d‡¼¸j¿ÿA"¼Bö8¿-Š¾;q';'«=	?J1¿2í»>³X?]ú>{Û¾¿ıC?H™?#Æœ9P‡ú¿ª²£¿¬ë{¿m‘™?öŞ?šUè?¡µ?Êé1>Y½¿¥:?#—?0Ë(¿ï@•¥?Tdá¾cš3?ü÷Q8›§²?Çáa>°‰¿Šn…¾ºÖ?²’,¿é•¶=\A¾:ŠK?/©ã¾‡Ù?œª´>j‚9?Ø2¾ô¡¿g%Ï?‰âƒ¿ƒ¤¯?\Û¿9í¡½èÁ¾Ç«?ê‡¼X"–¿úíš><¢X¿õ|)?Œáö>Òè!?Ûsº	b¿íC?Sè¿?CºM?ö¨·¿HU>ZQ	¿¾I>A:ÛW9Šs?€º¿§+?–9œ>‘¿ÓãŒ¿±#¿×^?E8~>h°¿•Ü¾}+f¿»Ç>Î‚¿Í?¿P¢»5ÏZ±¿‚5r¿·î¾tîÖ9«õ=.Ô¦¾ˆV[¿N`Ø?¿›¸½îLe?JÒ¾ã*®¾ÒÁ>÷¡_?aÚE½ü”­?™ÔÀT‚=ˆ G½N±?NÛ¹>B×“?Y°±?q4ä¾V'¾êA@?'Üä?‰2a½6OA¿©‹¾lß¿üy?4›˜=‹í#¾Ú>šF¥¾>SB>‘D#¾†ÀİÖS½ËáJ>>»1¿-®È¾_³?µAÇ=°†Ô=8F
+¾QCÜ¿à>JŒğ½·òë?s?î;??ñs–>®¢?˜9¿Ó½¿¶tœ¿{º”:Æg¿?…)Ì¿	Q.¾™Ì¿÷R¿‚?ù§¿.äš¿ˆ .¾?«½<’}c¾åŒ>¿,y¼x˜S>U:á¿%â=NT¿Šo%À€ Ö¾Ù¸?[÷?5p„>xæ?ç‡N=dñº>º]¼>nœˆ¾31?æBX>ËŠ?ÌÎ”¿ã®¿¶=û>GÉ¿.EÀ¼pZœºŸô~¾iÙ?‰hj¿–¼»?àm¹?LšÜ½•>³sg¼OŸ¾}g+¿ØUI¼¢ñ>·ÔÒ>É‚^>ÍÜx?j+J?öü©>¡CÓ¿;ø¾&$£?câï¾><
+¾Çë‰¿ .Ë>öÜø¿y
+v>İy+>î.‘>ù“.>×¸ñ¿ @{¿nO¼¿î¢8?f¿;ß?£?ÜØ…;ï4Ä¾•ç¿¿„e¾£lœ>1¾!>(%>D–’>îØ‹?é@1?ä¾£<½/w¿ó>Æ>òäÊ?æ]@?Ê_¿=g%?šv™8¦¢?t a>míç<ÿqñ?·¤ ?Èo¿(Æ?‰ïÇ<*Â=>°š<ØÈı¾:y>ó¿Ü¾Y£¿è‹?½©¾ÜL
+?ûO•¿e½¿Œ°–?šËC¿K”¿¹é?ö››?ka¾xØâ¿ñ‡•¾m»H¾ºém¿øã?'
+T?eJˆ¿Û'?•oC>şı?á£S?ƒà?Uüª¾”ä?âÂ?œAh¿U¡?`æ=Gzÿ>}¾!?lÔ7¾¡Ê¾/™< –÷?º ø¾ÆÊ¾É¿¥]ã¼ ò×?t!Â¾¯B×¿íŸ´¿ÒQ´?yµ¿ÀØÖ¿×ÆH¿¤Ï¾OgÀM¡¿OJ>¾t§<ôÂ¿-y±¾«Á¾ªú¼’FÅ?ê¿Ğ>´Îd¿hÖ¿ÊÜd?qjç>~5?'Ê¿Pg/@â]z?±ÙU?.€?ùÌ¾Á¬¿ .?‘IŞ¿A>?#»¿3Ş?ØZ=¢ËU>à~¯¿ÿn> 6=.Ğ?ærŞ¿1Ñ8¿¸£>R•S¿E>?;ù=-… @:>Õ>$¢Ò>j¾&â®?ÒXÔ¿§â¼?:5´¾†¢›¿3y¾W§w?ã*+?›½r¿Z—V?fÑê»ı0h¿_Eô½Ü’¿Õ×W?¦ d?[Ö	¿?™¿é°^?Èzé?ÚF-@¨(?¤6¦= d¾u·o¿é©œ>Q·>„š¿bš¹¾&¿âaÌ¾]Ş&?1>ü>ŸÒî>’Ô?¦Á?İ»?Üò+¿}B>4&?§Ş½'T•?iı½Î¬¼<wù=¤úï=ÌÓd?|NW½›Şò>ò©ƒ¿ğ¾7Ú¿$„¿1kŒ?Æ=
+¿‹ëû¿çöõ½’¹L¿qv ¿×€+ÀŞ½_>áX?Ê?šÅe¿¦•¼p1¿~3¦¾*Ié½QÇ¶>h´²<*9¼j¿(?\Àéx½c2Š¾Ú{.¼_¿ cl½Uİw¿º'í¾3¡½l¶÷>rE?½
+?tx~?Ö‡e¿:0@‡…?»Dv?¥…ê?À“ÿ6÷ÿ½Š™™?é¹¿¥ª?Oai½‹.¯¿ä%G?kE¾?¢Å»½ ¯Ş?,ûƒ¿è¨õ¾'¥>rc¿í†?çª?é»?Ñ#?èúR¿ó!%@
+_X?ÀÂ?Òú—¿ó˜$¾âìÂ?ˆÆq½µ\‡?Ò@¿"£«?ö b>Æ¸Ğ>Y‡Ş>¯õ°?À9¿œwP=Ño8?ê„=?ş™½üQ>(=x¾FEË>ŞƒŒ¿ŸG?¿A¼>-ĞÔ?Æ©€¿c¼Ô½T3¿ØÚ~?#$,>ğ?9@7g¤=t¡Í¾è#¾Şçş½¢¾×‡€?¸N@¬ 	¿Û@¼U­>ôŸ®¾
+J…?à2Ê¿[çÊ?IßÖ?ù/X½GË¿1Ï>&ˆĞ<c»C¿6ªT¿v2ï½Ğ˜€¿ÏŸ¿_P<,<Ê¿|ot¿D*¿òúº?ˆ•Y;_Ú¯¿îF>¦<Àğ…”¿‡Â¸¾yNš>OÛ¾–(í¾˜µ½]Š¿«»ó¾­¢‰?ô‰¿fi>vr²>[<´¾!¹>ÒXS¿ûx9>(P¿?z¿¯ô¨?CÀ÷‡$>xı¶¾?E°=¸«¾Z«²¾¿…s?9L¿õƒ½Á½Æ·…=DT¾Ö’R=)¦@î}£?/¾>iË—¾¹Å¿<îC¿gõê=Óm¿¾ï!¼±t¸?Tİÿ?^º(>5`?‡A @æC¾%BÆ½R>Y—>bÇ>>
+9>„€>nç¾!b>{Šq¿ƒ“l¿Uc®¾†÷¡¿>e/¿ºq? V@+•ñ¼C–2¿@Œ?7#É?T‰’½‚G¤¿R¨8¿q.¿ç+Œ?+î~¾Ñ§¥?Òq>›4f¿ŠÒ¤½p„¿¯Èj=mÀ€?.è]¾²ö=ÿóø¾S@WèÚ¿—é…¿³™º¾°AÜ¿«…¶¾£ÕO?AÁ¶>føø½eÃ À¿ôÂ?Üç¿ÑÇß½›6¿J‡Ë>~‰¾4:±'U>îm8¾îŒ˜¾Ldû¾•‚: n¿kŸ?ß¿¶æ°>)Ó‹¿ü»O[É?¢æ¿2»å>{+p>¬Ñ?èM¾.×ê¾¤‘¥?ÏÓ¿&>¨>{5Ğ¾0¨Ü¾²¦½„¿ø†W¿/b¿Şí$¿Ò	‘?¬ô>C–¤>Ã4 ¿|ë.»Ô{>S¸­¾Í?µ„/¿*»b?¤ƒî¾k‹½÷zC>È ¸?øÛg?x{‘?±.]?“^¿Ã6>š<}½ƒOñ?¢ı¾£4¿>gñ?”;™½G?7·@u”¿êG™¾ğ·¾–Àû…¿àfç¾4„Ë¿oe¿¸2=éÉ@/á >»"š¿>IŞ_¿×2?	g€?¨tÀ‡kB¿‹‹?¹Šâ?ÂŠ<¾ôg“?ªÌƒ?xö==«¬ºØQ¿¾s7?¥>Ó"z¾f±Å½0÷ñ6_İ„¿şÿ¥¾ı½?Ç°?„ßú?ÅS¤¾	Û¿¤c.¿í†š?ù >ç²?ªÛ^¾ºc¿€í¿ö­¢?H=¿&ª.?Õ)¿[§¶¿«%-?¼e¿•O[¿c Xº3?Ì¾½Åû¾M
+œ?,ÿ>Àb"¾õJ5:\Y¿5«Y?¯B(Àü :¾©-½ÿœ«?1>¿ù—?hÏ/@Õµ>È{C¾½ı >Ê,¿‹Œ¾½ ?m¤’¿¦=ù¿íFB¼aB>ózu¾8¿Œ%Ç¿ÅF=<³+¿_T½>VŞ>S b¿£½Z˜¾)âı=^ Ø¾Xmt?¾›@$O>&É¿9¿¿­J>Ò'„?{vi>£ ˜¿æ¥é¿Şw-¿?n@6A>á„?OÄY?ù"[>V—›¹IO½SÄ?Úf¹0˜Å¼a@L]X?–‰Œ:Æ;?ôìˆ?$_‡¿Ç7¼öO;@ú÷‚?d	@„òÜ>Ş"o¿ˆ¹ö¸¯3?)®¿]Ğ¿ú5?ä?I7“>¡³±=œ¿Ã¶ÿ>œìM¿¬ì¯¿ç ¿£M¿¸,Û¿Ë	è¾ø³k¿Sû*@s4¿·°$¿EH?èåE¿pÉ¿f¼=?oŸ¯¿šœ>û(?Èhç¾œßÆ?
+Ì´¾d.?Ğ [?åa­¿î½‰¾[­R?B²]¿»›…?ÏÊ¥¿ö?Ó‹¿hHa¿e¼?LL?EV ¿³”Ç=ú)±?Õ™-@|r?ªå?æÌ¿Ë©—¿~’¿-K?gMÍ¾?PÍ¿Ëp?îñ\¾XÏš½°	ş?ø	.ÀYã‡¾³7=HN¿À>X‚?Z*ë=™,¿p{¬?úAò¼fyÀÉm?o
+?X¨>ó¥¾©®š?å¸>»»JÎ?–ëg?vˆ#?š—ƒ?Z
+Ş¿€¾¶"<nó??¿}z¿ê9Ê¿ls>…;¾î&¨?Ë"?p{F¾lî¶>´ÅÊ?|Hp¿ç?²]€¿õæA=	¿HÑÙ¿„Ú¿…J)>'z`?}_š>#¢?£]¾Ö ö?¡j?Ïô½ï §:‚z¥¾Şmº?5´™>tİ?FÇ9Ğ?X—J¿W¹¿Åd?ü¡-¿à¿e’–¿€jü¾™Ê¾è’@?`ğ*?>”¿z°¿5¼NúM¾u˜‰¿Euv¿%Àt? ­ºaøÂ>ÔĞ¦¾û5w? '†¿rıK?š¤¿ù{‡?„¼>çŸ§¿4ÍS>óş;kÈ>c=ì?şƒw?¾¦</¾wü²¿c?é*¾>ä;W¶>ÿ¾¿Üá?£ú@?¾5p>Bİ8¿wç–?]Ø¾•ò’¾Â@{î‹¿¦·t¿	àZ¿é¦=Ñb‡¿’
+?M‹~¾4a¿˜šºŞu£¿Fñ9½¸ñµ½‰3
+¿tê¾¢_¿\±¿»-?qÜ$¾gøà9¬»É¾v¦I¿¾Õ²¿mÅm?Üì?ºU?Ô¡-¿.A?÷P2?º¬¾7)¦¾°ÇV?l]«>pğ¦>ÑtÀ>±á•=/g?6ŸM?béL>
+»èŞS?Ql¿ª¿š×Ó?¤_@?ß½i>°^¿–Q¿ªĞ?=9»/º2¿ãî©?áÜ?“Q“<£<¿J÷¥>¹U«¾¼³¹¿&üÓ829	Àh™½p	¿Ü	á>/‘¿<®€¿~ûÃ>Ä&à¿Wbc?Í>¿$+d¾ïßÏ½òíØ¸íon?
+ºÔ¿B[¿;@ç¿èS²>2X·¾ß$I¾Ü¥¿‘a”¾uš¿Ã€s¾;…¾ìEw?×í†¿ğé{¿f’\;¯së½Â‰Y¿PV'¿Ÿr
+>H"&ºK@#9¿ovŠ¿ß}£>…é„¿(‰¾d/Á>Ã‘>¾bÅ=½³¿Mıá¿™ql¿úk>v~g?>ğ‘¿å!P¿{™?¨à•>—ub?Äü½zĞ-?”Qj?zˆ>CŠ¾pÀ½DŠ>²­.¾Vÿ›¿,"¿G“¾¿(™ğ¿Ls(? ›y9±'F?ó—¾ÚÈµ?<µ¶>0fã=ƒ.q?—N ?¥Ï½®[?Ÿá¿¼ã>°Æ´?Üa¾T!F¾nS>c`¿Dt¿©
+?
+½õGr½Ä7Q??i¿3?xs°>¶ñõ<z¼›?«Rv?å‹“?WM!@OÊ"¿«‰ü>l©?F?1;¼?¥¿±G=ô×÷¾ænç¿%9½©ı(?‹ô‰>»ß/>Ûp¿ˆVl¿1¹¿–"¿‚t#¿†Ê¾?NJ¾X¯?´|¿íÉÕ¾7tª:I¿M¿÷›>‡×ÿ¾1Ç¥<‚è'¾ï÷¢?Ü”¾Ó§¾±p?d21Àîõ+@ "?“A?!YÅ¼µÎ­>Şf?(xö>¸Zq?O[£½Yu&?Œa.¿<ƒà¼Ÿ=è¾Š®v?Ü`´>»E’?€Ú?¼âË¿Óµ}?®˜-¿×·Â¾Çèk?Ë·?cëò¿Kp¾Ø›=ô§ü¾·#p¿ ¿Åá0@ËD?¬lX¿ÍĞÀ¬®5¿ıÄµ½9F)½òİ>_2½.„½MÛ=¹Úy½!8@Xƒ"½
+^>ïœ?~t¾ù{ü=ñyj¿Ø÷ß¾T«¿o?“<?£ü?;3ƒ¿•—>¿Œb?sz»½Cª?Ç¯ÿ¿ı±_?Î¼Ÿ>İ	°½Ee:>òç¾’ÂÇ¹¾ù×=¸¯
+º\•~¿å·¾D8Æ¾øığ9ÖÀæ¾i?Ã·§?dş?„”Ç>Píá?Å4¾J?©	-¿Öo²?<'l¾²›>ÚXœ>[óO?M9É?[Ü˜>š]Z¾Şõ¨½›ú¾ú„t?Fö¦>È›Z¿ PP> uÓ?§Ê?g´ù¾ñå
+¾EÃ“¾Ö‡À½Öe¾dn¿AöË¾™’Y>;ß¿İ?m(=<cË¿AÔ¿Õ7?¤4¹H8?Ánë>R|?M‹¼Y0>9ëŞ¾Èºš?…4Õ?Çyg=‡lˆ=b“ï¾ËÁ>és¿ªL©¿á‚a?õÓ¾9ñ•¿Š1Ë>3­à½J½à?v¦Ù>Ä%D?8B¾×ğÑ?ÒĞ–¿ı³½ä|Ñ>+xİ¿%ºÇ?æîÌ¿ş4¿+#@¡¸¹©Á‘¿ô¹è¾’‹À?ÉÜ|?Mşˆ½hµ'¿Uò?Zw&½_y¿ÅîEÀ˜Åú>8şÀø~=ZJş8¼ˆ?ÃÑá¿Ñ?@Ul¾"WØ=¼!ı>ª§:9×¾&ğ*¿@é6?%ê€:¨¿¿?; ¿!h%>=–¾êËx¾ü?’>?„†>š„1¾"U*¾rª¿ßÅo>*À¿lEZ¿iÜ¾6à‚?Zìé>Õj>>O²è¿ó—+?JZu¿Âô½>PH–¿(ñ¯>Ù>xoá?£z¹¿ó“0¿Ÿ*µ¿ ¸Í¾ô·œ¸ğ†e>’›Ô?´À•=V¬;Eä²¿¦‹¾=ì`¿¾ù±?Ş2K?Ää_>º¬Ë>Ô"@ìŠ+:(I¿şà˜¿™˜>Š¿FA|>è—>ì»¿bÓ?.¼¸² ¿¦?ûÖ|=á¹x¾âf¿ÉÄ{?c¼l¿@•¨?ãx¾'·Ç?¬Zi¿ƒç¿&S?×Å??ø>»¾©±í¾Ø:8y3û?ª®¿3%¬¿ÂâÄ¾ù¡™?˜s>·ég¾"x´¿Ã Æ¿®T¶?áeÇ>=ô?&Š>+ß;=T?†º4?r»¿ŒW:<Ó:¹è%È¾/„3¿l8¿¯ˆ>WV”?ÊÿÀ“³L?*£?í±ß½Ò[>ñq¬ºedF¼ÖQm¿^pT¿A­>°›¿Ú;Ø½4íB¿!¿4’¿ş©˜·]w?åT{¿„Õ¿°®[?ÕÎ0¿Ûbè¼+·¶?]Õa¿Fúè¿ÌİÀ>¸æ>/‹¾!¶®¾Ön#?l˜Ÿ½¿Ô¾jŠv?Ñ‘?-¿ÔŒ¿Â¿üá Àœ>GIM?$¸”¿‚J»¿8š>5°£?X¾óı¿¾Â e¾¼Æ¢Â>‡Ú?>XH¿}¸á<g?…_S<,¾V¬Š¾P«ºo2+?ƒ½ ?¥Ã¼ÅêÈ¾´>E>á7ã>Ü&>%Æ©9²ô7½Dd?(É?…¼>zu‡¾,Ñ™?Èch¾iA8?%@Å.@©¾®v ¿Šøì<Ê€—>’‹>–Î(¿î>å?ƒ5ë>
+aR¿‚R¿eçv:¸j¾Z˜>ùäs?İmì¾»èx?ë¤¿½?W¨b?Ù-¿Ó¦n¾ùJ?ößš¿úÃï½ªÎ¾®¸š?³
+¿ß»e¾¥_ã>–:q¿¢ÿ<?øˆV?îê:—ˆ	?ãL“¾çÃ>a+?õÅó?¡¹Î¾L…?HUÍ½Ï¯ ¾“Ã’¾)ë¹¾jÊŸ¸3¢´½iB?–Vû7È+d¾²à¬¿û×¾5İÀç­>EVŒ¾t®ˆ¿±&×?‡î®¿Öã¿o4=‰Ì°¿ÓŞ½#¦ƒ?ªÀ=@?Z~?¤8z¿…öÕ¾|à¿±9¼?SØ°?Œ‡×¿gÛ3ÀäÉ¹?<a×>dE@ùr ¿ø
+h¸ñºÕ¾°"o?â(=Øœ¿…~©ºúS
+¿w”\¿Ã`¿âFi?LĞ	ÀÄ¾Ÿ¼¹¿¾ÑÏ½7/a>?Î+?š¸¥¾Ï„…¿Û'¨?š>Ù?!¾‰İ¿_ŒÚ?»õ0=Ph¾šß¾7…/>?û>=Á?HŸ?9û¤=P˜²?Ly~=¾ã˜>…§c½O©¾cÊÍ>¦xÌ?Øì¿İ¼ç>z?fo¯?+Ò…¾÷ ·¾%~ò¿–äğ¾›6—?®>O|?bã¦¿eÚû¼´0¿ÿi=^M>°¬I¿iXs?éCš¿R
+Ê?ÁàH?OøÅ?3¿ß>R„‚?M¿¿ë,Š?ßa¹>Æ,j>5+A?±j>¿<\?‹ç?f¿lBš¾ÿf¾Ûª¿U!î?¦çØ>àlq?Jz(¿.c“¾æÁ?l{?X(½ùæ£½€¿;à¹?ò€ç?-ë!¿Å¸?Šg¹>OY…<r¢>ØŸ=T6/¿Ô°?2õN¾™¿¢9X®¿Xˆ¿ï¾A¿~ø>ì­§¿‰¶Ì>&ü=ª«8¿»Ûd>D5†¿&»²?CI¿“Éˆ?s#¿á¿V?*æÇ¿Ã7?µV¹“Ô¿?
++©¾\“†?,Û¥=q’¦¿ıñÉ=ì+=ÀÖ
+™¾´tÂ?”]¿K/?šÀô>$=—c,?§¾İÅ<¿ÄFÀö—t¿™Ú?tW·¿1Ã9¾‰Ù¿KÅ¢¿Z>D?Õœ'?À$ö=­Ë >®â¹ÜÄÔ¾Ü$Å¹CYh¾óµ;#Vz>»?‚Ä›?MkN¿®ä@SÍ>T`°¿BÄñ>×?¾Ö¿÷ÆV¿E$@o6a?CËm½×Pˆºıy{?`±:¿Uú=ãÇ>4Œ.¿ĞÂÿ¿Ô0b¿`Á	?üã¿áf‘?°>p¿u+¼¿‹3®¾Np?Bõ ?ÁÛ?şÇ ¾qé¸?|ìâ¿Âx:?ØÌ¿@Iß¿šö¯=?ïw½”Ò?L´š?L¥<?—?‹].¾ãº‰¾üa¿©àÈ¿Â–ç6‹©·?ãK@×‡®¿´M"¿8Xñ>èÔï¿Dÿ´½¤:g¿•7‰¾û‰s?İMš½ Ş?/Ÿ\?åz¯?h9ş?Z¼Vóe½‚Ö„?:š :œY2¿V	> ª¾>¾¶¿œGí>™é¿Õ{®¿E°q¼Zá¾¢\Ô½ø48Ë¹›>ˆu4>ëËå¾á,µ¾„¿¦„½_¾ÎZú¿¯;‹:nô5¿bœ¼Óñ‘?ÛÑ?äŠ¿[À¿hh¿rœ¿%À¤€¨¿F4=à?¶:’ä	¿ŒŒ¿lµ?¹ÜC€¿¸À”Y¿¼@„¿d<5¿Ê¹?Àl¾}2¿~ì3?ƒLÀã¯¾D¿«'è¿û¬`¸1)Î¼uó•?ñ†p>@	¿´D—¿“]+¿¿ÜY¾§a?~J5¿Ï0¾NĞÀĞo>zÔø¼r³(8Šnæ¿À¥:¼™Ö ÀÕ7ä¿ÿ§Z=@F@¿U[¿hÑ;@e?"`>¡¤>¸]2?XÕG¿à8ñ8äg×>b#™=PK€¿GJó¾J
+­=orM¿éx1¿™-?áD¿+ÛN@-!L¿õ¿ÄE¿E>@¾T!:w3Ñ½ŒT¢¾ëoû>³+‡?µ ©¾ı¥¯>á,?µ»>(Ôˆ¿6Àº>7%ô?E}9®&d¿{NÓ¾jŒ­>rm‘¾¦,÷¿_f?%a-¾Gø?«½´ÚÍ?ò{?Ç?z“è¿ÈÓ:¿…îY¿”£¾‡Ñk¿§å§?mQÅ<.èl?ú•Àf×º=¹îµ=š—N¿È´€¿T!ñ?8n?UÍ¿¾Z'¬¿DXÀÀ² ¾rÍ´>ƒ–¿„œ~?Ñ? !¿ŒmJ?òÉ>zb¾*—¿Xî3?¯‰@…Ê=Z¿>‹õ½9 B¿ÌÅ—>U‡Z?m">ì²½ôsn¿ôI?”3–¿_{›=45¾Š¹¿ìÛ†¿øõo¿??Ãı¾·Ê§?ê÷û¿¶}¤=@Šš?©^¿¤dÒ:œ^3?Cn>N±²=­!8?2’	¿üø?Ê6.¿?¢½”{¾>#ğ>[ší?…è¾Í¯`>äÄ_¿Ÿp=˜J€¾hF¿7í¿»?+¾ïÚc¿ä¡?^ÑÆ>2n„¿öã¿èÒy»Uª¿àÄ°¿«G‰?Ê ¿Ãy'¿]v¿‚q?²¼4¿g˜?ÍÏî¿ME€¿1[ºJ³4?_óÒ?z†T¿¶O£=»¾Ø*¯¹½ïg¿¸ìù¾ô¿á?¶5°¾˜ÀÙ‚?ü™¾ûÉ¿rº>\ù‘<9?Û¿6İ3>Âïs?¿qW`¿ÇÊc;¯¼n?»›>>õ5£<†Ìd>·o‡?‡‰›?âÿ¿
+“8¨lºØó—¿oË98ÙâV? ‹¿Q½½>JNÃ>Ö×)¿m:€?sô¾G=ü™Ç¾øßé>”Ct¿	å>:â¼½€Á¾™{â¾£8X¾ùh³¾À^«?ö1Ä?À*W>î´>]Ó5¾4â¶¾—P?öˆŠ?T45?+$?İ`J¿Yáº¾Á=s¿€[Ç8Ñ	;?½O=¿ª§˜>ˆ$ô½ì
+U¾Sa»>!×Í¾&O¿”çQ?Ø›@¹¯_¿°ÄŞ6İ1¿hÑò=]ï¿¾rß=äëp¿vş²¿ÙD:lli·›?R«N¿Çğ†?€…è?ŸÅ2¿D4¬:§¬>:Í•>ÄØº=V½>B}	½iú	?Œg?Øg¼¾“µ®¿$LM¿ÃÇ·¿·>"?¬Ø¿Zo$?£K¿¾Ø^¿©‘P¿å§x¿R¿Z–[¿P»Õ?Ã,¿?-¿Y?ZŞ‚?ê„â> AW¿–H¿ì]N>)d¿" ¸?x]@æV?!‹½wÿ+?DQV¿ÒEa¾Ég;¾h¹I¿=,¿ ´‡?üÎ¸¿?˜¿iÇl¿’Ê¿)>ß’’¿¦ı½èp¾…’:?åÄ½Ş8®>€>d==>™É?«ö‘>´í¿Hx?ˆ¢?âA?4?ÉN«?ek¿Û»‹¿’@AUÚ>¡
+¹¿){Ù¿j=o¿«ÌÒ¿€¶4¿‰£º(ò<¿Ë $¿—¼>×19Ë‰>2œì?â¬¯?bş.?İz§¿u-Ã½IÓo9œö:«Ï¾—¿÷àÀğ?8O¿˜Iç¿Aî?Eã½LËd7ÖAF¿#¿26ü¾oı>á»W&?´¡â?0‡¿+>¿hI¾˜?A°ÀS¶=0w¿&ôb¾S½¹=–*á>*!Bplayer_attention.biasJYt©½*“Bplayer_encoder.0.weightJtoWu?ØJz?.|?«u?üæs?ã_~?ïßv?õÙ{?Á?¼w?ª}?0‡v?ó&~?c‚z?ıŠr?z?Ùâz?°À{?Jˆ{?_÷y?)er?=)s?¯f}?%Óy?DSw?ˆwt?µ?ºÖv?_÷w?*‘Bplayer_encoder.0.biasJt¯3<&);êœ»îaÅ»È­¸¡¡J¼wA%<rÙK¼ÛTI¼|œ˜¼6¼£R¼¨hÓ¹£ôŒ¼ü­8<Šş}¼¥¼_ta¼~¸<6º»^D®»3 »òWa¼"2<Ää9:Î4;™ )¼*å;jØ»*¾HBplayer_encoder.1.biasJ +¾>eù¼Ù€1¼D#9¾X‚4¼èë=™mÔ½dœ<lê;rp(½&C¾Ãô;¾Udí½4à½¡ı=|Ì=`“¾…_¾äX½¬„Õ=¯€8¼×}¾y³¾ªA<>©‚¾øÓ½ü×¼Õj:>ùòÉ½³ºm½Çî¾~E‚½¬L>eû=[F½áš½ ¨="‚½ùîı½-øŞ½ƒÍ=òÎ»Õb-¾Ó6Ô=Û0½"ê?½À›»X©L½Nær½_‹=?
+À½~¹>>iİ¾àÙ»&ğÜ=–*>(\==§Ç½‡Î-½ı¥¥½4V½rÌ¼»½Åœ½TEÑ=M(½>C¾R½Œq<M¯*¾xÓí=¶Ã=*]Bplayer_encoder.4.biasJ@‰Ë—=´=«í<v7á=#Ø=pß=ù“Ü=Õ<ë½èÓ¼›ÌÉ=LùT½H¸>³c¼
+Ş»ÍQ‘=Ñl¼*—Bcold_start_encoder.0.weightJtmÅj?õj?Ûi?ôj?
+¶j? j?WŒj?ùj?¡}j?…©j?ói??j?Z·j?(k?3Jj?²òi?
+êi??]&j?Xl?&ıj?	6j? ”o?rÀo?bêi?º›j?ïi?÷<j?ßÏi?*•Bcold_start_encoder.0.biasJtk/;[x.¼¶3¼RŠ¼nıº;(E¼Iˆ²¼»y*»Àè;2ÛC¼2¸ˆ¼M~<•ï>¼Î#¸(¯H¼
+›;øúB¼ó©<Ï<1»;4:¦òƒ; Ç»H¥»”ÜI;Ëú-¼D"â;%Ü¡»Ö½<‰»*ÂHBcold_start_encoder.1.biasJ />]Æ>2	¾Eı¿¼‰_®¼(c\=	S›ºã€¾Ğñ½9dj=Oe÷=E¹:>^‚>¼QCó=­¾9=ìy¾¼ğ¹·Ä¶y½gl½³ >öM{½NN½®”ï=â`=ä*<ÇQ²=+j³=iŞ=\;½3Ñ½èë½²Ÿl½–;<Ûá=ˆ=">ßy­½×E=³9¥=f*Â=Tt3>"m_½ƒ§=ı¦½E\r½æ‘N=÷l(;P©»ëù=Œ¸4>sb>'¼	»Ò¼Çé¾l”½®E`=«´Œ½"Ä=Ö\ú;ÄC)½…ˆ=‹ğ~=>Jª½¹èv½	B©=T
+>h«÷¼İÔ=Ë¾/À=»>™Ù<°£=u½*aBcold_start_encoder.3.biasJ@ÈFH½&¬É½âšú=
+µQ±Ót×=‡é2=Ôó»^;"½6¿«=YÄ;û3=ä5=a´Í<'
+\¼¡<:½rØé¼*£ Bgame_id_embedding.weightJ€                                                                                                                                ü¨?â£'?Şˆ¶>0½$¿ğE¿j8¿óÉı¾)Ek?ºø.¾›i’¾Óv›>c…¿ÓÏ?¿¾n¿n¾ã§¿ÂÄ‚¾àº”?V®•¾×9İ=H) ¿µ¡¿ö¤>¤Ä7¿ÛG½jD÷?I”)¿1ƒ¾Î+¾ë d¿éîi¾[i¾À'³¿ jƒ¾ó,‚>]ˆ¿òmû?ûˆ;@NÑ?ŒÀp¿	ï‰?µ¿‡Äí<{š¾–s¶>zØï½6x¾>?Ç?f=< ş¿°/g?°¿Aµ¡¿WD?¦bN?Õ„¬¿HB?”}¿ÍÅ?5§¿†ÍÉ¾İÓÎ¿ºib¾”8>¿áî¾M)¿à=™ı‘¿P¯¾;-;…TW¾íÛ¾‰*¾¡u>¸‘’¾‚O¿ëˆ-¿¤_î¿˜Ü>\•ı¾]Ùˆ>:v¿ÔÅ¿oòs¿aÀ?Éôá¿NÁ??`ğ\¿¨‡˜¿—Â$À®'µ>)x¿„ª¾h¿/ûe¿­ä¯?–>ç¤Â½Şİ¿S°z>’~A?–	!>Kö>?¾Å¿¾L™¾ûøt¾?{?ÈÑ;Bª>ç[Œ?sWĞ¾¯lY¿Â¹¿’Ê\¿ñĞ=Í¿,š?è4#ÀC0ÀŠ‹¸¾Æ\€>#G>5+ ¿iñ>ÕB¿—×^¿é*Ç¾Ñy‰?‚Š„?íJw?G¿Ø¬±?±ß°¿ÍÃÃ=ÔgÂ>dª¿k“¥>EAñ½i&¾=ÏûS½=£§¿°M-¿W…¿í¦Ÿ¿­$Ê¾õRÀœiæ>óC?¸BÂ>ƒŠ¾½(¿¸oL?V}%?`È=€3à¾‰ß ¿sVÅ¿Fù½ëÀˆ¾uÈ¾é£2¿eA˜¿Qå£¾¿‚^¾È¾Û>ÍBë½vZ2?áYN¿5¨I?Ÿ~?Ÿ¿ZMl¿ø_Æ¿Ö•¾ˆ¾)?ê(´¾{Uœ¿&”“?JJ¾¸hğ¾¢Ş??µÚ¿Qô_>or@±9?ïC¬¾Ö ¿bŠ}¿;)+>×L‹¿mä¿ÙÂ¿û™@mI4¾Xj>¾p’¿r¶>:Õ¿×Æ³?|v¿¸	Z?ş]v¿š&È¼{H?8¡Å¿²pP=]Àz>ÀÚ
+¾Ï! ¿Xc?{-’>Sşé½ªÇ®¾Ñ€§?,>÷>ê˜ˆ?	,´?Â>ç‘¿Îm¼6¸?’h®¿ƒ	>Âõ®¿å‚?µß?™4¤¾i‰¾Ò¿`7?nÔ>>x’„?±=¿{…È¾³eÙ¿æ->&¬ÀDƒ?¾VÀ“¿›r’¿9(„??¬gË¿·‚>?N„›¿óäÚ»d C¿‰ÊŠ¾^_u>ÚÄ¿·dA?™6£?îl_¾Z®?¿-=°ì¿^ªn¿Ò¯5<±ŸH¿%WÕ>ë)Ö?ôÖû½Õæ>Ç8–¾+ø'?j“½-PÚ? \>ş(»?œS¿a±·¿:x„?@ú>!¬Œ>Às?Äå?øÎ›¼*’¾¿*'¿Ô“ã¿‘g(>eV¤?(¨‘¼¶ı'¿7C¿s–¾¥c¿ù1#¿‡^Ÿ>?«¿)ı±?+f?µÏ\À9t—¾)ş>Xïƒ¾5¿GŸ¿„YS=`[¿^—¿G@-»?zÔÜ?¹é@¿sz?P/>¿J_]¾ô|?5åV¿bàœ¿™7y=‰Và¾dUA?ÄåŸ¾ÛªÉ?}°=7ì?}áy?µG¿8Q¿?s°¿ë¶¿6¹“?¢°?I?×ºû?Cvj?ëúŸ>4L¿½!6?TFš=Ój¾³®G½WEº>I*j¾'™¦¾ıUr¿
+ç¼¼=t‰¾úCÀÊ}ö¾XÖª¾|h‹=ÁœÆ?ÚL¿şc?´‘à½›«Ÿ¿^—g?)7»¿d\Œ¿éŸ?ù @¨Ù¿ıï¸=jã?pT¾‚öO>€b™?>¿Çî•¿—Ño?¿fg?í‡l>Ğ‹?Šns?ùëü¿¥î¿Í7€>%\…>È½Õ? Î˜?[…¿èü$¿©1¾ßä¿#B¡>Ú	¿F?šÃ™¾y–¸?‰å¿äQ[?Aà¿É3@Ä¦S;’p?n¹?æ¢? r?ÔÔ>5ğÈ¾sëÅ?gU?Qi?ŠÙ?†Ì À}‘`¿3¶¾r˜¿	¹?èm”¿ÿ‡5ÀËß›?ãRÀhá'?wÅÌ½‘[>†*@ê¼£¾2—·¿«Ç|¿Ã>R>¯än¿/ö?õ@™>$?.ı?›¼é¿º<ş¼¦"ø¿Iÿ¬?œäœ¿ş¿ø&÷½r®¾2¨@¿-7?Š…3¿–’Ì>©^á>$‚M¿IŠ?lO?œê?f®q¾¤Dï>ĞÂà?¼RÊ¾ö].?D«@z¨™>•?ê%A¿ÅÒÔ?²§>ÜÕ>™RŞ?u¡[¿Ûƒ¿¶›J>ñ=¯=Ã¿±7¿%Ó¿Z!@´´[?ºÒü¿´8¾†F>Î@?]ù¼(è>ö!C@@
+>Èæ¿Ñd,?ßê»?şM…>€)?aÈ0¾˜¤T¿Ë{D¿ôY¹?ì“Œ?«:[oû?éåÜ¿}·±¾¨É@˜˜'>¢xR?Î3¾‚¹ş¾Sl¿å¯@¦N=½M=Ù‡@‰–ù> ş¾m¤Ô>±Ï6?Šh¾{‚?à¾ù»¾*E·?Jø=¿zõÄ¾A·±?€b?üï¾ä(?÷Á&¿…ÃH@1¯:?—^¿ó®Á¾bå?d}º¾Td	ÀÏ¿ªˆ>`Hğ?×øy?8?–}t¿?ÕAÿ=Œ.@¨O3?…‰Ò¿¿`¿_7Ê¾³Tæ>”ZÊ=»«|¿@µ¿>²KÌ?8&¾İc?—ÔR¿z©^?ºœ?LĞK¼y÷ˆ>ÿul¿ P¿qê×?6è»}f?@™/?—×§½—î@4Ï¿‹L?¦(¿‰m¨¿IÀ”¿¾f¢?©oÇ?Í¦Àz·¾ÆAĞ¾İí¾·µ?°¾0ˆ¿m©¬>[´¹¾_Í½¾äq?Kf]?S“?<E<?S
+?¿ş"e½+Ä?5äı?)o½„¿æ+’¿Ym¿“P¿ 	İ¾¸İ>›<œ¾i× ?ÑÓ…=ã?‚,¿æÅĞ¾Ñh£¾[ÍÅ¿‹DÖ=(Ÿl?…p#¿bÔG@Ò¤€?á±†>)a—¾Ê@ú=cîƒ¾nhB=+`¿y¿%ƒÑ½G=¾Á»»¿ùÚ?Ù›¿ª¨?’
+?'!¿Ÿj›¿+ô¾äÌË?oÍ]¿ûİ™?™/?²e¿J<ì>Ïp‹¾ü4?ŞwG>øÉò=ÄÙ3¿~Ãš¼^NE¿ˆ6û>†F¾úøY¾ßi¤?$Gç?«Ğ?å´4?]€X=Å´<#ìá=iÍ?ß«‡¿Ç¦¡?WÄ%¾¼TŒ½ky¿H^;¿œ]ª>°È=LS’¾„ ª>]q¾&÷M¿â?VéÁ»¿H°?—„£?4š ?a¿œ²¿?´¾ÎµŸ<"\¡¾™=™#>IPk½¬?³».?H´> ?ĞØZ?ßçÃ?Ã¿ïE'?õ (¿_´˜¾ŠéÀrg¿ÚØ¡¿¾‘¤¾Üìg>ØÁ?–Ò™¿®…>‚?®¿tÊi¿]¥¿Õ²¿Úß=Õßä>ÍA@Ø™@[Ó?8óŒ¾L$Q?{tá?ÏW<¤¾è @¥	¿ÁFÕ¾ÅØ@>y¬‚<rˆ¿pšI?a[+?¡wõ=ÔnÄ?*    Bgame_encoder.0.weightJ€ Œ#T;ºp8=	¬Û»9¼½Íí\=(À=X*½šŠÌ½i ¾K0†½eì­=Ù,><õ=>ÅW!=ˆ@<ºÔÓ=Ø=ğ½Ñ¾™Œÿ=Yí½>ô™=]¼‡<5XÏ=WÒ=ƒ–½2>
+Œ>:¤=v	>*fÌ=5àÓ=@S=7V½ó”ä=è˜½¶*¾‘Q´¼R
+¾ö¿½ÙÇ¼	k‡<Dµ†;Rl=˜ÔD=¾¥½Nø=Ì3¾DÏG=Éƒ0¾Œ¼>°[î=ÕÄá½ú½½:½æ½2oY¼$O_½¿‰½v€–=z„$=N`ì=Œº¼¹>É9w<aù=–s¾@“Å½øa>ç(†=Ê©»½Æw½œ	@=”V½GRÙ¼Ğ’~½²™L<ñ–)>Õ/×=C5–=2.À½>© ¾AÎ8¾—2%>`„¼±¡.>iŠ4½Æ‡¨=ãW¾‚ƒ¼K?<Œ}¡¼L  ¾§`¾æôt½NL>'EX=YÏÃ½Ñ+/¾’óù=f">õİ=“ñ?¾Z1¾=¾c½ƒ}/=Ú½\->v¾Òª=Öm?<1¾ ì¾w²=Hğ½¢¯½ÏÇ)>ãë>=Í>ºü=ÜÜ½nÙ·;r¥¼„¬=ˆ@š=buQ=QVñ=*[ö½ã£½ŸÆi»^k=şf>¸z¾w£=õĞ>TJ½¦ÊÂ=R6&=³»÷½Øä¼Kz>n=âÁ>š7·=ªô¢½ÍxÒ½ÕŸ‘=¾Mš¾ä`N=“fB¼ø?¾O>=Nzæ½1áw=ïõ‡½FÜõ¼øT½]¡ü¼A-ö½š½7%å»¥Ê0½İo½Ïv=’Q.>‡<¦LÜ=ÿ%>ÍV#¾P’ó½{!>hqt=OÀ¾9ƒ:;4>Ïg>Ó>+À½Êv=w8ø<ä¸½È©=ïSÂ<29<½ò/Ÿ=¢Fë½ª±Ö=Kòù¼wœÏ=îşà;ÃS=>²†•½¶¯=¸š”»ÇŠ½å·¼È`”¼%¿‡½6œ‡½Á½IîI=<—½Zii=)J½àe*¼òªk½-Ë<½]Y’=¹ñ>^bî=Jtz¼©ñ>ß=uòj½›{£<vøµ¹¼¥¼'Ãá½ÔÆ.=DÒí»"¾½o<q=Ô»hƒ<h^>²O#¾TÃ‡=½g=H…=Šu«;U2­½½/ó-¾ŸhD>±¤>ğm½i>›]¯½Õ1ÿ=%f,=%½Dğ>Ò‡ğ½Ebµ<Èœ¾¡½„SK½ö9=ÿ>¼"<'*>éÛµ»¨ ¹½GŒ=ÿÜ‰<Q©=ŒàÍ½uµ½Vä>Ñ½b–H½šÿz=C½cÒ†=í;õ=¬¹->×Åp½Ôõ=–âö=´”½W>q³î=<@<Ò‹½oãŞ=*¾õ¾e¶©½eñ¾ÀªÊ;Òb½\X‰¼ÜÖ,>Ó¯=t¢/>N[=h‘Ù¹ml¾wët½˜>VÙ=º ¾[zb=…è=§½X½´ĞB¾ñÄÙ={]=ó.#>J¦>nÏ=g:Â=SÃÒ½Qù¼HğN<3º½‘Õ>ˆ†>`Û.¾l=½2¦:°İñ½¦Q¼–ô=²`6¾,ĞÎ<Ÿb¾¡8 ½yÄ½á\=Èd½\¿½?À½Ş=<È>.½Ùâ¥=Ö«=÷=#µı½{ç¾ ›Î<Æİ¹½Ìy ½Ó»‰½E¥	¾qUc=a >Óê¯½£¬<Ğù >¹Ø©¼şP}½Æ´¡½Ğ7 ½“–ß½½fÑ¼ª7½Šqú½Í<¾Ò­>¡¸>Òşæ=Cª½¯Û=ës%=Ç™®=ñçœ=?Šæ½ÕMÄ<Ú½Ê ¾¼<`Ñ»uĞ²=zÊ0¼Ú/Ï=GÄª:fØE9œ»=®Î–;ÊA%ºìl´½Œe:"›¸,'Ş½®Yì9Çªâ½]b°=A½­1‡= ğ¼ƒ›591¦¼?ñ;ÿ³¼ñ+ >ğ3>¢ÀL=à…V¼œıü¼›êÿ=Æ–¾Pƒ>tÇà=ò^&>õ„=¹ŞÛ½Sİ&<Ô÷ı½Îm&>”2¤½_íş½#¾În*>É:Ì=;?=½1+&>Ù~-¾…©½CÍ>6TM½İ’=Ü‡å<Å*¼‡»#­$>JÌ= ^’¼B…w½ø €=,Ød=Ğ =±›ô¼ãˆ½¦>òo<½p¾PÉ¾°<™`ì=<½‚!=S)>Ö7š¼vTG½¾Ö½(š¾¾3>œGÕ=“ş,¾;†>O†Ï½tœ
+¾?è<'Ü$¾Ñ‚ı=Âp =&D"¼F±m=Ü#¾ZË½¬÷™¼h¢½'ñ=Q>!½¾€º=JU½ßË…½"Ó¾ÖaÖ¼š£è=nW)½¦ªÁ=>-¾‚š¼V0>ì|+>W–>ÉÚ¾¹¸é½-Jå=ï¤½ì]Y½PQİ;X>X0Ö»®z³8Ët1½ö¸>b,=]mä½ê~P½<9¾ûT»½@Š@ºÓD‰½Æ½e¼H§=©=Y,^=(Ô;‚½¼¾6Ç<³?>ùU>n°½Š¿N½uwµ<¶oÇ¼ïyÕ»Òÿ½zr>,Ñ-¾Å-¹½aÑ—=†>ÒV>bX>2!=’í—=6½hó±<ÉE½ş>1mï=3s½§xì=sÃ½eû½œ_1¾ôXÖ<Ñƒ;½ï\=è=i¢=1¾şf…=î`Ï=Ææ½Û.6=KgÒ=˜Û.>!é ¾èÅ‘=ö’¾ú¹»gã>:|à¹ÏPƒ½6$½½áö=5·Ú=ÿ…ö½¼ĞI½¢½`“Æ=Ãq£=rå×<Ë¶½Ë]=ØI¾"¡<Il>JŠ5=êü=MñH=˜ô>‡(Ô½Å¢ş½ùH¾ò5Î½7m½¾H
+¾õD(=dÖ¼øM°½ù0½gÒ¾‚0 >œ½¾î¾=#¶Û¼.Ü¾´ŠÔ½Ê'¾@:±½-¼_<Â]¼ôî=#™ò¼-=9¡½ƒw¤<“?>M<-¼)Nºh—İ½£Wc=AÇ–=F>‘ô
+¾4S=¥ÎŠ=Aš¾xx">Ëó€=¶X?>E™=õ[ >œ§=rø=·XØ=©£á=-©:)MÄ;uÃà½ ŸX=NÌŠ=ùÇ4½¬’;B?ß½ß->$»Ø=Ìv>¢5¾3®½1 Í½ä_D½P´
+<Û™ë;Mn!¾˜Y$¾øÒæ= ¬º©K!¼ÏY˜½Æ+½·fã=Y?Í=9›>¡Ş =–M"¾–V,¾^0—½‘>èU*<¦7=Ùå¾NÏÌ=Nìç=z¦.¾'ô&>9˜>¤[Å½G¹¾¥ƒ= ¡¨½ŠáÒ=l|$¾‘­{½ç‚<zÃ"¾òZ{½Ì>#ñ€¼œSo½g.#>Í|¯½?`ş=½®½œ¾ì„"> ª&¾*S>Â[>ñƒ´;-
+,¾<»¾¢%Ä=z3>ğ8ˆ<Z‰È=Ïê==·'½™(½'%>”_	¾ac¾’>Ñ%l½\Çõ½ºú>èp¾ä*¾‰V¾¼·F=D>>ñ¾œQV½DD·¼Yà<½~Ú>l¢=´«À=‹>Õ<¾ğ*¼ƒ =¦Z¾›‘;>gM=» Û=ójJ½Çú=ò°¾vŸ½€"¾kÍı½y>¼€</2½‰6Ç½ “b=Ä˜½Do©½fÛ¥½áR ¼ÁÉÍ½×ê½‡ƒ=n\ª=²BÔ;l÷­=/ ½±¤Œ=tQ<%w>›:Ñ=m\î=Y…=X€ï½I·=†I0<’â<Tv=áÕ¾cÑh½r·=Kd&>øSô=óÇ½ı;­½ŒzıºÔ&¾=ñ§=ùÉ¾J<¤½°µ7>ûğ¾èL>Ñ={‚.=ĞÕº=Ou`<1oj=Ãç½{ÕÒ=dI‰»Ê¾Ş±9>$šD=#'Ë=!G¿¼†‹;a	>jë—="ó¼óİ">…¬C½òº=÷,d=áí½ş¡;4İ¶;‚‡=M,\½,ãÓ»( =ˆ5H½:™à<o•Ê½Ú=q±<ü¬k¼³”<CZ²;«N5»W²~»=l¥Ê¼K>½ú¸;*Õ¼p
+:‡_Ë; =Cå»æ¼½<}ôµ;ã…¾¼Ï¾Å‰=ƒ¹û½p²»Ì[»_H>Ø ï½b	¼Xú(>8qÌ<ßÂ½WÈ«<âÉÌ=x„²½)t=OÀ=6Q¾Ş9(>!üş=ÑP½•rÜ=&õ£½<¤ ¾–D.¾×É={Ã¾o/½»avË=c¤,>!Ä=ÌÎ)¾C—½º«¼f½’£²½~;·<í&¾0XÄ½Íñ¾+»¼í1Å½ÎÂ›½ç÷¾C#>€o==ãÒŸ½ÍšH=’yÜ½A¾¾÷À¼^=51;½aæf¼rş=,¦¾=|t¬=`Qè½á>TŞø½jÊ>Ín¼rfÜ=sÓ >G…<'- >{­%¾»b>Ält=G< ¾<Õ½V„½X\>1=ü=¨¤½8>V4¡=lÂÒ»œó|½~5İ½g¼¾…>	R…½ä<¾2Ö½/’!¾É‚—½®µ“=<Ìğ½ê£6½]<ƒä×½zÇë=´½4W1½UÏ!½-şå½ÔøO=sÏ½· Œ=½™>ê§¾¿ô<dpå¼ğc>DÏ#¾ka'½[f½ª…º½Óu^ºzøN=Ğ¢(>	¾[½Gó!>VÛĞ½)Œô=º<&¾ğœÓ½P°Ÿ=?¾à¾ÊÒì½ ~L=4g<ĞÑ!½HË	=Ïç= V0½ÙáG½<IÔ½áGX½©çš½Ãã½XS
+>\½æ½ùÀX=üÆ¼ìá¼=jİ½Šô=!–<…¹6>|'Ü=ÇÍ>¿ò¾û>!¦F=ğßŸ¼3FG½[”>‡ß= óN½=ğÄ»Dı›=£W>Íªû½Š¾=w¾±h¡=>†äã½ â¼†k¢¼&#x»=&=÷µÖ½²=äNÍ½Ò²Î=i~=I]=@g£=ƒB˜¼eñÁ¼ŸÜ½ãè½h¯±¼¦¾=8$¾4ß>=t¿Ô:Ï¨é=¸©Ó<j‘Ö»z-Ú½Şœ©=³;û}ı=Ì	¾?©½3Aq½5&õ=½>;Ó¼+¯à<‚#Ã½p=+¾er°=AÔÁ=¤”¾ö
+4¾æa8¾Í0=:V>×N)=M„Î½Sí½bW%¾ó¹=û%¾Õ™å=<`¾§—<yÔ!<\=Ò=9¥#½÷½ô=ÍÔ‹=&¯¡<fE<¢C½$0¾P%Ÿ½'X¾,Õ©=*œ Bgame_encoder.0.biasJ€JP}½Zn’½”Ğ=±½9-Ô½ì–=È³Õ½è=µÏ>¦J½¾n½‡Kæ½@:¾=Ş>ˆ™¾ÿ}ù=³¨%=Vïà¼[ğg½$âı¼wË6>Ñ¾G9œF¸¼má=eG½ïRÅ=]+(½NBë½,3_½/ôZ½ÒGš=Òi¼*x@<Bpredictor.0.weightJ€xF-=‰Ñ»Ç¿=©œ#=Cc4¼Lv©=å¿(=)~W=•5û<Z;=ô)˜¼9-Ä¼0ó¼%¹q=PÙH»½Gë½±¼ÆC=‹è ½Á6–¼Dï§=ïµ«½´F‹½¨Å<Ê]ƒ½ƒa¾`fT=‰ä¯»"%Ë½Oë½üi–=ú{;=¥j¦=œó<9õp½³©=¶Y#½òŸ»±2½r±å½-¬<"k½5Í®=~«»Û[o»Ë–¾pó©½– =‘¤=ÛG˜<_½¼oo=°ü=˜Æè¼Ä±º¼K­½¬8¯½¬}­½áó=sä;š˜Õ½¦³ö<[  =l¿<' ¼2<½‡1È<E£š=Ğ½÷#Ã¼m=·ğô<¢¨ì<sÖ¼-%½x–½êÎø<†[¿<<¹~ºÎòq=Œ½%Á½™Ë½E³¼gµ½½ç«¼Ê±¹zÚ0=nØÿ<ì–?= U)¼ıJÓ;ån{½(’‚º"ñ;XI·½£¶i½“·ƒ½(¼–¼Y‘C½øë<Ÿc ;'›<½&Å;÷–n<Y†=ÌÌ½ŠRÊ¼!
+v¼Ò×¨=[Zİ;Ùo½qì¹=F<=‚–¼P» k¡½Tµ'=~\­=7ıb<+Åz¼ˆ”½3£ù<œ;å¡%½©}º=7qC=Hw¿;áì=œµd<ºT¹=y<C½REş»ˆ™D½e±Ù½Û=ˆ;3½õ`½z³{½>ñÆ½ßKŠ½x!§½g›œ½Qm•<«.f½Õ ¹=ù
+<½†0½[£=_æx½Häæ½&3=FIŒ¼t5¹½Ù‚ı<€Ø‘=ÇÙ½@£Ù6Øö=Lb ¾KK‡=£ai<İÀ¾=tjÙ¼ş†ù½T[=Tò¥=â;Ò<ç¥à=Oæ¿»láÈ¼ùè¼à½½*ğ‰;¤ª= Ä¾N6±<æ Á=¨<Wi½˜Ï•½]Z=Ë¦=¬TC=Á|¹IÔ¼Ãã«=ô¶=C2=}Ú¾½Hy =Ã¹=;f‹½şØ¼4qô½üÒë=Ù£<=‚ú==(åÌ½´x=n²¹˜mV½pÏJ½¿¾á;½€<?Ù½œwÃ=|I¯½áA¶½TAó½jj“<ë%§=M«½É'Ğ½P#Û½CÄ4<ˆb\=øñ#½¼‡:W›²½´wò;r;ì<÷1Í=°Ë»rz¾€( ¼âóÑ½Éè·=¤yQ=Ì <oB=;5½ŸÖ§¼³Y½z¬N½¬<¢=ÙµÌ=rX>SZÖ½hiá»9uÁ½mYá½ç½t‚Ğ=°¸=ÿ€š=7È¢=’½½3\¼ˆyê¼`ö¡=h±à¼ÀL½tı=ç>‰»E6À½rjÁ=v	1½?Å½šU=â£™=/Ô=Q|¼õ!	>«‰ï=Ï§=tÌ=;±Š½Ò®¼´X?½<rº= ‘Í<ÏïÊ½ËÃ¼.N<'ü½ç’_¼í?ß;Â½&‹ =5×=xæ6=>Ÿ ¼í½ë½ê"3=A½Ô½S¹¨=c6ºap£=Ağ<Ì²l¼>³·=ŠÓ–<Û[
+>—A¹<9º¦=cf=wä¬½1'K='J»]®¾œÜ=½sW=Ÿ¼C:óÎ½øÂ=¾éF=ÖSÓ;Ôİ	>]¦¾½ã+½`ù°<J…¥=ğ¾½<	Š½÷ =hV“=vFÒ½)š=R.=$8Ã½4=çÙ ½€ÿ<=– ¼^Ÿ‡=¹‡Ô=ï‹±½¸v‡½äpä½¦b£<ÓG?=¹ìû<3tá» æÇ=iù%¼½³æ=ÌzÜ=Ëû€=ï^½üÑG=r@½‚==t•È=%¶<>ş½tÙôº»H)½óì¦;ô>S<túÓ=µE½Êj„=Ë¯¹½—
+€=.¬½îî=úìõ½ÌWC¼¶f|=Iøw=y4<`ô7=v¢M<^ú½$«=¤]W½sªW½òs<òÂ<¥Å=_ÛF½3¸ì½OÓ=3h¬½#V¬¼xü½‰=òÂâ¼=Eß½lØM=Äé=}®½@™M=ª÷=Œ·=¬î½Œ“)<Ë­=“©½‘Ì=»wÌ¼`jÏ=N7¶=aó¿½»®†½C
+>wÒã<¨¯½[ÿ¿½¢JŸ<>>d=Ÿğ“¼>Îd<u`ü=7½Šøå½ìÖ"¼CÄ|ºÁí=!š=gnµ:–G–¼3ô¼\ø¼²{¸¼EÏ>†˜<år>çG >€˜Ê½(û/=¢Ñ‚=ÍÀ½I'‡<æ…u½.ä=”‚ä½ÿã+=·€„=‰ı¼ú>>´_¾½õ4=bå=[v”¼Æ=gbİ½üƒ=«~½/rØ=J×‡½j€½‘ ¾˜'Ì½‹2=¹~<’Àş¼Qô3<;Â½Ú˜½£”"½E
+f=>K§=n^=¬ß ½£Ó½F¸Ì=…¶—½ñ’¼¯—½<øş=‘·#=ô„=÷_ƒ=ğO>ğŞ=Ğ¸<‡.¼’`ˆ¼îÓ]½Ç4¼p=ˆv½Äw+½C&•¼`æ_¼–=Öó9½Âì½m4¡½0LÉ¼èŒ=ö6Ï=Üy³½UÎ=Û£’=Ïcà=bˆ<I.Ù=^–½R¨Š=fõì<·t¼œÀ°¼‘A=µZJ½AG‹½D¼Ö½¹Æ=]²·½¦=
+…½µĞå¼­y—=,ËŒ½s‹#=îê•=ş ¾:I½1<%¥½»kF½è¦ñ<}½ÆÛj½ñh?½»3Ä½ô¤½Ï Ö½ËÚ½ï‡V½J¿O<‹ŸÚ½sF= £=½„É½Šûõ¼QÉ:ƒÓ¥<èQ²=õß½¶QD<|Y½åª¾u=.k°½—ç=E;<´Â¼­T ¾‹™Æ=ærÂ<*À=
+”·<†Ç½iÎ1½3ş•½á²F¼iãJ<ÈÃÍ½Ícè½Vév==D¾^8µ=àa½Öª¼ã’¸=*s±=e˜³=Sâ<ğ…n½xE
+¾¶ö ;‹d›=	Ğ=&Ò=ër¨¼À6=·ÊQ=ÎR½™xß¼üd·;÷Êß½¬.ğ¼„ÊÎ¼İõ¼mÜ‹½×1¼Ûê½^SÔ½]Ñµ=ÏÂÕ¼ÙğÑ½71<º_Q=Ø¾‚=`lÖ=Ù¡…=‹=çU½üÛ=K–½Å4½C½3´Ù<¶½iœ=âÃä½~ "½Í ½/óí=©e6<0t½Ÿ”;%Ğë=.½7'ƒ;¸n¥½ríÈ½€¤ƒ½äİ·½
+)è=Pt=mm­¼øZ¹»H'<Å–<>ºw=œ³°¼ó½0õ<‡3_=ê$°7!ì½ÚÌ(½˜èß=ÖØ=’ï$=W§Õ=.€=—FŠ½ø6d=y–½ç¤ª:†’ 8æîI½ÑIß<åò;=¿½Ÿ7¾ ;¦½ıg½»	=ô½ş¾Ò$½V_¾“Qå<uƒ=p Ì<Zt¤½û’½yš=×æ½bê<It½Kâ½YF=?€¤=}×K½{À¹=<Ü ¾8ó†=ë¾Éç!=ªS¼àÅĞ½AF<†^G½Sh>;§È ½_–¥½À·Ø½|1ù=^LK=x ¢<¾V‰½Ì‚Õ½æê½ÓÉ½õ„Ò½0~ò¼$*Ú=ciÓ¼Gq¼Í]F¼Û\g½91Ë½¾òi½œ_C=:ë½¾¼9=µ:”¼³ã%»dÀ‰=,”œ=Ä
+¾=—§»mš“<7#«½/m¼©¾=ïCô=†1¼–òª=	èÌ½ËÆu=ùFN=,"¼zª‰=İ¶ñ½ óõ=aP=,#º‚^½š0ª½–qÏ½À{<~©ü=á”<êÀf=¦Ó¯=ƒç=’"=qe¥½ÇÏö=Š•t<Çd/<šjà=ŒC¡<~·½ +¿½p‡V½R†Ÿ<87Ì=Ü¦½DU½=¸¬[½Äé½ÔÉ™½½Æä=ò&T¼0Nº½Şá0¼ÈÖ=tˆÎ=7ö ½7Fe½^‚½K‰»½
+9¾œOİ=k‚F;§º˜½ûÅV¼xl½,Å‰½jˆ¾Ï[ç=Êèƒ=‹õ¾¸Pé½2Jw=¥Ç©½­Î½É¨¹>m½h‡½!1Å=ëH°½¬= ®j=;Ê=óçÊ=<û¾½öYÉ».)¹=o`’¼€+½†ö”¼Ã‡½™Ø¸<§?W½iñ0=Ğ£l<ÏÉÆ<·¸f½3’s½ö2T<€¾¿<~Œ¼NËá¼ Ò,7)'Ì¼* ==™w0»¤.•½Uš<§Ã/¼œnÅ¼H…W=ŸÚÕ»&S>½êÄ½½gÈ„½l>=´N`½¼p½ğ—½
+J?=úèó½«=ˆ=]ı½ÅÈ®½Â6“;¬ -=Yÿ¸½6Í=={½UK=¯š<'ä×½Îñ¡=%;²<˜ººûk½i!=Ï0›½hm;'}X=[û†<7ä¾ †=*g{½Ä`¸=)ö¼ºO²½¾%Ö=BCå¼Vø'½9â¼=]´Ï½û…=gÃ½ğGê½Ác§½†¦K½k4å=¾"}<±æÑ=L¸¯½¶Ûº@@¶=F/f¼0®½ŠdØ=a	=[ó÷»9]R½¥®=µÎr=¿Sd½õtÂ¼_V»=ı`½†Ğ¨=6è=äA8¼¤¸_=—v¼:Ï°½@
+½‚º¿Èª½›vƒ=®åŞ½ŞòÂ½Ë0ï½6ß»=ñ$8=4”½`9Ş=Ï²›<ç¹<T6³=,Â`½yu¥=¤ª;1Gç=ñô=Ü±=fn†½1•½şƒP=RoŠ½|±=/PÈ<¡ÅP¼Ìf«½7À˜=¤x=º§1½ª4Ä½hÁ½vu×½*+Ö»9üÔ½Aç¦¼{õ›½ß|‚½Ğö¼Œ‚¼ëŠ½#~°=g~;İ@ı=Éà]½Vºª¼8“½Ïgò½•_½9¦F=Ù‰=Sõ=§Ÿ½¤DŒ=¯õŸ½ée=İ_y»¤Cö=_tä½ÑM=÷JM½qÂ=Á³é½S=c(=ÌfU»øı¼{ÉÀ»ãäú½6sH=«€<Äé…¼rºµ½¨èo:Áx»½AÙÇ»†š½q2m=,[=â°‘=i3Û½yš›½éÒ=\>Û½=Å½æ“=Úëô<½ñ¾ÌOŸ½ ÷¼ok+½®¡>‰;Ø=—L½¹Ë¨¼_3==Ùl„½BPÅ½‡·©=ù¥=tŞâ»Sœç½×€g=ğrñ½+`Ÿ½‘¾¾=Ãš=p¨½=ry„½ü˜,<—Ä:9'>‚¼H2	=¾VÄ:½­»#	«½ÍfÛ½ÜƒÈ=âÈ…½H3»Üù˜½3$‡=zU½	É=´£Ê<qæË=¡Œ¸=äU¬½K
+= Ñw=\é$½bÛ;=˜ÑŒ=¢<=oÖQ=(½œùö»¼½õ<ÈQÔ= ¶í=~/m<ñ™Ü=©½4GÜ;ë´‰½ùá]½9‘»§â<|,Œ<” =Š< ^=Ğ ½ééÌ½Òx¾İĞ•½ôD­<Ìt¾_½*ê¾ê4ó;V¦0¼Ş¾ß0¾»ğ½Ì-Ä¼™‡®½N¢‘½¦ü×½PÙ£½¾TÄ=h0<˜½ÆÃ½šÙ,<k¿h=ÇÔø½*İN¼>“­7\F=ƒI;=ĞÕ=Ğ²9½ $Á;–Fò<NšY½®v\½×¹²½!Ù¨<c =Wk=!îW¼˜[½'5¦¼qÊ~½OÍ¶½ät×<Õ=¯Z=Ÿ°ì½£!½z6>ü·½1û›=IÂ=]ÆÈ=°¾="Å–½ëÿ¡½	ó=´Î¥½²©B<\á—=âˆ¼[¤©=™eş<Şh½<¨¿=qøw½Ø>shR½Ú¦»½å<S½A[t¼Â™#¼B3=È=ü„×=±¶½"Ö½Ñì°¼4ZZ<.³ğ;Ö_='Ò<…Æ<›Y/¼Ùô¼øîµ¸ŠŠ>€"…»9[=$3#½³Å›<Íı»Ú¿Ó<ö
+Ú½« ·½À5n=S6d¼b’t=p1‡=*å>É9k½è€<æ=@`=”0Â=y¡}=7ì:`Áñ={›0¼øêë=)W‘½hn†<ŠO=I£¾Ğ“ê=@*À8ĞÅ¼şöP=™Ö½¶òÒ¼©û]=¡›½®Ü½uE«½&şê=…%m=ıÎ½-<½³½±Ö< Ú¼¯ç½öÅ½-NK½ûi(½ÑBà½,*=òÇ½mOÎ½Üæ=ÜÜŸ=‘Â½Ìf¤»nZÔ<1Zt<’¢¼O.>'Â¥<ãè)¼­³M½6ã=wß˜½¢¥ª½™Â¿=ÅBÙ<oT=/0>S?-½M ½‡¿?=ê¨¢½²ºˆ;P£9Iìk=:iV½‹±Z=ÍÚª;õD‡=îâº¼æèà=`ËÇ=¬d=~”‰½+¾·:BÀØ:}¥=´Ü"=-ãö;È=’½—7­=dµ½Yáì½W¯	>ÛÉ>×x°=½.V½û‡ >: ½C ½½ÙQ…=q·€¼S8t½œÏ=‰³Œ=Uˆ0=/l=y#©:Ñ}›½I<'Jª=\°»½;,ô=—5¼ú•=¡9B½+«:5Pİ½U‚²¼‰4ƒ½$^w=Pæ=¢—Õ<—]Š=ªH½êíÇ¹¨øY½q==$«º<v6=i®Ñ=ŠÔ·½ÎaŒ<MIÂ½ıê€½	ï¼=?¼<
+ Ş=œ»Î½›ä6<c@½ñêÀ½ÎÇ³½Õó<³\Ô½´¢ù=¹=À4¯=şÍd½ı©Š½}×s=X¯É=M).½´®?½ÓI§½=È¼½C½ïH=X‹ª=½¯ã=?ĞÉ½Um½;¢¾½ ©=Ğ7X½¨“Ä½†s®=Ñğ+=¨v”=;œ=¨ª»ˆ]:¼Ş÷¸=ù»~ğ=rG=¤!}9åaû=(Ó¶<-uÈ½lÇ ½
+3l;Àt¥=o¼>#æˆ½“Â<£	=ï†=•X½{»E1>Ğ¨Û½n½IW£½èôç=‰à²½_m¨¼¦¦½/S¼øo˜=ëh=6‘ı=¢‘=dù©=V“¼0¢=¨m¼“Í½ ßú½ô•=ëè=¯\ú½Yˆ½öµ‹=[7º™³½¢†I½âe½}…½HI>wÀ¼ëZ=İ)ß½*ô¦½aí<_W™½%Çâ<•*S¼îvĞ½$Ø½‹'<sÊ½F#‘=Öw=¹U¯½ZP‚½psë<ÕS¼y€ı<Û<
+f:õc =»4ñ»œ7]½4M¡»ÔQ¼–/=”LÔ=Š›=‹9'=è/Ã=å3½Ìp½ûU¢¼¡‰ì½¥Ğá½rÃÍ=ä¤ˆ9_<¾ì­’=Æ=´S<b `¼rS’=9úğ=zN½õ³†½,¹¯½û«™=¢½k<­»èó/½!Å¼½{	<œ†½2Ñ»)¥Ú<®IL=»Ìœ½Ïßâ=óTO<?À†½SÆ„<Tû¹½P×»ö+‡½2èd<ªó¸½¥´•=úKF½@Z%=–Ö.»½«™=!™;Ô6Ïº/º=‚¨®9/Äê¼¹†O½ç°=W3;ºÖ½ğd´=bS€½»Ä½­Øm½¿T—½Á=¾¶@¼'Ñ‹=‹W¼½ly=WÜO½×[
+¼½â¾»)»k½¿È¼“»¾¾Ä=­AÓ=&=÷gó½©‡¼‘v»<ví¼²\–<oÒğ¼…•Ó=	İW=A+=Ø2z¼G+b½Ÿ7>¶&»^'¢½cÏS½Èï1½w[ù;­øk=m Ù;á¶I¼İQ½‘N½²‰½!äE½û¸I½ƒ){=£9œr’½¦®´=fJÌ= ¶@<çî¥=Ó=bşÛ<éN”½¨<=½’š[=Äç	>k~ş;¤ >ñ½ÅØ7<#"ã½ s=Rr½Èø4½ó/³½ú»=”½Kúp¼ÄÇ <Äs/<36‰<Ö ½ØPà<&Ì	>O$×=’y‘=Ù`Í½‰ç<æè¸=/r²½HÛ=šÑ=¨M†½íÙã<B‰æ<Ü ê=¨ÖÀ=K4ı=ôª·½×qÌ½•ØĞ½N E¼_"Ó;”x=ÓH¶½0/³¹I}½lñÊ=ƒºZ={ñ½6ã‡=æÏx¼w¹½,4i½åÄ=ïü>¡×X<¾ ¤½=.½ n¨½[øê=s!=S÷»§õ8½r¨g½Áá<b¦=°ıê¼àNˆ½¡°½+Šv½‚»¼èğ»æ®ö=|¾½‹L<áik½nb½Î’½O_ƒ½šïÆ=ûZ½g®=¡VÒ;tDï½ß İ=\TÇ=üª÷=ÎN}½ÒY‡=­=¦Gw»µ‘;ÛVğ¼ã
+w=¤­ß=m®b=ı)Ç=¯Ê=ó½É=à0=}#u=vÚö¼á½,rî<ˆŒ‚¼íî:tõê½ŞÈ=R¦A½ÎGå½gÒ½5Ü½PÒ½xH>ö=d€½ÃÃ˜½fíü¼Ç»ª½qÍ¡=cC3=ß=Lµƒ<¶„Î=©O==ÕA=¹Û*¼à0Í½cš›»^ÿ=ˆße½M>Ğí¸½,†Å½¯Ÿx½hwo½Ÿ=Ò5½Ã$ >«$H;‚ó9=¦² >¬ãÜ=mm¬½Ól°½V‡0½@OÄ½åM¡½´%=§?½+E½ş­Ë7íÿq=¦®Õ½mf<‹ª’=9¼zÇ=ú@·=­2“=zÆ
+¼ızí=I=¡Á½•rû<0h½îæ1=-ê=[ğ½Röè=ƒL®=]î=ÓR=üÿÀ<â@Î=¥.Å½¦v½8Cä¼ _İ<ÆQ½ßÕ”½ †Í=Ö›“<>Éa½v¾Œ4=|a8=ÚÕ/½¾ÿQ=(|ƒ½çH­=X—‡½¼Rù½Ä¦Ï¼‡vK½,¼Œš$½å¾½:
+‘=zşÄ½U<¦<(h¤¼&M½MÔ=Ó˜Í½®D³=Ó ½K¤:R¾:ºÁ½°¯Œ½CÒ¦½œÉ÷;âå´=’4—½2º<jC<Õ…«¼=‹½!¼È¾'&½¯qÊ½×g¾ÚÎD¼‰¨I<gM=jqô<nş¾ØÈÄ=€ˆ¾½×°¦<Z6Å=™O=g’é<˜Çì½Fi¼ìEw½ÜÏ]½;Â<ÈÁ¼æ¤P½™Š^¼„U=Õa>;:µ=¬×Å<ôºÎ=*‡<vªÙ=&|ê=Í:b=7;¿º)Ï¦½Xn—½œÿ¹:¿@¬<ñét½£%‰=‰Cÿ½"•Z½§"œ½âwc½Ú‰—;¹a>B>%w·=¿Ë=kK‹=3ú¾çš¾dP%=Õ–½]3p½ª¦=[-½B²‚=5=ËÏ<õ\:¼W_´=ĞÖ=i¦Ì½ßÑ°=FWÍ<\İ½æg7;„ÑÁ=T3o=`²¼¼{Ir=U´ÿ<ó´\=·Çe¼6äâ¼ööo½ÜÀl¼Laõ»IJé=×7í½ıy=·Án¼Ây½v¯ˆ½_ö<|5E½_Ì<í¿¼¦å‡=”V¹=\˜¾¼Õå`½ó×½ä‰Æ=¡•½ñTºôĞn½#—‡½SF¦=ô =!$ú=Pñà=yJ>=ØÉ=t+¾8Ãß=DUó¼øÛ*=Ëmà=J–¹:÷¸½åš€½÷=‚;„™”½¹šÀ=T¬³=»5•½„]½v”@=°¾¸¼·…=%×»xÎÀ½'£=Úç°=¥p)»ı&½¡×½¥ø›=ç“z:ßÅ»=2Kç½ƒ¦=è‚½™­½šè¾¾Z6†@²½öÔ=g0H½!¿¼ªù|½¯â÷½5½¾¹hÏ½·ú¨=8#¾ÚuÒ<_u=wr©½±½µÒ£=<~u½äº=pJW9–‹¼xf½ Ï*½‰³=Ì.¼‰¿½½©°R¼è¾L= <ô½²¶é=íÎ@¼óÌÁ½ĞE~<®)_=G
+½¯4ô½Ø¤½º‚/=ëYB=1tR=¡¿
+=PDV=–¾;ày=—8(=í\¼ø~†=Úw½uZ°½”_=ûš¢½&‹'½} N<«)b»ÆÌ–;–ÿè¼Ğë=#½÷k¬=×I¶½€Ty;IhŸ=‹¶ƒ½ìNY<{Å½»•	=r¯9QŞ½ĞeÙ½&‰=–­v=•=Eœÿ;ŠÜ=5"¼
+|½ø¶½ÉNß½Ò®£½x l=´Õº=“£»bÌ™=ìùÑ=IÓ•=¿Ú=¶‘Ï=9—Œ=ªÓ=¸î»=ß¥ò½.M…½ÉaI½‹ñÊ½3$•<º*-=÷½å>ƒ°=7:é=ŸBºZØš=LšS=6/ê½^_!½Häá=Rcà½ %>ÉØ¨=…¹‘=_#½­~P;+O¶½ˆÍİ<Ò$j½¦>ÿŞÒ½º\E»jêd=4‚Ü½¢Š*</±=ñ½t#õ½½
+MÛ= 
+ã¼0®½*¶Ï=9ä½2y>’Ö†=fô^=ìé¢»§øÁ;—Áç<2Z½)O­=jú>ÕYºUÕ½ahà=ä>S½O¨½R´b=]=5=`ş­½!¿*<ò >®õ­½²–±=7w¯<i¹<Ey“¼2	=YÎ=ó½Ş™=Zé=Út<5®q=GYå=ÍJÙ½äÓG=dº¼¤Šß½-…¼C!ç=²%¥½ç#Ã¼ì;½üçù=–Õ½¹ıß<0¾¼¡l	<tÒ=¦&> Ê¦½ˆÄÎ¹ÎùE;ùo”¼Xî=Õ!É=s—5=;Ìc¼²OÅ<Nlj<inŞ½â„>Ê9¸=ÙÃ½íŞõ=¼ãØ¼Eİ½Ô
+ü=ÍC½9ˆí=•«»Û¯'½¸=ù½+½-Ş=êÿ8½›œ=·şœ=Ç1Û<n®_<³“#½*B`<C	­½Gît¼wG=ÕTm½¡*Ü=¯÷;=PŞ¦=*o<–.º»Y=Ô€Æ=×%½Yº =f½ï¤=í¤=qC½è„ï=õH<«h‘=w£z=š&Í½ŒR¨½è›½0Ær=¡½aŸ‰=˜Ø>œ•­=Š@j=¾Ì“½³ÌÑ½]ğê=Ä©¡½ß¡ß½¹f7=¿©q<8ô}½jX=sšß=à‡ƒ=óç=}©=¨Şù=ıp½Cö9IRK=óØu=^Ø€:BEí½‰Æ¼$@Ö=³x”=Š‚=·¬H=yF×=èGÃ<;ğÚ=å{Ğ=>§‰=óïO½rÕ‚<:ª½|ğˆ½«’=Ùy:ëk‹½†	#=l]¼<Ê`Î=ñ"=Ï Õ=şk%½‡Øå»ª}o½o7,º0ñ<ÒÂ=‘»ø ¼¾+¸|½:ú=ãBë½Ó9„<l´<S`½è¢¾¬;»¾ù½/`h½:Í=½ß/¼½ú¡½ˆäa¼˜#¼ t‰=gÒ‡½Ü°ë¼óQ=³}-¼û)ğ½ÓÍ<Ñw-=ÿm½å
+¾Ş °=Ú”¾Yÿ©ºH¾†#M<˜4½œ:=:•:ƒ¼Ù½­7Ş<¯À¬=ŞÅ»ÃÅX¼»[>è,£¼mÙÏ<v¨½­ğ¼‡šÓ½,“½ÙÕÊ½8P/½x;=ûˆ¼.·£½ˆ¸ºÕÖù;Â¹–=¾–æ½×Q½ÈÂî=©ÎÅ½CŸÓ=aä>\YÊ=T±–=Pó=	³C½f°ö<rP½ú‡=š°=îA%½Zäö<ïæ…½ÂÑ°½63=•Á½L+v= nº‡õ=gm=Àï½ XŞ½q>D==D-%½&@Ê½ğ×½DMn=ñ–»¨ÒÆ½-q<)¦½øó=ÁhÙ=ñFx<
+O=nÈ“½¼¿=Ùîé½î[d¼+DÒ½ÎL<SĞæ½3¢½Fï)=f~8=êWÔ=9` >ä|©=Ã-ì½> ¬½c–„=VC‰<³Vu=±=ÖV>(”}:;—½ÓÉ=˜ï	½Œ÷=Cl>>?<ÎùÕ½“»n»p›Ğ½Îô"½¿Û½	Ó½eYİ=Š¼™<+Š£=´4&½&5¾›z=ñø(=Ú?@=Ñh<÷B½{íú<Kœğ½r*…½o³<-¢^½Y[¢½ër¼]ûÁ¼nn7½Ù]Q½Ó=Î½rŠ]½†=<Û«L=Dõ
+>éØx=™Â½p ½~jŸ=Iæ=—8±=A¾ö1F½=äA=èŞ/<^x½›!=rº»/w½¢pª=‹MR=­¾€Š•½"Û=t™œ»\$;¶×=+†»½zßf=bY5=^Åª=åpR=—˜Ó½TT=Ô½Z©9»¢‰<Wg¼¾7=†å3¼†|œ½tK»=“°=zS§½‡ ´=J÷ğ</¯½t==P P7´†½V&=·OÀ½Dö¼²¾Á½Ë~Ü¼Øís=4“=µ‡¡½…—Ò=ùj|<¯}V»¼:ôá=)›H¼Íœ¼¼?i½Ë›b=|J½ÿÖ<J-€=S¥Ç=ğíE=b«Ä½&ÅÜ<ãÎ=ˆ‰½GÕq½Ï¥=¹p<=a™¼g1½Ûµ½8ï„½< Ì»x@½î~ƒ=Íé»½2¿½Ú·¼á}—½ı=åu%=Œ¤‘=]¨“½I¿Ô½jàà½²;
+¤½ğ¸ˆ½T‘’½¶ØÂ¼Û©˜=ŸsòºZÛ¼¸Mz<¼ãœ½WU¥<æõ¥»çªÌ;‹yŒ½²òƒ½JèR<Ìşç½Mby=ŒRs=‡z©=µ›ä=Ñ;½ÜN¾½¶X=”j‘=BÅ;|Uş:ã7½ñ­ï=W­ş<R»Ç½VS¼X:¥=@CĞ»m~N½s-½æe¾¼Üv	=ØãĞ¼8­•=a=ú=Ävˆ½üêy½_gÂ=Ú®½ø"s=V½–`Ì=·ï<çk=â¾ŸÎ»=2T»½ÔÙ<vyr=xÖ¶½]FÑ=‹Šö<`·;‡|Û=ùÕ–¼ ~H=MD‹=._Ş»c€…¼7×½Ô-0½‡y=Bç=MBì¼ÅO=z?»®%©<±D¯=ÄÄ}½ïô=Ë—¾^©É½¢ô¬=9½Ğ=•^=úWˆ<tÏ´=Àß9<È;¾AZ<¿g½²DØ¼ —‘=½ÿ­¼‚ûª=MCí<`²¼½Ò×²=1'°=¦ĞË¼1¥6½Ğqò½¸Ô½ÆO½¼·Ä½êz¼’n-=uÿ…½¬3í½Ğ	<:jİ=æ‚¾rö4=:Ä~=2‘½éß*=¥}‹½Á:¾940<væzº¾•©=åí=Ò\¼º `=A9®½W$z½H‡\=J¿Ÿ=ükö½#”=Ş~9àÊà¼tí¨¼ÿ»Zû
+¾§½¬o½¡ÕÁ½Äê¼½ y°¼Ã2j¼8õ®½ZA¡=Ã‰==‹YÕ=&Lø½­Ã¼½!`½	AË»ÚBÿ½¯´ù¼ô¨=êı½4>+½‰:¼‚2o=\‡…=œÏl=(½˜È§½Ï¾ƒâÔ=êCì½rzŠ»@=Ùc¼éqİ=ÜËH½a÷=ª½’üD½§in½=Øb½š>·<W9Ü½4Ô¼=Ñáë;ú>>	Ë={©î=¨½‹òÛ=¤`r½|ºğ½Zë
+>mr„<ŒéÇ=òûş=§3º½ÅŞb½—í½\Õ>µ½ÅŒø=§‘½‡_h½úZ½Zw<Ï¨,=È[½G÷I=Çï=«•<>³=G=W
+>›<j=r::=<S¦=»¤;CÀ†½“1½­(¤¼|½ç>×¶é½A;ó=‹ "½Yúb=dæ÷½Ûˆ	¼Ğß<ê
+<ç†=¢=¸nù½VÆ=vÓ“=2€½zı½yi<~Ğ…»M7+½¿ÔÂ½®0$½ñ£‚=2ì5½¦=‹È;8˜Ï»VmÌ=p—½ı”ò=Ÿè¼=õå½ÉÙ<ñ"©½ç:Z=Â™5¼p±u½.ıP<—ÚZ¼ëHh=zíò¼%æä¹Q	½3d½l½ ñÌ»Qò½=	Š&=ÂŒp=¿/h½8^=w{—=K/Z½ÏkÈ½É<µWà=¼˜´=²•”=.¾½w(6½eou;ù½¼l¿½¼•¿#½Ğ,Á½Ü†=dÿŒ<…Ù;ËÜY¼z{¦=@(ş=@ÎÈ=n°ç½c¡½Ş„½I¦¹=Úš=Ç7½ûl»½ÕQí=b½*jm½«G=7@½\&à¼M)¼Ò¨=LÊÆ=ñ½qô‡½{oÃ=’°G=vŞĞ=²kİ=Iöõ¼ßÃ<”›T=+g¡½k-Å=äQ½º­R;‰~î½áˆ=~ßó½Ğ‚œ<å";AÛ<wÎ=ë
+>Ê½½S›Õ;«R=gÓ<½?´-½JÌ<&Tã»j½Òs<‰g=½Wp;¯8R=ÎÜ¼½y¾D½îß2½™¤¯½¹½*à½ßy½¾•=ÓU‚½U?=g =;VW¼Í7µ»àY=N5ü¼$§C½‡D]½V{P½†Mû½Ydá<)ÏŠ=Ğ$™=sªÃ½8¡°=À¾ùµ¾€—½ÈA»rÌæ½:Û‡½B®o½¢ÊÆ=Ï1Ù¼ò=¼G‡;!H…½Úó’=ÂFj½L4½	°¼rvã8µmæ½òOŠ;PC·=â½÷½~½m_Ò»¿«[<2|»=!Cî½Í'Ä½ƒPt=‰£«½ó½hÄ½Kt¾VÄ<ø‹´½bš<İà½k€=¢H»ëí=jĞİ=±Ô]½"?µ=ŒŸ½úàÒ¼Ï@ï=O½¬] >ûÜ
+¼uË½£~<6.ä½‚ïÁ=×÷=ÛX>0=KJ†½`¬¹=†v¼_>½¯Z=µ
+C=S”—=è,¾=Â÷s=”T=^©=›	X=íOr¼øcQ=8Ô½šLÀ½"Ô°=:Ğ½W'W½L#ó¼íÑ½î¦ >¢1µ½Sè½~©> „°=?ú)½éVÿ=ˆ™ò=”ĞN<4«;‡k¼½XĞ8:ğ<ˆÛ‰=TÄY¼cN¢½&<ò- >Ÿ8“<[t<‚î\½ıäS=tnå¼Ã´=±"£¹~èó½¸Ú?=_¡Ù½z(l=1NÔ; ±½ÀJ¬½è÷Ó½ñªÌ½Mã½÷ıs¼Äñ°½N'¼½°æ+=e¨<SŠ¥<b®»xJg½Ö±Ì¼¯dY½#ß½‰òÚ¼RÜk=›µ:WPş=·â½=ÇN½^ğ½/¯Ò¼gš¼:çû½z·½ãâ‘=2uº¡zÀ=wD¼€Ğˆ½;wÀ=Ò;‚;¶ô=Ei›=ş¶<ùÖù=¹» ‚½t•ä½Ù9=;kG=g'¼¬>ã=„×½>û2”=û§¼sª½óÍç;rñ½+İ½v½Î»¤¢í<Vf3=3âh<Bà–= ¶ñ=ßã½7•ş¼ËT‰=ñq=§ú´<XÏ=öœ=ë„“;ü¤=‰ç{½[¼¿1©<àœ>V®†<.Ôø½Q×Æ½oœÇ¼”h/½Vï½*j3=›ù²=Á>®˜Ü=Ê{ü=O,¤=hÚ·½à¹=Ïe´<ú*N=t¿i=€MÉ½›‡ì=Â÷¢<¡¾½òÅê=‹àí½ J5½¼c‰½<Ÿ£;(£=~qf¼‰»¿<æu½øŞš½¨b)½óÀ½Q¨ú=gæ½]‘‰=÷:±ï–<3”ò=‚m*¼ik_½Šˆ”½Î{<ÚRş¼œ=©çåº¤"Ñ¼Zt¼wÍÜ¼ï‘Ó½Ì¥w=8âk½=£¼A?Ë=Ôö½<bm¶=q ’½DPŠ=ßA!¼_ïO¼Nü‡½îå>=óĞÄ¼w5¼4a‚=Û<gÀê½±;­5ß=‚¤¼«`J½Ô•Æ»\øü½¡uC=ä¾º;½ú¬‚:š,õ»å—<stÚ½†¦£½ıSã=Æ-F=¦„}=û÷İ=Z²ã¼rDr½ÂE=hÀ¾mE\½¶<ö¼İ!!=$ğœ=ç“¾áj¬ºùÍ½3²½¸Ñb=&–¡=í²~¼ª¤B½2n<ª¢n½›	M=
+½¸=0_ >Œf=Ìk =ôeª½€:u=CÀò<‚ŞT<X7|½ÖÏï9Ô¡<(€±¼0gD½¼A"=ØÎ.½¦ôœ½NÂ½ƒ~ø½Œk=écµ=ïê=•+Ù½ğİÅ=ç$O=­JQ½ş	Ä½Ãlu½kŠ4=|õ=Q–@½ƒ=<Ì<Nr¹JW€<¦(¼È˜a<O*¼‰’í½Õ­;XZ»	­;¼çF˜½ıåZ»AZÎ=î‰ã9Œ, <•î½˜}½·8Ú½áë=½§¼ZŞ=ëƒ7=$t±= Îõ½ØR¬=áêØ=í× >”“½§ùÎ=©ş¼8®=‹P†½%–=ÓÛj¼àã=¯Œ+½Ú*>ş„>ÇnË=™ÓÖ½+½F=ÙR½ã<<y\>`À½ìì½}cÍ¼å3> ®½AÏ½bÂ=T7A½mää¼bËª¼²/@½#'5½áx¼K°=ıÑ½âL.½¾ ½µ›<eU4½òæ<e§ó¼ëĞ½¢¬;·,”½‘=#tæ½7Äš¼oñu½F]µ;Ñ°£;h>+€=²j=O¨’½±ªÑ½DÈ¼=k—½h½câÔ¼è B½4cØ<"£&½¨çğ=Qƒ½¿r~¼ûï~½–«Å¼å±Š½‹'ã<,¯¼¤™[<3¾Ó=æ1>%€4½¢¬{=£ï=?,¼#ç-=Ççd½ñr¹½®šİ=µc=Ä0‡=QôÕ=Aî ½ŒÛµ½b[@½.Š½(û&½RR€=*Ÿ‡»CµX½tĞì½Œ;¶½5î½…,L½Úõ³9éY=ÖÛ¨=ğ¢²¼@æ¼6Â|½¬[½&qb½Ÿ(½ìTÅ=qÖ%=ß7<Á©=ïù‰=°½½Ÿœ»÷‚½˜Ô(¼úfé½{¥Ì=´ó>*†½¢Ã½ÙRÇºµq¸=Iªn<Û*š=h™½dĞ€<ô×J=öíÁ¼‰œ$½#•*½E¬Ø½ü·G½À=p@É<0ìæ½ÇpÛ=•\®<û¥»]Óm½~=ÂË½ÒSÍ½6ÿò½Ñ ¾ñĞ¹=î)‚¼f´Á=°¢Ğ½‚Øé½_h©=•=ß×<´|‰½†¼&é½–Åş½¢ù<†G½3MS<Îš‹½Ş•=8Oã¼P"=ìA=Q÷¹=+0+=ÔcK<}Ö=Vşà=ª!©½¸n º¬½dØ½fŸK=ÑİÌ½“:N=°ÑÊ=Îo½wò=‰à»‚3ó=:4=IAĞ½úâÄ½Nÿ>I×i½äÈß<Ï»D
+½ÿY­¼?Y-=h«=ı³q½áÔ­½“F‚=®œ<×â=±d<ó<Å½¹xİ<‹$9=É¿=èìn=Ùpø<{ˆ½£—=Dæ…=îVÎ½eº¶=E(ã½Êá½ÌCh=2²'º‚ü™=Pô<ô¨ê»šŸ=¤ßû¼öÆ=R!˜½f§½•jå¼ÀÆ½0›¼Æ…½×Ë=	7Ì½<»¿¼ +¿¼¬?>IÛ…½Ë‡=zÈ>=˜ÿ½:â„=&ó½Zº¡»zìr<…=­¯ñ½:ó5½¿ú*º8˜Â=]Çè=Ğ½cvJ½á2\½|êÚ=m;5½­i=š&Ä=¬ø;¦bB;ï¤™=qr½äÕ¼)t‡=NÉó=šX&=³`5¼SŞ=‹„½÷Šç;ue;ÕšÀ½™05½7¸½Qkø½sİ=õÀ<¥©½™L¼X;í½¨Â¾½Îj=ÕÈŞ½V<½FŠº‡Œ=† >ÆB
+¾nÂ<<h=²ÊØ=%v¤=¿µ=!aª=Âß½qk=P|=Xgj<Çä=xNí=0Ú¯½z‹R<Õ5>ıq¼M¡<ööv½ë¨Z<FÄN=½(Ú…=»D½…Â¤=Ç.æ½Wc!½·ôF½¦ÜÄ=Âk½ç½ed>Ï{«½KË½«Z½óÊ–<vÙ=&k=	É<™P;¡b>ã„»Ém½-€¼£T|;!¾ñç‘½ÌRÌ½c"ÿ=v¥½7»é=˜>¶"â¼ÿ¥n½:†È¼SNè»øø×½´Ã»‹ª;cÁ‡=îa‹½T‹½æÅå;í´±½ì°=T=¥=Ó'/:gªk<õ|Y;ÃÀ=Ëç	»'X¼”ŒP=Ğ,½¡Ï<Tx¶½˜ìP½Ú\ø=ªV=@‘½Å$¨½©a´=Á|=ö`’½/Ÿõ=«V¨=Áõ¼´½«½7•Ä½‘«<ü=ßS=m?}½ô¥ë½n¿…½r X=Hš¼Û¯O=ñ®ö½d’½Şûé»g„=Eñœ½Ñ<ü=³¹½¾%=3á”=şv=Š/ò½ë®:½p<O=»·½$W½Ø}İ»Û×£¼M}½õ–â=uÓ:)ìŸ»'ß—<”çÌ<ïÿÓ=)Ş>“üj=@ÂÛ½+ş=–½¿xŒ=¹ıL=(e>Ée=å¬=ğ²=öÁ¶:GÚ©=æqÕ½#â±½µ‰ó=±™=GüÊ=A`²¼]’ß=@·Ğ=È€½ğ¨½é¬¼$0=y=vr]<]i”½íãÓ½TÉ‰=hGï½ø`=­Õk¼u™¾z×K=ğ¼0
+Ş½§ :¼'2Â¼/_—½£ÔÑ¼Èô¥=Uêÿ¼`i¼ÛØÜ=¢P¿½<?+<I­®=PŒ=†[ïºm—Ë<´Í'½Ut;½TC‹:¦ì†¼gÄ’¼;¿¾&H½@x8=¦7©<î¼½”ã½ô‚=2’Ş<(}=ÂI<Œ8¾wy1»HGì¼tâ<9†¦½ıÛ¼TÔ’½ÍÈw=¹ùõ¼Ã=Ã£b½©oµ=N"†<J®Ê½¾(];„Ê1=éA=2ıU;´ºÖ<¡Ùª9­ê<:¾¹=®œ–½Çz1»XF¿½Y°=œI¤½XØ=c½×•½·.V»æÎÀ½N«ä=¡Ÿ§=‘%¼ŸH½7Æ½İğ¨=DÀZ½–ä¡½ö m½kXÛ=ÉüP»à)™½Ø³ö<4Ã==¦T½ÓüR=k…úº”‰³<Eó»=‘?1¼ü¢ø;T¹½	@`½;X¿½/1=Y‘<Á	{½7ù•=ÂR<–ºË<’ÁY=ú9N=-x=¯y“½„ÈºÁ­:Ùu<kŸ½ËË =éŠ„½—á©:Z‚ñ½RÖ˜=öÓâ=*‹¡=½{‚:;ü¼E®‚=RZÉ½Š¡<¢½*Ñ=‘m=JH5=„8z=j¹’»”_¼\àÎ¼vÓ=–†½½eE=#Ìù½%İ¬<•]¾êÒÛ½ı0µ½tùß»‰<òj=”oÇ¼r¼½ãËÇ=„Ñô¼Ş°Ò½ò²™½åÒ½lxÌ=^pÚ<á°¾®ô·½g‹„=H; Ù=`C<;•‘=Oº=—Üƒ¼ä8{¼Ù5½a¬K½/E=ZQ=‘ÏS½õbe<JW=™ç<LF½\LÁ=h8Â7³×ƒ½‡ùi<™bƒºĞ­<_Ñ=5{K=Şã»Y¹^»“Ğº ×‰;I±< ‰™·! ˆ<è¿\8qW	½MÄ¸-ˆÃ<v~D½]‹½˜¶iÔ=Ë½ÀãS:ˆ½ò;¹Æ¦<¾‡Ú<³«:áK;½I 4¼hÛÈ¹-â"=ÈS‡½A­º¹ÿ:pbL½G",;ÿ_£:Ö¦<,¤€½şÔ§¼>:Ï4½2c½¬ÛÔ¼ğ§½VñS½šS:»îd1:ş4¹äÄ¸^M³7>
+x¸Îğ‡=Âmğ¼¾¥ô<—½Ø„Æ·-s¹ĞÀü½Á]ó=éıÌ¼wõ‚=şéğ=çÃ =Pya½ÏA[=R~<ôL¥=`©×¼ÍêG½˜Í½wÊƒ½°<\½­ø=ß¡½ Úš½ÌØ¡=hma=Û°Ó<xfÄ½}ó=½ÒÊ=äÚ&½!O>ìZT<=õ\»µí–=Íë½ÕE½‡ûˆ¼K‡«½Ö™½×½)Æq»±¢à=‹¸·=o,½ûÛ=åM½Ğö½	²½¢T=Z¯’<«£Ÿ½'$ş¼vD­=dî˜»@Û*=rÃ=€L3=†±¸= Ş¹¼ğSÃ½ä§ë¼êşË¼q'=@qõ¼g—=-Z›=ÆÚ½b‚Z¼Š(ä=H+Ô½	¾=#½±_Ö½ù¥ş<¨;Ë=˜ÇÌ<HU=)šˆ=çi¾”<œ?“½9i=¾Æø¼´–ª=Š¼Ã=XŸÃ¼Ë…½,‚à½$ˆÕ¼-r¾'ë =œ½¼ğ[=Æ µ½”ˆ-<cÕÃ=””½ÂoE=xÏ¼Úú†½Uc<¢Ë<Á½>=e[¤=«Y²½
+ŒÉ=D€É=ƒœ
+=[¼½K4½îM¼F­ì=Ñ4ö½Ò‹ƒ½o#è<¢à9:€É=Sññ½Ì.¼(Õà<¼–òü½½í½*™@Bpredictor.0.biasJ€îà8½ÅM½÷”Ã¼¨¦c<š[="º2½S=a=oÅ*<ó=dæ½Â¹½1(19w<]0<=Wº ½
+l^½òWô¼	½!H®=\Ñ<YÌ=³½8]ê=TO:=Ë‚‰=‰¢W½’¦£½d×^½<’ˆ¿=Ö²;¼`¤J»§+4=ê¬=ö=Ck«½è†0=ôÃ=6ôt=8&â=hK=7§Å¼ƒŞí=q%ì=ÒÈ=Ì3¤;Ä¬½ÔJ=%b\½ã=&Hn=4v>`»Ò=ì¸½Ç…½•l='I>2V¾=42Æ=É¼¯½ ”¾»…½Š£è=]¢=*@Bpredictor.3.weightJ€I¤œ½ÙÅK»wØW½¥èŸ½»+è=ö‚E½wè=ü)Ú=r±¼½“¬½~ 0½a˜=ãWî»füË;)ªÂ=,û½À#<Êq²½#gû<Ÿæ<(¤“=«eı<Xì+=íÚö¼)=|¨=èí=vûÃ½Ï"½/E<Ğ²½â6ã¼gÅ@=¡Ñï=a9=ÂÏ½9/_=4d×=R§.½©Ü)½8Š:½‹~¥½Ûw=Í–Å=_KÀ=õ¨¥½è©E=}T§=m#=GOè¼–q=3=şLæ<<Õ›:j¶f=6î=@d™=ƒÄÂ=MìS½‰,}=&`¢¼ˆ¼9— =´¥â¼*Bpredictor.3.biasJs>*7Blifted_tensor_0J   €?  À?   @   @   @  @@        *7Blifted_tensor_1J   €?  À?  À?   @   @   @   @  @@*Bscalar_tensor_defaultJ    *±AHBval_11J A¥˜Ã½³A!¾+„-¾»¾Ğ€¼ƒù=& %¾ù½Z™½µ	Û½­Mù½¹¼A½Š¥>nŒ$¾oÌ6¼[æÌ=k<ú½R*½ø<HÕN=¥<„ç>âßà<¤F=,¾Ş`®;ôè—¼¬ƒ±¼¨°¾iuN½ğ·½*©>o…½pj>Ê>¥ã=<Ùn½ •½f½Gğ¼±¹_½ õ->qÃ~:*«>àÿÖ==±#¾u8À½Zk+¾dšó=5®Š<é>áq½¾‚]Õ<Yê$¾³k­=¶ò=úp¾<İ¾ôw/>*7<+Å…¸YC%¾ª¸g£>•ÃØ¼‚Dî={–=ü=ômà»CÛ½bò+>pä>Mf£=#x³½ë=rº½½í¯=¾–#¾â~Å=o4ú½ÛË<wı¾ŠN=Ä­²½¨>×„<F ´½Û*¾‚6¾şh={ÚL=u=[>
+ÿ½M>½Èà=\ß=³v¦½«6>>×>-\é½ÂX½œ&=¾7—=Úÿ¾ŒAè=Woâ½{ñ=ÈN‡½çO>#%Í½TêŞ½•‰¾Oã=ºz¢½Œ¹÷½…k¾/ !¾^Ÿ¼³òÔ½ß¥½Æ’¼<^û¾ïã >p,1>e )>¹Z½3¾”Ëä=ß>Ï›½_O‡½Ì&>|¯½‹M¾¶e”:hq¾Ky§=,À½à’¾EÕ>€©<ú®=@ş.¾.z½Ü¡¾XO-¾#5ş==¯Ÿ=”Ûâ½Ù=MÀ8¾Ì¤(>şãÏ½ùş<=@»~S¼¼+ş½³ >l¾s#Ğ½6ØÀ½äœí¼×Ù„=…\½cš;·UÅ¼óBÒ½ÿØš=3ˆ->¶²ß¼R°0>9¢Z½‘8>ü<ƒ=Úà›½o_.>»s.=§ò/=CÎÏ=V˜|½¾S"<Ytå¼ ~k=ñh¤¼’ú¾ÙD“;4½ä=«>àÀ¾vÛ}=Ko==ÏÅ=N\½E'ò¼uf³=ü%=³’*¾0µ¾mu%¾ÍQá<»º<bÔ¼ÊE&=Ö‡È=zÚ>cÁ¿½£é==ı ¾òÿ=p¶»¨>ÊÛ=wÒÕ½K<ê½×¯½ß}>¥Íº=¢Ìö¼ïäH<sE˜=ÜV–;¯‹;¾Ÿ>ñ¸±½ƒu½“Ñ
+>1pF<1I ½ì6/½×™$½İˆ¼×â÷=]Iú=¿åv½½#>Ô‘>Ù£=”¯®<°êî½<•!> ïÃ=¨§,>Ød—½ı‘;C«ì»Æe>?W=SŒ½N•–=1¾y,½õ“<ŸûÑ=ú>Ã½~ÅÖ½`æ>z>º=W%¾.’'¾ÿ•=4x>¸ª<>Lù¼¶¾¾k½›î“=‰p¾ñ}¾±à<åŸM½5é‰¼Ìw1>!ù½yY ½x£¼½Ö”O¼şxÍ»¬½	¾Rc >——å=œ‘=´Î>»?€½qz!¾¡€½lêë=ö9½FcÂ½ú†<ézÉ<Ë%¾àÍp=ŞH¾\­=­àA¾˜K!¾i‘½01½Ö;j½í¾Ê+ì½€?>wÔø½õ.¼„r=äË•=V=-=æü†=U¤$¾?è8½¾>Ddõ¼xíâ½g­>í\
+>×P¨<‡[¼<Q½À‚Ë½;‡=‡i¾b­Î=æ½Õ½0£<àñ>ç¤y=—==!j=“ğ¿=|*œ=Êg#>³=È3¨½øÈF:5.†¼}ÿû½u~4¾ëÙÜ½4X½uÌ=ºn>áüª¼C‘=ÛnÙ½°÷¼Sº€½êô°=¡é´<ÄÌ¾¸e×½Z[æ½–›ş½ô=½CÁæ¼ÿ‘½C¾höŠ=”è½jX½<è§=¢YÄ½ÃhÕ¼Î!ê=)g‡½‡—= H„:Dåc<£å¼øöë=Ü=ªª©=<›û½û}>w¯½=²/;¾[ş˜½YÙê½p=›½Q×½±è¾õ½¾0F¾¸K–½Ç­=%¿=¦Õ&>ÌÎõ=µƒè½*èQ½¢i>½õĞ¥=ó0Ë½é*¶½n $>jVs½§½Qï=:=í½^0<F™;dû=ş  =§š¼è‡½"n¾`È=G'¾ï>Ÿ½Ãô?¾ùé¼r3Ë=b¤z=€ğí½~®½õÔ<ì‹0¾Ş•;>rI>â,ù¹õå¾!‘Á½7Ñ?½¸\´=b]á½¢µé=„´½«_Í½uT>ÙÎ>n>C$>a½qÔ'>Šôº=ùä¸½áoI¼h«½7’~½ùÇ½wÕÒ»¾´»³¬è;oÀ½¼ˆ=>˜`)¾@	=‰Y=BTò=¡.¾$a¾½ƒÒ>0K.»1û£=¾Ğ „½¾©è½n5>ò’=jt¼dŒœ½s.Ğ½Ü'Ò<Ô\¾ Êı½ßİ'¾(‚±½vj+>0\¾—tÂ»±É€¼
+„(¾)ì¾	j½g¤½¾Ô(½ÛA>#a‹=á—V=Ş(H¼:³¾
+¼ræ#>†æ¾€‡,>a%Ä=¯–û½‘*¾Å‰½µ“>§]m<40¼×ÒÜ¼âæ:ôy·¼ÔÖ½)Y
+=4Øà»nÁ†=œç¾$Fé½—z4>¨¾”ŸÕ=˜¨=g5>zã¾±oS=d8=¶¶t½Ir=ôr½~q!>>0¾[¯>Œ>wÁ=±Õ>óú=$ôŞ½JH6½9†(»ñ¾†¬=îØ»@µ´½‡ë=cá->Mß½:®=š8¬=€'Q½Âøì»©»½Òõ§½ÿ*>c1¶½s"^=WÚÏ;¤(V;­t"¾“@>vc>=A=\†4¾ßäß;íÑ=˜FÛ= ³ş½ËÈ=Öxû<¾wzJ¾'n=½ @>Ç©>iş ¾’÷í<ĞÆ½™¾±†B>š	¾[{Ğ=¬‘>‚Ï›=ç¤¾×÷½i\.¼ïô›=›Û<ƒÄo½,´ ¾Û›='•½“D@=m§A>JÊ½ÇyÀ=(S»Âİ˜½šZ¾<ƒ#½>İ/¾¾x'4¾nK»½ÍÙË½>äìı½ÜÖ<Í#¾Q´½¨>í÷ ; há½ÄIV=¯9=›€½\Ÿ=Eºa½—Œ½ƒñ"¾–A­<§(¾òø½üjZ=Cm½i]‹½ŒÄI½ßUå½Ú»/½IÎó=Z×ÿ½UE ¾MûÄ=sE¾]e­=¤Ù2>İA>¹k¾C—ı¼o½^š®=µã<E@?¾,já=:âB¼°yğ<A‡U=–F¾õàº=ü½Ïõˆ»oæ=>(+'8r!¾ï>ií=5-¾í4¾¥i=W>ÍÇ >`ßU½-¢½4‘=M¾à¼‹ğ1=Ìs¾'¾·ëè½Jõ¾š)´¼	Ìæ½f^ù¼6y=ìòf½Ã+g=b‡=dkÀ=¶4¾l…Ï=h–=„Ÿş=çi½â—< Â!=¼Í>•ù;'NZ<È>âæ<-$D=e>ğƒ>6$>Ø<ø½ >íÚ½–+•=ˆ^¶¼šê¢=—{¾×	>÷7=Po¯=ÅHù={¸½@Ğ¾ÙÎª=Z«š=Lb¾›·Û½'ªÄ;¯ô<ì&<ì6¾n"P½ `=ìw>Î$£=­€i½†¾Èj ¾øÆ=H¾iºŸ¼[ßÚ»¦°¾¸#1;‘¾©~=ùDˆ<Œ®=A‚·<ºü¾WE4¼ÀW½^7½lÈ®<ôş8>[=7áá=ÿã€=Ë´.½<¼¼Rn¸½úx’=#•>ä >x´¾,¾‚Ñ¬½°İ&>T«[=x´ú=¸1G= €¶<	µ½Ã ¾Mc¦=Î?¼»W‚$¾“Á«½ö5-¾èxí=~w >^ú=iI=ŒÂD¾DÃé=.Òú¼ts¾^Üˆ=Yøä½*—Û=}g±=øÀ½>4·½œ’¼³œ¾J¯a=
+¾9£=‘Œû=²ó3>Ù0ë<.eä½@óİ½º'Œ½}È€<=¡<âÏU¼gk½ê^&>>ñ=A3½N1½ëàC=A'>ëC-=²»à<’ã>=Mi¶½<Ë¾Î_4="}%=´Ì½ÜM=Et½ƒ¸¾nğ=é7¾`È<²¹d½&8¼î8=
+×=Z"ñ½¢½‘¼¹Ò®=X­"¾“7Õ=Í¯»‹<€8”½v©='Ú¾HĞ–=›™"¾s	>–Ñı»Âı(>ˆ‰Ì;Í[İ:½o9>¡íP½DzŠ½$25¾Ò/>iº.>Í•û=JÀ=5r†½wöÛ¼-?˜=³î4½ÙÅy<ªv§½®g>ì´š½€ Û½N0¨¼ˆÃÒ½(¤¾=Ù•=ç=ñİ½Š¢<Í ¾ŒÓ½õRl¼„´®½S”W½›m™½›kí=îòº=Ègi¼mY>'uÔ=¸™û=>ÅŒ¼Şö
+<Ÿ#¼` >uª½ q>7úÈ½=òä=Gç>-× >6>1B¾	ì½\­«½Tº€½„Â½âˆ¾:Ì¾ùL°½Zº0¾¦§X=m(³»wrâ;<ì=Ká"¾fr?<z@>ñ¾'P©<µ¢½Œ¡Y½s¾Œ½ìRq=ä+ğ½ºvË½‚”à»Ãøœ=ßâá<kê…=ySV½¬½Byó¼Ş”¾Ê‡<Ò­½:Í=tl=^ßı½R„c=TY5¾Dq—=˜p½œ¥$¾¤…ï=ÿ”½€¡¾W„>kBè½÷¨ß½~`¯<ÓB>
+}Ñ=—m½!šşºó¦š½RĞ½™Õº=±”;],> Ì½$S³½¶åõ»ò­>K†¼ÏÊx<F¾[İ=Ÿşn:ÜŞ<²Zæ¼ò§Á½E-½—Z¾èÌ >Xë;¾u ¼B¡"¾h©ª½±>èû>Ø >®éä½MŞ.>T>ö«!=¼38>mG >Iµ½Õš1¾?½¼l>¥¤b=a=š¹„½Ë$¼*"°¼&IÎ=z,<ÍSÛºq¿1>ğê…=yl'=~9ª=D$>›X¾ƒXí½6-=?Ğ>0Ù;*ÔÜ=:WÇ<EÎ¼~êŒ½ Õ>Q>/ï¼ Ù=É…*¾N\½eT¾ ­q=^@=Çp)=*nZ=9>MÖ >e¡É=Ø² ¾G³Á=[N9>­>ÆéĞ<šRºw7¾^š>nb!>1:½İ‘¾Ó¾°éà½¶>˜Ü>•WÒ½ıî=íé›½sÖõ<Zƒ»=hI¸=!õƒ½µ½‘T=DÏE=*`¾,¢<¸Æ½öz>}qD½¹4¾Q]¿=1¢
+¾Ø»
+¥{=ìÒ¾!c»½¦¶›=§u=À§=ï9¼pÔ>Ù–Ÿ<d!¾%#%¾\Zª=äh;–l=ŞFÓ=,—¼PÌÎ½¨§µ<@Çw¼Ügv»¬½H=RÓ½ä%¾ ƒ×¼1ö$>ë^C=2„½ï½– =ê›½éa#¾÷nì¼şş½±‹½´4Á=v
+/¾úÎ-½^ë‹=›Ä½¾Á¾LˆÒ<:<ó‹à=¼Ñ½eœ¾fH¾	Ñ>Zè'>’8à=µ‘½z)ü=xêˆ=ò”*¾¹×¼Ô ˜ºŞû¾.W±¼ç¶à½pL>?ÓÚ¼c&¾ÿ%.¾ƒê§=ƒĞ¸¼’½S½¼jX½Ñ÷ê½e­=7~ =N”=½åZí=Võ;Oq=üğ`½r¤Æ=ùi>P">ØÃÅ<»¤õ½<Öº;Aò=­Ÿ=	¹•=‘&¾Åİ»ŞÅ%¾ğˆ¾åª >“óô=Úò½®°n=)=N>¸ÌÇ=”Ş¾*J¾=Ù¯¨<y‡;†k¾lÂ>ª:½i€¾«·>\e¾©{<W½ö.½”´¼Y*ç=öÒ½Ìu½ÅÎ½5½®¸¶=²Ñİ=òêİ=„Ò<b>–˜½=Cî¼ä=h­°½<>¡¼v¼ll¾H´
+¾I¡€=@@­=(µ>Ãš½%˜»Î=
+½ã!>at>×¥%>¿î½ë*>@!>‰½5çÏ½>å¾aHü=Bi»Œ5È<Œ‹ç½,Hs¹ö–:>Ş%¥=m¾!?>‡c¾ø4²½¥\²=¨n=S“%<z¿½Íƒ¦½µ¨9>@Í½D¾yQ½½¥¾ç{‰=±j/>´>¦ñ3=«–>Ÿ:“½‚és=_½Î½´
+=’Ü¨¼!pÛ¼µ‚¾™9R½¥B„=Kß!¾bDºmÔ=ÎÜ=ëÕ8>Ğ™£=$Óô½êy¾`ÏÜ=‘r¿½üy¼:y=gn/¾C">U”>7G$:N¨7=»6½7( =›H>EY½Òd.=úxö=†Âü=^Q= ">ÅÚÊ=¨W°=£Ù4¾9ä½­û=ƒT½x­”<Ê›”½ÁË¾VX7¾Ø->3c‡=½‚ı;mæ#>“µ½½P¼„4˜:6ã%¾]Ü¨=l<=£>¡›{¼ôò>ó]D<Dàú»M):½V\0>—ß}½I¾wšÕ=ƒt>=šwL½ŠŸ>Ö¼é“=÷Ã ½Î=å»…½"¾?=fÉ‚=å³É½»Ö½C"Ê=Ô“¼€×£½äˆú¼ÏÀ½¸3¾ñ5o½"lĞ½ë!€½—†#<Ç=@E>g=ò
+N¼cäÆ=ÿê½îØGºS½½Ä,®½İ¿¾<ö=åÏ½Qª<Àã½&G€=?É½ı˜Û½›b‘=ïÆİ½µãC=_*=‚>ÿ ”½qF’½Óù¾¯¤½ËG¾GG¾Yès=¢Ğ½1©7=-¾ˆc>¾ˆ<½ÆW‘<Éy(½DzB½®R	>QHÓ;•º§¼yç½¤=ÀÈ=XVH=®2¾J0½Á€=0Oy½‡+¾–Ö>ëÁ/¾L¡{½vé >÷rå½˜˜¤=9âÅ=¹©+>m3)>@D
+¾MÚ;>TÂ=¼x½=×¾ÛÛÕ½ËF—<f¦&>;x'½®¾#® ½ÎÇN<è'Ü<W…	¾»µ<>síÎ<Ÿ:¾ÒÌ«½Îm=Ç8¾Yw>üõî=W­¾ëF>œÜ=–Å„½„›=´IÂ½î½ö¾ì}r=8i >V¸¾ª'o½
+¾3«'¾Vf¾Ÿµ(>aá$½wÒñ½ˆ¥½¯Ó'¾û”=’í>ùÊ¾Mà>“ŞU½Ñø=c4X;İ¾>×U°½qU¡½•œ»…–×½ÚR!¾ñJ>YW>> €€½õ×	>ié>NÎ=¾Hş½½¾=˜¼r¾óú‘<“jM½‘q=„ª=”Ù=½	œ½z~¨=ùÄ>=}ÄÉ=P)¾ãDæ=¥‹‹¼:u¾³XÅ¼ª#¼¹»l=É9=½0§ ¾t½oìÜ<á©=6Ä½‘ır½Ulø<pè!¾Ï\½êç=Fi§½¯€0¾\•½™]à¼i×‚½ë<3Ë¾"Â+½"yW¼ hñ½eN½Àœ;¶u<!Ê'=Tµª¼@aX¼ï-1¾Â"¾¬8I½¶| ¾£¾Ô¥»us¾V!S½.jó¼¨5è½Üo<ËÏö=Éß=³w>uœ=Ãs½,Qfº/¥å=Ê!¾œú(>¬òƒ½©]Æ= ùú<¥ô=ØÄ†=ªÄ¾™ak½¢ZÓ½¹'ñ=ñÀ=ùÁ>y
+&¾ò‰¨;”…¬=Ãã{½x3 =µ¼Ó½q¿¶<Ñóª½4¿*>ˆ•=Õÿì½wá¾3ä2=Å—ê<b!»¨(>ÒÁf=é¡>Àû¾õ´½Q‘¥½ß•Å='‰	¾^è†=ò7½­ ¾Kœ¾áª‚=í:>Ü­½8›=å½"8™=Ñ§C¾wŠ`½ü3½±‰İ=µŠ>Û;¾âH=}ô&>º¾0~¼I\å¼àæ;@N…½°Ë½¹wæ½*”î=ì¡>C˜•=´Ãê=.Z·»Éñ¾†?N¼@q:¾¤à¾m$¼Í!W½×Ã$=a¨=ıù¼½v¯=ú¾€…Ô=Y´ >oŞî½’”º<ÙÖ=+îş=ó&=^h=£ïÌ<@.ñ¼jÄ¾¼^=Xğ¼¹û¼†½èÕ½Y@´=ïSÊ=û*“=L¤Í=y›¾«r
+>^ >Ì =(>n¼>¬å½°­>bSÛ½x½:=:ê#>òú=A«V¼ÅÆè=íZ'¾ü_7>Ã–¼¨b
+<(pÁ=:S½mk—=·Aù=+Ê>_Ê2½„À½Íz½´<ô­š½ìP½8úë=@äÒ=ëë(¾°şk=…î<hOÃ½Ì¤$¾Ìwã½v‚ä=TÎÑ=[>ùßt;u ½õÉ½<„¡½™BÖ=“!’½z#l=¯C½F
+½ZW6>HS²=Ek"¾¨ï©=ùù=ÓXo½p‘÷½Dä#¾ ö6>	¿æ½¼Ğ=¥:<=M~¼RÂÏ<»¹=“˜¾vD=Lš/½!Ü'¾‡äÏ=%:È½—ôi½Ù&<<_>-	¾_&Y¼Hª]½ Ê´¼£•7>C´¾"Û¼‡‡,>ŞZ¼½@íí½«¬½±1>Ğaî½X¥½]L<-gÄ==¹ü=½FŠ½9‡5>ıô(>q">ºN?=s%<–>‹½>Ç—=¾´Y¾ÒøÖ½DÚ>‰c&¾?Ê¸½ì§½½œ=î•>â¢Ø=ÿŞÌ<uià<W©½í§H½ÿ]Ú¼ö°½nÏ–<kè~;2…‰½ık>Ö¾ØÁº]ÆÎ½gY¾6(>L>©9¬óó»2oy¼ yr¼@Jİ<¾nâ½¦PO½ä½|:<E/1>§3>6¾}>€
+*>e°>ÉÚƒ=A ½A¼h=ò-Í¼İ,=¾î¤½Ìô=û!=Év=şn½»şÑ=Â'™½yÙ«½î"1½
+ç7ÜO=ëK¾Iß<	²=ÓT(¾…=>>÷“½Cy¾Y‡ó½Aİ½1/*¾w/½1”É=ûŸ½Õì>fu ¾s(»=N\=(=é=ë»Vğ
+¾fcê=pœÚ=ß¾@òš=T=¢»˜=N‰	>â÷¼=**¼¨ë¬=¥ò‹½<õ‘½ô?=Uº‡=è°">¨&¾=d¾¨è>è%ş=¼ä=õ„C=nğ;ÛæQ½  <q>-¾Çßm=‰í„½ØXÖ½%¿¥;Ñ„h½\"=ôÿ˜<N!µ<Îí†=¾šõ½Ei¼=ÌõŞ<sn>‰=rÂ·½2€Ÿ=YÊë½6]5¾ÒÊ½Ñó½¶8•=9Š½Ö¡¯<G_‘= Œ½K8y½ß÷û=j^É=Î¶,>	)>`¹>”&¾Ë·=!f½©=6>Ñ’á½–ğ4½ï—Ë¼í±»SÄ=¦!¬=±õ³< ŒO»"ú>;U=¸•[=Ûi²½)#‚ºk+=~$J»Ï
+¾¿èÂ<2\¾œ	½æÅÌ=yÓ½rh ¾Lİ<{£Ã=Àë
+>wÓk=¯¢¾„I€½gn»¼}_>ı¯ ½%AÉ=öä5¾ct¾áÈ<Şß];_ö= -“:öë¼^Ò>hıõ¼=¾g >¹c½ˆù&>°•>Ë‹§½hû>é½$¾u–‚¼ódÏ½8”=¬ĞŒ½Nœ¾—t>îZ¯½$›2½Ğ>²°
+½R—è=Œ=Ár½Gf"¾sm½-©Ê<ªuæ<,z·<øVÍ½'ª“= %>º>„€=g½Èô½Å€•=øÄå=”»=}Ó½“Í#¾÷}½…¹ñ=Òs>Ô,>½Ã>–@½AN»=6.>†Ÿ‘;pP>R*Ì½œ&¾+û=	^ =."[½G¾ğ“<Lœ½Sİ¾!Ş‘½°ñ=|ş='D¾fYÔ½êâ4½jn/¾„…R½Z>í§ÿ=Æ£;=İ>Ù–¾æ¾-Á>ğüğ=Xw½Èìä½i‡q½ğÿ½¤³œ=¨V>ŠQ¥=±È½£ƒ;Ã—¾œè=8H ¾YT½õ¾ÉWş½?”¼ƒP^<X|+>º“U<ß0"½*ˆË=;¾ZŸ=ähŒ=ÙÅì=üÖ½UÅ@>²û½=B®¼¸æ$>°`ø< ¡=ÁÔ&¾a'Ã=VÆ=À<´ô=€]=m¯q»¥D¾¦…6=‘P…½À%=ô`2>Şm†½Ÿ2)»‡O½ı"+>ø?£=ù !>­/c=&_>ÑB½¯²Î=İÿü=«—=qoÅ=Í'
+¾öË9>ºßÅ<á¹æ=÷ö¼0ˆ½­]>†P,<;AÔ=Èı1<ÎN=qG|;#‘0¾‚®
+:t†½·tC¾ñ,½”:è=û”0¾c’Ä½ŠÁ¼=O„+>.ö‰<a}<ìîÊ½'¥=u¾ÀÍ½`,š=X
+È=²DA>)µ½CË¾•#Õ½]W0¼8³¾pó¯=U.¬=O"õ=ƒ >[œ!=´Ú'¾rş9<!°!=ÔÕ½D¦¬=J#î½ô·÷¼ut"¾y*¾A>®'>ûO„½>øÖ=Ç^ºù—½Ëó‘=c¾~]='4>4Q=lô¾‰÷ ¾:‘À=åmé¼u»<NŒ/>[Ÿ½˜(=ˆÃ+¾ºÄ>¨G>¤Û½±È7>Äó(½°mÍ½Q¦¡<¿·=İ ¶¼µa=¼›è=rFj=Ûk­»(Ë;[Wø½»Bd½ìt>ûtU=º(½ºĞ‘¼©¼¼4y=šj=Öó=0Óô=}å¤=L=¾&ÏÍ=p½Ïˆó½‹l>ÏCÄ=:;8>7G¾K£µ=]
+>8=ét½­q¾¾ø~½~¥­ºé‘Ş»ú¤=õ/ş½•‡¼4¿=ˆò9*‘$HBval_13J€$/pr½Tò=ÿY£= Ù‡=ÁúĞ=ËW½^¼â±“=b˜=ÊÊ|½Käh=Ey§½ÅúÕ½Q¥à=Zò½|Ğ½ş½Y=ÿz=q=×<íç=¥?¾-ÿ7=ÙÛ1½/î»Ï5„=/³/½(ì]½t^¬½aŒœ½YôË½™å:½¢G$½¨×=¬š¸=_×½ƒñ=©ì¼RøÇ½fÄ4½¦úğ=\Ôˆ½ê!Á=DÅ½sÙ½{8Ó½T#;”‚=yë‘¼sÛ½"¢=Ö3l<~Î­½zT¨=¯ >ó£=RÉ»ËŞ¢½6(i½¦f4=AÅ“½c…;„uİ=­¦=Åh?½Ë¥ó<Ì
+½[N©½£3½3 ½İà=z:º=gê¼[¤Â½>Œ€½â‡:=ÿq½=Ë.ş¼‘Y­¼tu&½¾<wÑƒ½Yâ‰=7K½ºôô=}‚= §€=0wå=®Ö7½U°Ö<>O½v½ì7ó<ÂÑÙ¼ ã=10‚< §B¼ö=?õ½×2¥½ãä\=şïS½‰×ã=Ä÷Œ½F¥½™\=ç,ë¼&v>½M‘½•³¯½ŠZ—½Ó,“½·.y¼n—Ú¼2vú½¨Q»­=Á¥ê<¬Å=`z½8gà¼L7n¼ÿ›»A@N=ªLÔ½6~¤½Öné=Õ$½Ş¬=
+;½4è<VP¥½=Á½·~Ş='Ñ½2»¼å¹ğ<HÎ$<‡B†½ÃÈ’½s9£½ƒOS½ÚêÄ½š½Ÿğˆ=¹g¸¼ªÏr<OWˆ½·ôê»`æ<!Šºú²=3VØ¼Æà¼†[¯»Ö^’½ÕÓ ¼ µ¸¼®lñ:‘Ê<™­½»¾¸¼.÷<³¥L<[¨½¼²ÿ¼0ğ·=‡¬½2§Ë½t ½º‚=Äa¨=àµÄ½éAÛ½‹Ó+=LL5=¶ì$=´P·=2ƒf=æsÔ½¥a½õ>Ì¼dC>½ø	·½…è1<â/©=ü.&=Ólˆ½ÛÚ¼Ò½iªØ½Ìõ= L™=_"¼½–«=ù)F;-xä¼Bc½Ô²¤=‡g=<‡Î=
+¨=P³Á½4Ê½ä¦6¼H½Hš»«~;Vrq=J8¿½Çî-½È!ˆ½ã£½ÖK¬½`¼a½ £Ñ<‘øÑ<ä9–¼ ½2óÀ=¨U=„’=¥ÁË½„=t·¥¼®]½@Ñ¼S.½srš=#ÚÎ¼M,;÷Ş¢½_Ì=GÎ= Øi<Ëht=d*‰=¤:SÂx=vœ°=ş’<n\ç9sü^»ù²½ÓSÎ½\aK=íÄ…=í±½`$=#,°½Ìk;Ô#Ÿ½Ik=×–R=†ÓÌ½éiN<$ F=W/u¼*ú‡¼›«=ÎƒÃ½Št »XM½œÿè½Ì³½ Ú½ÜC­=CØ$½ÑHÙ¼%÷ç<Ø½<4è½f¥½Œ´½¸~Õ»äIã¼»=£^C=¨ƒÿ;¹×½øŠ¼®Ç< ÁU½á³Ç<‰sö= ]™=¾'A=¼!Q=»ã=ÉğÃ½7z”½¬v£¼
+‰½à»
+e&½ò´»b=”åĞ¼xÂ½™6±=uŒ;‡¾2½^N¬=R%¯=eÿÒ;×Õ¼j¹½ãR¯=ş§=+±½h‚s<Ÿ™ş<A©é<ˆjs¼í=Ú;%=t=Õ ¬¼xÚ¢½‰u©<¹b%¼	!ß¹µ"›¹Ë‚È;k†Ñ¼¹«\=÷×w=Åu< +=l¼ E«:´¦ß¼y»…<{!—<«Ëª¼ˆÑ£<î´½Aèl¼+%!» Q½[ˆ=Ÿ˜½˜S§9Ï›ô½fÚ´=–‚–=~8¼m “=D£ì=Kç~½	)¨½N=ò`½,ˆ‹¼œgè¼ñ =PVƒ=|K¿½„Ù›=£å7¼6²6=ÑçŸ½Õ–Ó½
+]ï¼ä¼¬õ‡<,kÉ½öÇ‰½)²E¼0×¿=8! =iÍ »8ØÊ=­x<+H½ŸÉ½ŠW¯½hn‰=áÕ¼oX½ ì?=uN±=vî‰½¦ùå½Õš½a-4»]=’?Â¼+÷%¼ğÌ½:4ï¼©Xë¼äÓ;PÖÃ½ªâ„½ÿúÁ=\¼
+½+íÕ½ø€Á¼@ô<9%)=¡Îl½l¬=Çnl½ğ“¼U¾S=e‡;¥½?‘_½2&=–ÈÑ½ùDI½Ÿù*=ñØ ½¤W'=ÀØ½?”®¼Úş’=ïR¼”Jâ<Å8¾;|A=;0Î=Òô·¼ˆƒ½Šƒœ=3dù<^¨½°=Q9›=Ü©¦½©W=é|=Å£›½zŸ¼—d£=7Î=,]½Åt½†i&¼Û¼ewÈ=u=ÅÜ=-|Ğ¼ÉÑ¹½¦»z=°Ÿ=Ó¢™=”PŞ<§9ö½I¼ ½d¤­½¬½ã¡¼ógª¼HĞí¼<ü—¼|–=-òÓ=(_Â=Ê]İ=i
+>½‹nr½hó¼dÜ½ĞJ‚½õ¥;”âL½Ry»½¸´˜½» ²=Ş›½°ı<$ïj=ıöà=Xß2½CK¤¼Ìù;<¬=Ió ½Y7=[D½(vÇ¼‹¼å»‹ã"¼U#¡={?(¼‰‹Æ½ƒ¦ò;b`¨½¤w,=aG½	5ƒ¼$0Š<`:¼¼Ç½à;ïù<¼'
+=Ûœ<®!$=;
++<™
+Ô<´{=”|=Áãà¼şTŠ¼ûrÈ={~=•¡½z\'½ _£½šdß=Q=€­½¥‡®=)ö½Ù¹»díA½÷Ê=»»=3J¼Rå¹=;È¼á•›=Êª¨= êG<Xír½É¶#º@=fÌé<m=À„ºÀ‰›=è®‚½½s7=è€Å=ÃL=eZò½ğá—½bê<èzŸ<oÛ=Îå+<L2†½×¼ÃÊ<.P=×(U½»Ú=¸¼Ä€¼%'½Z£û¼±Ãâ»0B½<·½ÜO½0
+û¼íÿ<¥==!x½gc¥=„Ê½Eõä½t5=-•l<	 Ğ;¦-«=>~Ê<„¢ü=lõ£¼A£r½YNÁ¼ÌJë½é%0=>Ó«½‘›Ñ½Ø‚{:¦^ş¼· »®ÇŠ;´½›­=––¶½M]:»†‰=·˜%½¾õ=¡#¤=w÷<m´†=İ½´†	¼F—~=Ê6<S,¡:lG&½Å]g½¸Óa½òjÅ½9Å.=ö=N„¼À5A½›=ñ­p=0&<TÅÀ=öû¼‹Ø,=S"Ó=x£º=¥ö·½{Y0=¥iw½Ûı¿<¸Y³=Øy=[S«¼‚Ò½‹Hå=ï	Ğ:	æ½tì€½– ¯½VY;Í¼Ö½$>×=êE=QØ—=<„î¼oèR<ì•½'şi¼gì¬¼õÜé<ëÆ=ï½e‚­½gµ½7u_½”û½¤¾Ğ¼XŸÕ<wRá¼Yoã¼¸ m½bœW=Â¼æ9»=¬ßÃ¼MÔ½>ÿ=£…=D–s¼zB–¼	p¼º«Ù< û‡<8?¼¬j†½²´y=—ë=Fdi=Šqˆ½%D¤¹T†½²šâ=õ¥;=t±=ÖÂ=íÆ<BbÅ½B±Ä»oY=Î „=õğ½=Âû<}š)½”|=×Tå½š°‚=úu‚½^TÁ=’=a´Õ¼şß½÷;³£=àsj<nOË=ğêÀ½§+=i¹¾:¡?¶¼ı`‡=Ì±L<éL<T‚<‚ee=\¼7=ı¡
+=|é\;ì?½¯´×=À¡Û=©£p=²`ü½v©Õ¼áP¨½¬»÷¼Œ¬Š½ºğ =t…
+=Ë)§½ä×¬<ƒáº<ù"<ı>g<ğÔË<öE½â‡÷¼'l=ìm³½|aa;Ê{¼§µ=ÈX;1CÆ=aş9=ËËM½A\ <Ò >
+”’½ù’š¼FŸ¼$_¶½¿Ş½U­Ü½¾úÃ½uÊ<Y¨‘¼	±±<²¨=èJ‹»Æã°<ù
+v½•²»ÁË;¼“ø"½1ñ½H8²=xuì¼Šëì½Ç'»ë­€=ª\ñ½fUÍ½ÃøŒ=Œ.¡½­ºOÀ»îß«¼!õÄ=Ta£=üìù½Ú×=¢©^º	ÚÄ<ÏK2¼åş¸½qd¤=şqn=*ü/=pB¹t5½´a5=ëEú»=Ä<bLÄ=Ïî¦=	/=	¤ºxu½Y%T=t¥B=ì<nôÄº°\ˆ½p&Š=î×r½ö½î©<Œ8¼dU=´,y<µ®:¼á´é<´"Š=‹Àj½¬<®@Ô<WÓÿ=o©½Æ†¶=ÿ¡=:²â½†æ¼L½íÅ¡½ÌÊC½PÜ{½±<OÆ=û…½½}œ„¼ë<D;(ò¿½`€=”aÃ½ùe<q›Ÿ¼âç5<ŸÓÅ½)Á<„ÏÀ=ña½€x¶=¢	½2½Ğ<m˜ß¼îM=±€›=ÕÊĞ½§àM=×”»½È¹¼À+j=F¸= Õ‡»rİ¾½›	ª¼Åv=^!»;¢“=»ÌW»C%='Œ=—R©½Æ»J½¬/½™w2=€½¡ùŠ¼ HÀ= :½®Ã=t–á=¬wq=-¨o½Ü`½‚D“=ª{8½bÉ=t¶Š¼ÕØ#½,@/»<Ë8=¹{½ófË½m±3=õA¬½€*k¼:Ú;W+ğ=œ¥·=2\4=Ì=Ş°N½‘ÿ&;íõâ=é˜ß<÷å½KàB;ø¥Ù=H’=ÂÓ•½íGŒ=°*5½0o=Ÿãu<›ÂÁ½÷¡Ü½§ï< ŒN¼mc6»	@‘;ıôr<ôaş< ‘=ëğ„½ de¼+3Ÿ½9™;½»…’½Œ3¨½F§š¼Ex=÷Ü=&—½ZÔ?=÷»W=¦ü×=²««»Izr=>[h=?z=)cÕ½jH@=HJè<T»#¾½­R‰½d=jÏ,8øƒ¼ÓÛ½tü¼ÊÃA=ö”¡½æ,>¼5Öè=‰W¹»ÈT<) =Ñs_¼ILÒ¼«Da½'•½Wø£½u‘¾Ç_|½’,-½ÎØ=Öœ½Šˆ½\ñ½Õ!½ƒª½n}8½àŒ=rHÌ9æ’£º]9ƒ=á«<ùâ¸½É“Š=Òü½¨¬¼båŸ½½6
+¼g¸=¢ê½îÉX½øÂÇ=*T‹="vÛ½t—==W•g½´fÕ¼#§c½dÛT<mn‹<7<ôD~¼‚_Ã:}¼:‰ím:‚{ƒ¸1¨9Hº;v*™:@Ó³¶ıeJ½	™Q9ÒÚ<é¿İ<e¼D¹¹‹N£8p =_÷½ÅáÁ=OG¶=×‰œ½EA½O¢“½µ§¼ÈzZ<ßLZ¼@"o=e#]¼Ù4—=…õb»cUª¼Ğ!¶<uòd=¦½şß=xÙ½&ä·<ê8½õ+½?=°2¡½q¤~½A ½{T˜=5Ô»=Š	£»,_½«‹½šBh=X½=›£€½®/ºgØ!=A=\‰·<×Şß¹½;7½C«½0x=ù;»º¼s¼§RI<¢l½dÑ´=¿óƒ¼f¢ê=n¦¼e õ<Eé9‰Ã¼weM½ÁÓà=œ.¼=˜/‹=†xš½‡±<¡˜i½eR;f×Ü=Û_ñºÈ‹:½§¾â½÷®==I±½9è™<{h²=ˆ)„=ÉÊ=ÈÄ`=…(ß=0ß‡=¤ÖZ=Rı(½6¡E½½=6 “½¯â½=[‘½½‚º½ã8z=>m`<Ã7;™z½Ò±T=»,Ô=`‡ƒ½ş¥è<÷™½–OV½Ş”½ÿII;.(=˜~½<S‘=ÒƒJ=>X:<ˆÉe½\˜»ÿh=(L½<§ë>;WFç½‚n=‘Hk=‘¬…= ¸¥½0ZÂ¼p¶½´2½p1B½³t=Ò?–=tş¾½–Q{¼ãx½9†>ºí<¢=rŒ9”„¼vúç=Ãf¸½Fó]=×;#`½½„z{=^®€½´ºQ=v¯«=ãª½<=*Å=Äq=ê!Ç<4ª¼{ze=%¹Ñ½,¡*=š¡
+=âRv¼D;D=SŒ½£Ç=hŠ=çMº½Íö;wÀ=ìís¼n°<Ùµ¨=l•“½Øí=×–¼ØTÍ=•<*±AHBval_17J Ahã½îg<¼¶u½©„½çÑ=Ø[½o™=q-¾u†::)>«y=+T½® ^=º›ª=d¿=2o*=g¶,=HÅ^<½\¶<(5=N3½£³V<oªÇ=g£>é¼‰Œ<Œß~¹²Ó>g,å=nJ=¢æÿ½¥'5½¿Æo<¢§¾N½¼ÀßÑ»VM’½Ø9½•úÁ="w9=¹ÿy½uÒ®;†}Ö;¯A&»›&„½‘]¼=õ’»†Œå=Cö›½“å#:vÎºY§¬/ƒùg½¶=¯‰›¼ß–¼„YŸ»0V|<ƒˆÖ=pç¼ˆ_A¼OvÆ=J›¤½Øñ½t¥/=Ik¼-%<§=ë‚Æ={‹¤=KÆ§<š×Ö=[šb½œÚO½¿Ó½vÁ½¨ìÂ½pİ¾Y:•=“Ê°½î	º»ş>?g»¥ÈÍ=†1c*=ÌÊß¼?s/=é>Ë½Øÿ¥=9’-ºòÕÈ=ì·<‰ø½Ámó¼|G½\¯é;‰¸™½Ôµ8½-]§=5C½n¬¼iÉÂ½Q*¼¿*Ù=4ÀÜ½‡vÓ=êX¼=‰Ù^=‡R½†ö:«Şt;‘º½XR¼Âö¼½¼ÖÑ=¶_½®¥¨½òÊ¬½‹;§pË¼ĞeC½òÅº)'„=ïıä;$¨6½9¹¢=w)½k»#Û»Æ–=‹H;F¹Ö»Ãh›=ö“÷½—8Ö½æ„Æ½T…»Íô¬=NDÛ=ã#=>`š=C=:LÕ=â¤ <Â@Ï=†¾¢·A=9ÜH¼™§S½ëa6¼
+ü½V=Uß½wû»ö¥¤½¼D12#»dI¤»P–´=¡“–<^º‡±× J»•Å¾â½@;>IBŒ½›KÀ½x._;6À=£•=ÕÛö<ŠTK=œ½u6<”ëi¹Ø#“¼S®=İÆœ½á>½‘M;=0GQ;ò{X;­î=©_¼ÎÚz=ó¦=/k¹='>•Ó¨=¥E"=D06¼oÊ¡=˜¼×K=º±¸á<½£µ¼g•è;s5«<×‘È½Õ¼fmL½yq==âs<9²Û=´ÆÃ½rØ¾ÿÚ¼s¦“<ÔÆ=¾¤G=7
+¾Ùlx½´Ë"¾ÌÖ¼Œ¼´=ÆNó½7°<×õ‡½4Æ=É˜l½ö1„½±U=Ã0^½Å«ƒ=›¼	¼ç¦=dİ:§Ü½ù¢›<ü–64ªß:Â—Œ=+/Á½ÈNc½¹på½ƒOï½I¥Ú;ÚºÎ=ÅF)<'Ñ½×Œ‘=æ?ó½Í4Ù=ùR=ïé¯½ÖòË=?¶g½TÀd<²=9q½I»:'y0=à”=R´=îˆ½î=ş<óô]=Æd½V´‡=qaÆ=fÃ¼Åº±ıÆ<Â ½ŠX,»Àkğ½?¯;Pı»ú J¼UÖ½»áı»«—á»:dİ=×S«½ÀĞ†½„Iƒ<.^=i;ä˜=šş¼ª—=ù<Öâê½jD<bÚ¼˜Q½7 Ç½‹+ñ½ö‘¾bÀÍ=#¾¿sS= 
+œ=G=|ƒú½ï³äN’»zïx=ñ`ä»?„c»w³H±Ş]É¼îù¥;qµ
+¾•½4=ùQÂ½Mï½ş½ºL‰`¼Ã¿Ì=Hp®<± -½JŞf½åŞŸ=$äš=•}¼"[­=­Àz=À¾¢¼XzÂ¼³5H½<â¾*P¦¼lÖ¹²"æ¼’3ú=m½j?Ü½ß@Ó½ÕŠİ=óH½üš=› •=d5…=¿]ê<<›§½í,0=ÌG©=kË6½syºkµ»Q‘½Ù–±½>tXª=£Ê¾Á‡¼±Ó =»X}= Â=mç§»­»½Tê=…ƒ¾t&©¼¸Ã™<sÇ%=@¼'ç(½1–¼Æ³æ=¡»uıÔ½È~½ô#=_B0®®F=X ğ:.=ş´½ÊÊ=¯½L=J&:a ©½hh½½ñ¿½¾+ò<ñY¶¼»f<pxÊ½]û=NŸÊ½‘w½eó”»ùò¹û•
+¾Æ!½äR<lë#½!ûÌ½°µ•¼iÒä<Tû½	·<¼‹¢Ù2S6\=’{=¦°‡½yv½q†«½|d£<wŒ¼†Õ=„¶½HØ‹¼^Na=iãj¼º:Ù;^T;StÌ=	±”½û§<*P¶¼ÎÅ»¼|w>JÎ ½-‚v½ğÓ	½$g‡</\½‰0½Nî­½Õ¡@½½*¾B°š<àQ=YØº½ŸY»{§ú½&Õ<…^ë½™…Ñ½R×=Ó‘·<Ñ¶¨=N|<½oşk½İÈ=°…Ú<ëc¼œ#Ô=»ÀÕ¼u$½Xõ¤=¯K½Ñb¿=:8>×Õ¾7é½™*#½â½å:¢¬½¸½^=½Â÷¾%J=»kÛ=wê›=Å‘»'a =‘ºz½^³©=Ø¸<×>)ù±=¨ño=âã°=¼ C=Äù¿=[—¾Œn„¼.l{¼­Ç½)æ¥½³¢h½¬sp0ê½º½í#Ò¼kº½AÙ*=%îõ<È<°é›¼
+Ç=Hx¡9¯, =×ä£¼]S¾¨ü*<lÛ;‹Ú<ÜĞ©=ğËF<­´‚<Òb„=E³¼È.ú=èó¼ªTH½½iØ½*ŒŒ¼¯Ü¬½vY»nÄ¡=-»|Ï >?N=Rõ¯½ÔšÔ<Fà»ˆŒ»<+Ş½0÷J½'¼¶€:±Ï}:=5Ôè¼ˆ×Å»®¤;-¦½è¿Ñ¼úµÿ¼ 4½û`°=ë`<½Ø»D@®½Hì=Âï =cWl½
+e*=¾ß½“ay<ÖIr=şÏµ;¿¤‹½v >-iu½ÇƒºƒóA¼2H
+>$#k½ÏÁÊ»“&¢½v>°<r„¬½24Äº¦8†=€›=‚M4=mMÉ¼ÚP½/`‚¼9_X½pĞ½óÿŠ=¾¿½¿z†=¶1;÷ºO½ul½|(ã½šÏ<ª ¼b¾¡È½sv=ñG>L^Ü=U”½tv<ãz·½Uµ»“hâ=)ª“¼½§=,½FÙû½éÉ½¨¿˜½‰äŞ¼~
+»‰¥†½o1!¼E”k½È3½h&œ/Î¹å½):I½'Êv<ê´Õ¼ô¥ß;…áš»”œ¼*_‡½_M­=ƒ×¾(<S«¼SNë»PA½s:6i½Âş»Öeº»„=İşœ;ñBÂ½ê"¸½(v¼çK'1Á]Ñ=£ı¹=×>ò=a«‡<ÄÁ7=dü=ëŞ&¼ñğ¼½Ÿ=.5z½^Fñ¼ÿ³	½lyX=·¤9½©2Ô=yú\¼?Ù;ü[9=°ñÒ½§Ã=JE½–+<»ƒî½ò{B¼Î•Î=2é=vvi=>«¡¼ëÔ½ŸO¤=víÄ½Ï~a»Æà‘ºxëp½ç¾â½ab®¼¢ÙÕ=£k<„é|<t§¾”¾±¼•µ½ {»•¶ò½†›“½¾Ñı4,L»±õ!Ë½h÷»ĞÉz<±‹‹½à8ù½Zùå¼DA¼€–~:áÉƒ;<
+¾°)…½9ë§=°‹Ú½•Î”½“ú½şªà¼Ä=)Ì~;æ–É½½‡§î=H¼È æ½Ôo»iö¼uÿ§½L'›=&hÎ=á!="·³¼@Ôx½%n>½¡¯¹a©½G½¹¸É½n­à;Jî¢¼¶™+½>j¥=~ßc=S«½Mâû»­Áî½– Û½‘*½!Ê~½(°<œš¢=á:î½K*=£öØ;~şÊ½u³½ífèº u¼Ãø>š2º¼;„İ=:£°¼P¾À’Æ¼Àü½Ãn=¿*½tÀ°¬º§‡=ˆ±¼.Ä‹¼Xì½‚û„1T†ó½,º"<Ó:==w¢½z/Ì»4¼=¸@¼â¾<5¬Ö< 4¹½´{¼1£’½Qì;,=½Ÿ¯¨½­íŞ½Íìˆ¼Ë =é‰¼ÙÿÆ=]â¼´å&½…¶Á=ÉN¸½éX®<&è+<Õ†š½­½á»Do~;¹–š¼ˆG-½ÇºÔs·Bm<ß#½bˆŸ½ÿ…}½\Z¼×õœ<–å¼šöÇ¼¡ÌX½ı¤¼‰åÿ½õ|ñ½ÛD>¡¾›½Â›=İoå¼ër½¬¨¾ô½S¼¾Ë|Ö;ŒÁ=ù'¬=Ö*Y½<°ø½Ï0=ÑY'=Ášâ½ÈÄ:wÂ½½&Š;§ò…±h »©3¿;ÂóÈ½8DÈ½<3~n¼»ĞÍ<x–ò;>3¢½o±·ºsJÔ»ÕŠ;`İ<Ç¹=Ùv'½xŸu¼WÕª½Íd³;ùã„;ëß9=¦R½bqH½šó»è1À½[m<Ø»‰=¾1®=>éo¼Ó: ¶ºõ»=Ud¶½Æ	=q7½ÙéŸ½)É¼L1=&çF=!:†1Ò¶¼İC;½EûŒ½ÏS½™EÏ½àq•½î½b=ê|«½é¥Ş½TÈ
+>°y1½[G4½Ö+Ñ</3<‚Ïå½6D½wø;´µ6=©·Û»®‹š=s8Ä¼ó¢=ü}é»Õ4S=|:“½öŸ\<Ë†½ÅZÁ¹òyŒ½½«¼Ešx;qª1fõ›= R=eÙœ;»Ä»½ñB='Sp³<ã=Z¯«<”Y‡»F=‡½Jux¼×ô/½;¬'½§Q\:Ñî…½_œ½©éY¼“ñ”=ÅĞ	=‚u°¼‹*á½R‹½>00½›Òš=;):¼„Â½ìO¾Æi½Òÿ[=†nÀ=Æ†<Iu>™8‹½>·Ç½=Ø`<Ö@¼°'g¼5½®ºí1Ö½éä½rß¼»Y=õ®¼eÊ=:[¦½•¥»o1‚=åp¾³P¼¡
+)½nS¡=ª‘€½gÿ¼¤~’¼Ç‚½ñZÏ=¥ë®=ÍÌ½!¸=Ç¶=}„G½³ö¼æˆÀ;!‡N=Êğº«<&}ì<ÿ½æ¹¿=R½vSB:Ôğp=s ;$m>•”U=‡ 9"«r»!í=ÿˆh½òˆ¾mNì;£å<=æ=Ùä›=X¥}¸¯½M‰®=iGO½‰&Ô½š)»=°ê‰<O×6=Éñ:¼Vñš=…j<àê1<o“Ñ;Ö‹œ=2?½Ìv‚¼Ù©ô¸)á¦=|ÏÓ;ÆÊ½ˆİY»>¸½Ä³Í¼ÃŠR=pÀ=Øš¥;fü
+<ˆñZ¹>×‡<×ãÄ={j.=ÿ(y=E%¼Ô.;;òÁ=L¸â=©÷½î ¾‚^¬=ıÊ;¥»;=ÈJ¼½óùå½qĞ½Ã\]½¢[Ü½¾w.½Yq½=úÇË½úT¥=e
+ğ¼—Ó½Tå/½Ş¦¼ùs¿<có½Šä<(9Ù;ÌmĞ=ê+=Wì¾=éŞ==4H½Î¹½„¤%²O©?¼yM¼Ş/Ã½H¿[¼›"£=³ì>½>3º;<€:…Ìc=2¡½KDy;¯¾°k½R(‹=-¼"¼®Š¼NÁ<²¢ë;«XF=e1½wZ=„Hh=U¥³¼„&<§m`</9Ó½X‘•¼Üz½Êîj¼ŞùË½“=¥£½ì¼šd »öÈ€½
+5Q<©Ø»„[9½\¼™<B=5´Á»b =0Æ0½œø}=³ =‹—X<Ó"÷;á§=¯ë½Zã=	•Ş½ûôÆ½W‹*½¥æj½_è°½¸ã\½¤Z=)ó>&pÇ½7ª3=šÃ½çÂI=ZŠ»=1·õ½‹ŠÀ½«õM=ã…)½œ¬Ü½Å:Ù½¼Ê+³ñŸÜ<=?Í¼=ëÂ=ï¡Ë=Öİ½vbü¼Ûf¶<¬>Ò=á-Y<‡ä>—ã¾j€§=“2ñ¼Ğƒ/»M†Ş<}'Å=?ˆ±=›¤<Šm9½C\°=¨„;Ã=½!½“qÙ=îÔj=™Š<mÈ½ä{ì<-Ø<§¥§½,œ;A :4ëŠ¼	û5pç<©v»¼@;Ã½‘À-ºf’á»Óö§¼9G½ùmD=Çgq¼7}Ê½ÌÂ¿<"óÛ½ÒZ¾’^Š½3’¬½?q…=ZP=[ç#=ÅEĞ¼´§<;T|<Ú“•½]w½`Æ—½3Òœ»ÅwÁ<„Jø¼>ª}=)Ÿ=ÃmÃ½†ı·ºoóæ<et)¼ï°Ä<†&e¼E¨¾ºb°¼3YE=Ñ@—<‰¾ŒPX½öÇ†»•Öx=ÅíÛ½š›!¼¹¸À=È	9½kæ€½&µ!¾Ôõ»<ì¼È±|½"S½d´P=î4<-èˆ¼zÙ=)8ï<°is=ü ¾8U>¶‹*;l‹2ë† <˜4¼s O=ÅÙÍ=ï–½ªj=MrĞ¼$)»H™=¬*Ã<ãá³<‹±¼e†å;»ï°½y.Ë½å…»B¾8×òÇ»ÇG >¾0„»^w•½-”'¾üÕÅ½¤ì»'}z½‡-¼7½Xf½İF½Át=(«=KÄ$>)N>ë™D¼Ê†ì=âSÀ½^àv=¸9¼mPÖ¼bØ¼‡S7<jÅL¼I%µ;gÊF½^·m<+5½ñ‰j½@½ü8;>%7¨¼f˜?;nk¼j+>jÊÔ¼+@a½ÄR½€œS=š’@>Úl
+¼ƒ>N>
+|¹½µ¸d¼ùJ†=Ç>V½/ğ¼€Ôm½Ö'»ÚZûºDm[=(I=íİê¼ÜŞ%²cŒ|½=Üù<m>”ëŒ½œè ½ t‡=(ÿË½ß×ëºK§6³{<½÷u®¼ßéŒ½äVJ»/ø¼÷¡.½Ú6×½®™ß»RSº½-¦<—Mø<ï»H¼ù×$>3H½È½a]‚=éwæ=¡!Î= e½d0={Ÿ[<eĞ.=xŒ¿;.+¾8„S=g«½W/¹<fò½C#=v”¿=%½6WŒ9ño¶"¯ <Z¨t=öK½„¸L½Kÿ¦<×	¼6é=åˆ½l»¬=êø½*<=peF=w-½p¼09‰^¼ä<O[³½Èã½t~$½õB½]Ğ•½töÖ=TRI¼“Öº<íˆ•;‡Ò ½lA4=4XQ=ÎçÉ=LÈ½J¦=í§=PP­=£b¥»ªf½âe={?Ğ½Ÿr½}<'å6=‚ ?=hPÂ¼?ÆG=(ï“»Æw=Ñ½PÖ9åGÍ»3·¾Ë¾ë½;®
+¾&[½4T=ìùb=ßƒ>U2>Ä7ü¼%6é<ÂC»=‡½ğ¾<í€Ë½3lL½sk=dTä½‹ª’=$´t<‹+½éàF»“ñî½†ª·½%[I;QmJ=5Šã½Á„">Waª»DW¼üØ‹½ÅÖÓ½ÒÚ—=¨”G<ƒ-ï½uàä=Êo•=Lóµ½N)7=|¸½I÷ƒ;ö<^æ±¼?o½x‰²=¤‚|½¢ä)=¹ <Íò=¿ß­»ª=ú]½oœ>›ó¢½±(%;¯òÙ½¸ïò=s®<–Zæ=î¸»½9_~=8ƒ’;êKo9õ¦¯=òù»Âçç<Œ}½ù,;¼İÖú=Ò¬á<<†½(Q ½J‹µ½3+À=­“Ö½›†ü=1½i&š=PTp½³ìi½¢rT½³8ä=öˆ”½R½ññh=ı.>#ä¼¨pÑ<sgë½½ûŒ¡½Ğ@¼ë"»c <Íö´½ „#¼X•İ¼cşS=åÜõ=úÅ©<n?;AtÁ<)>ŸA½åq¾ŞP™¼Uón¼…X<å‘¿<Éo½é}=h¼ì½xË“=Oe:%†=‹ÕB=«–’;‘ß¼{j3;×v=$M=¶‰=ä®Ş½™:=R]Z=8Ü&»fE–<d¯Å½ÄÛ¼r =hëÿ=JÕI;=çŠ=4»².F?Œ¼x½@3‡¼á³»kQ½M†»ËD»¬¶»9nõ%¼7ëŞ½À–D:úLï=áô‚¼Wà.;v¶½­g'=”a=Â•†½Ò‹ƒ½£/¾¼>U— <cÙÁ=mk’½6§<‰ï½¹Õ<$¼Ê½':W%¾f»$Pı½³ <Š2¼gªÜ½í4€<1¡	¼›,½Y°=Wu={bØ»ÒD½•cç½ıhÜ¼;­»=Ë‘½p„½°–ú½×¼Át=Jwâ<™º½‡óÈ½â´æ=Ó¼»uë»Àc\=w‘°=Zh:½<;=‚’=b6¾zD0F=é1¶½’¦¤=N6=X»;4´à=Ù`Ö=„®‚½¸Ã{¼›QÕ½*Ü=W‘<¬†¼[ª=ğe=ü3Ğ9¬%º¸ıÁ='­²½?¬%=ÖıÂ½È™¾İ.-=^]½˜Ş,=0¨=§s½kéó¼1†º½j¡Ú¼F¼¥½ÚŒ<½ê>¾á°–¼¶ø¸=G¡°:¾š(<­Ú=ÕÁ>’ÿ¸½Àšç½¹©½›Ø¼á|”=^Ëü¼`u9>£á•;ÆPj½ské½u	=J_˜½˜x<oh+½	÷ì½L­	=¦°5½‘9=u¶>—½Ëá¾?1=q#>¹‘u<£Jà»¡Ğ(¼ãNô¼’›æ= Rª¹š‡.>p×½ƒÍ=Œ¦¯¼	—ü<¬ä‹<Gµ‡=FÇ;Í8ã= _…¼Fï˜¼ĞQM½Ùœl½]Œ>_°ú»áaâ=ÂB=İÈN<§.v<ä¶>ÿæX<ùÌ»¼ÉĞ½J4ú½Q"„½ûK½¬µm<—¤=.Ï§<Ğm=>7Â½’å=¿¾#ö¡½»d½EUç=µ½Ùó¼\Iñ<|>¶Ã¤=º*`½„k¾tNì»Òáâ½šU½dê >#i ½—r½Ä©û<K¾¼"Ì1›i<B´Œ=¤Z>Û¾„è½İ÷>/Êâ=t“–½
+Ù­=“‹”¼@>à7ó=“îJ=ßt¦=Vk¾½ã¼½	U=ŸXf¼…÷Ø=o?½W{Ù½,ŠR½Œ½¸8¼€Æ>¯>‡¼Û&=‡¹½¡´½ÚÖ÷½¨Y^¼t½¥uÁ½Dë:¼×è½ˆá°=<sÀ‹½‡WZ¼QÌa<ÁZ¼g³U=ú!½M§$½Ç½áëµ½:ü=–~½ıb¡¼{g¬=‘»CWz=¹
+=» è½\Æ!½Üù§»$¨½‘p¹½[ò;Ò8È¼.ê=Ş q½{¾X=Şµ¾¼ciš½õ¿U½v¨=›= í½mˆ´¼@0 P½î¾ø‹¶¼Œ‰<å‰š»‰C‘»İŞ¸=›¯4<S°å<$ÀÜ½-X½=w­…½ù>_½š_»EÕ/¼;¾h¦=]ı<1qE½¦©"½jŒÔ=b)Ş=|~>i·O=eÅÒ½Şğ¼ê“‚½g›¾ë	Ñº£a=ÚŠ>=ñ…¼]ä™¼¼+A±¡s¬=zĞ¼î‡=jã;ˆ^·=ö\½Ì|Z=[ïá:ÆÔ=Ø¢<³\Ó=sAÜ½j£–½R*½X¶Y¼¿Ç’=Ï¨~½¡Ûª=Š„Æ½½c½Ëå<É…™¼Xä»=>˜È½äå»$8=Åğh½.@Ø¼|Ò";Oä‡¼sº»ĞÃ‘=FÜ=C
+œ½NPÑ¼[t½”½Ä8½•ØC½øRÎ¼&x>S-¿½i3—=¿üM=©´½Ç3í=µ ½¼Ìw½šn=@n„½ÒC<æ-6=rÜ<0
+½=ºz¨=-WÌ¼˜\¾=äÀd;"RÆ=š6Ï=ãĞ¼ËÆ¼=Ñj=§î½cy’<p7Ä;€•¼ÍQ’½*Òê=™¨â=µõ2!½\¼É¼dş¶=gµÈ¼=€ò¼û#ƒ;|GÊ=¢Í•;~AÛ¼Û«2=7ha=¥Ê¤½~ƒî¼5ó>ÑUu=Qúw½¹ªe½î¶Ş<Şo:Şûû=¨uÂ½m®¼êã
+¾¥‘Ö½L\¼Øàh=`ıÍ½p	œ=ß©Á;¸ ù=àV;jÖ<d¬2Íãq½YÀ<ƒŒ½Ùşõ=À­¹½²ÿC1˜jº½':½äÂ=_k=ı™İ=c}Ë=9ğ*¼½Ö?¼éÕ7½§İ”=ÌÅâ;Ô*?»£=½Â'Â<]6¬:•æ<¿Ú=‘¿½ƒk<}ÈS½øÿÛ<S<€$å8a¿=İË½=Éî»ÜÍ”=ÏóÌ½Y€…½Øº‡=´mœ=8²+²|T¡;æL¹<áæ=3z=â» =‘>©=3¢½+(=«rF=j[ü¼Zèƒ¼ ¥½õ¥=óğ<0R½rg½½”½>Zƒ=[Eu<q¥„½Šï¾QN<OãÆ<jË½¡q<¥U”½¬Y‰<ï=¨]¼']>2×»å	Z=V³Ó³€;½x‚D=¬¦ó½^˜=â‡=(6Q®4Ô¼&-ùº6zi¼ryç½³9="í£½Î¦ê=;+==¡D¸;'«Ì<;_<ãJó='­ó;›A=@Æº½³‰=uå%<›Œ*¼Rÿë½¬Ó”;›ãy½)Ä=Û/<á:=<=çí½İœ¼§Xì;« F=3¾x½ÍÂ½îª¼aïÊ¼ñş‰=`Ã=»Ô=Y½ÈcŞ=!†Ë=‡¼¢;y£‚½ï™;ka=4Ig½ŠR ; ;£= 
+ï=¤L-=¾Œ;jÒê½¥Ò‘½âF,¼U²=	äİ½pi<Ö‚:=5»M=®ß½dZW=KÁ=,¿½{!É»#Òÿ;í)¶»·8½è”2èLè½’d ½şâ½«Q„=Pp½å‘½çÿú½œ¡É=Œ¯=UF‘½!£¡= Ÿ¼ËG¼qš£<ØŒÇ=_÷Ğ=Òîh;}±e½p½üŞ½ÁÎ=—Á>»ÅuÌ;@½}<,'<ĞÍ=–½@¼×{½½áÄ½‘Ö½„ÿÉ½6•½Xä¾Ì<»üºvò=”óæ¼ßo¯¼Ú…½>İ½ÑR=C@ºšÔ;½{¼­¤½5‰=Ù¢ƒ½à|Ï¹°§O=E„Ô=¿«=ò9/=è½È¨‡¼ÃÎ_½¯Şè;DZ¾•K¼Š¾*‘$HBval_19J€$9ß½:Ë<ĞAÛ=&šD²œ¿o¼S!“=ÙŠ¸HÄ?½ÖÀ=I ¬½P\x¼ê“|½¹ Œ¼+1'=Œ,ÿºÅ°½™m6½¢¹l={=H¼%6Ç½NçË½şáİ;*=}b½ñ>’¼ÛKv<Zé¼òk=Š­T=Íhu=„äd46x7;7E›½o<xR’/èA=QÊø;tşû¼bB„=Ç©ù=¿Pd½ì=ß°#;õY~½§¯>éŞ(»Êÿ©±ğúU½bÎ÷=èı¿½R0 k±îí:²ä:‚´½]o½ÿ½Ò<Jö˜<Øp½Œ0é=fuo=¿0l½‹áY;«C=¶}=ÌÃ;œZ¼æ¼`"\¸B;<H1Z¹oŠú<éŒ¼\	~<"¯5;Ùú=:ü¼ä;Q;3ª=4«Í=µÓÙ=ûiˆ=	±mü¼Zº3M&<ºâ¼xÒº=n³=·U=JÙÚ=ØDÕ<¿ë=Äš9<KÉ?<Nªe=Š›A<¨Á=@À0d}š½ˆÈ»Â=¼;@æ1 <fÃ¤®H×<ûq‰½l;PºòZZ=ò1n½e¿3m–¬=jÌ¦=¡‹’½?]¼ûæ<²Ão¼Æ`<CŠÔ¼âp@=Pu½Öù…<»QÂ=v©‹½Ï$ä=	5=Òs0{-–¼/şe¼õÇW=~x°Óˆ¥½R½ri=í
+¼üv‚=áŒ±<†w
+½|M,½O	½sk?=—·¼ê149lÿª½FÃ%<PÚ­.3Ù–½¤½·'†½^l¹C¡½LE¦½+äZ½«Æµ»áê<’ù£¼qÉºîÍH1ÅIÅ»JPĞ:¢€Ë½[c ½\ <_ ©=Æ”½ã 4¹¶6¢=°+\0ÃG^=Ë‰
+=ª'©<óÄ½\Í¹9°´?ş<EÚ=§D=¶•ª²)ûÔ½æº½`ò=!ÿ†½qH†½v/È»í©S¼Ştê=·›Œ½J½§=Üÿ¼qöÂ:nÀ’²>ªÈ<›õö:ØÆÿ°»wß<”¹Ô2 Éï*…Ü¼¸™1·œN2ñnã¼Ò.š»ë¸–»†W<çPY¼‹*‰<”Ü½"ï}<9Ô<ĞA©±´·3=Ëhº»‚/n½¶œ49l]<ÅS<m=_CÅ=6E¨=oà€¼\“»k`t2³¶M=A¿<Ë•´½CŠ=xOY¼ºi=­äX¼fù2‰‚K½ÀO#2")»V¡½’—½.›¥¼N,2¾–±ˆV½P0¼$%©½MÓ:±oZg¼§(¶;a•O=ÊL=ö¸>L†²ÍN<;~x=•Ù{¼’ç½ô©y»v’”9a<=›=äÎ=W1ùx.½‹Óš=n,Ÿ;Jö¸¤=Ü21Ã<è†=	<à¼æÛ›<½nµ`/E´^$»ë$†®®¤<|óĞ¼ê³±ò0=z‡ù4³›³ÀvG3›½Y9<™¯¼8ÅĞ5€)ºg_+0œ³;šÅ¼ƒæ»CAÓ<Â;}ê³.>á»"6±"#=Ìöı³õji±•‘lµDK½š‘=²™­½ùP“¼Ù}Ö=èÿ¨<
+Š<½òÈ¼½-ˆL½FÈ¤=ÖÕÙ¼ågò=zéÍ½²Ø½4]ù=ĞGÂ¼ÃVË;9Ÿ»NÊt¼Wv=©È<
+k‡¼—ró±E|="@·=yL<§O±Ú.=Æ=d2Ğ<¬¸E½ßhë¼;P®¼Wİ»¨]Õ¼ß¿¶=˜bŠ<óaÆ=2J)3IöA=ÂÃ†=fu<?t ¹œ3J½3q=É}Éºuj½ãfk½üA2=‰=Ü¿¼ğí'¼o!¼Åu8¼´e¤0=A¼¤Í®¼Àğ¼ô“Í=YƒV¼®zs¼2ô]=ò	5½ F´=‡`»¦¹¶.šŞ=¦´î=Õ=}•½ieš½lô.¼ûzF½_º»ÛÏ;­a=:…<@½’=š±Ş=¬Èà: ¥”º¸´±V$©¼[”)½"f¯=N—5ÓÉ·½§YV½¤Œ¸lK"2Ë»»]ÏºÀìÂ<]²<i¿e¼w=…u×<4~2¼+µ»3\¤¼’8“=9ş0ˆoà½0»«=4‰;¥_,2J¬½#è&¼ƒ÷	½8±˜=û>¼;è™=€Îv¼"§,±•á‘1D)»
+I³=Äx1A¨Ô½>9`½8"»s<]•=ñ¯è¼œèºÿ=Af*½K½µ¬Ñ2VO±’D½ªiÓ=ˆ»Tê•º"ò„=€kñ¼	â»»FÖ¼n~ô=àÌ$½0ª<;Æ½s¤0»p&‡½ğ²½êåå3±ıÀ<È<ônò=^ÖS²Ú2†½¢–<. ¼Ø$0=
+i= $à<dgQ<Rgöº³P>yµ•<j#¼ò“²lƒÁ¹ÔÛ<;’„½ Üt´	‚=†’½5eí¼¸ÒŒ2,¡ˆ=¦F²wÁ=ÛD<÷q0ª@Ş=!Í´½óÿÊ·ÔGv=Úª”=6h—=GnÕ²ûQI½t¡?»L¯6<µ|o<6»Ú=®ÉÚ¼FSõ=ßˆ=‰±r½"’%½ŒÉ0=>¤„1‰r<5}¼˜"}=ÛÒE´QgÖ<#;½“Y¼Å›²˜cs=Ä­2Œ’¯<¬GJ½ˆZ8<Ó£½ÈP»~G8»NB‘=ˆ£f¼sÆ€=¥„”1ëål<k/¨½X1M=âôÂ»ÎSâ<UÎ½Sn=$ö=ÿÓú¼¥à=ù:J¼¥?r0ÎW]½¥üÃ=ÔKê<_1K§é¼Æ®½d{£=)p5=½Œ=cp½İ0 <ˆ¹œ»t*¯=eŸ =R}<"çŒ2æNŠ<üæ€=Aİ9¼e;O`–½vIõ¼œ÷<ıªá³Yà½Kœ¤<u'—=ö›ÿ<£!Š=£d½ŠmB=Üf\2¾?İ<ô")=^‘l<[ÿL<%Å¼C‡¼es/;h˜U0“·ô¼”4X¾™<ê·i»°5ğ1,<6=êo–<ĞL*½0Ñ%½‚™¡½iÆ±8‡ =nŒ’½¸±Ù<Ì8U3Ù?=Úé¼‚VY½å Z½Rš=Ûö—=Øºİ¼©•l¼Ti<~Ä€<‚ü;|x/‹`Ÿ½İôŒ=ıRê;\\¶¼@Áï= ’L3‚£½’µ"=lÃŠ=Ÿ’Ö¼W=Œä<›ç;ÂÜ¶¼©-‚=á
+h»f=Ç=ÂŠ‡¼7Lg;«Q¨±ê7à¼Éİı1¯12=k´½¢sX½"Ø“½À¦x®€1ä¯!>Œ½éªû=vO¡=ß9ù¼›¸Ğ=Zeî=Ó¤<ñ%½şşæ=ƒ•û¼ß7€½9˜½<ïº½Ç2±=áL½¾¯½~k3<wK©='¤=G¤°z}§<®n¾<Õ@<<µ"½c¹½ØÌ¦=l<£x½Û=4ğÍ<nığ¼§ˆw<;¢=>¦<±-?½\/(™›½=„»=¹=×É2Ş3°½Î—¼¸‡»' =/ğ‡=îç’=¹ÛÓ»émW2°=ÆÜÍ<Å D<åq<r{±R1(Ãä2<‡ş/n˜»Û07©²ôEÆ¼””¶\Á ±dŞ/Ñ)2ú¨S=‰ÿ¦ºIgÈ<Êµ»k3Y=t#*½ÑÃp¼Şıœ<»ô×¼½S‹¼WN=@t:½™ÿQ¼68½İçŠ=øXÚ¼Ï¤½´>À½–…¥½iò¯k_/½^W½;ø<¾ƒW½Ü=h/1½Çƒ£»MW½ĞÚ>w§³¼ûÎ„½@«<ázÓ<_ø:=¿ZN¼‡‹;ñj“=o[Ï=ßÿ;<Š‘==LQ=~ß%=ËÑÉ<I—å=&x
+=-h¥=êÄ<1ÈÈè;¯h0=1½‹|5–¡d¼BşK= £;â4–»mÔm½Hy°¨^ˆ;ÿ<3ZÑ<Š$p=4 û»Ã»-Q=¤§È=º²œ¼aèq²l¡©=xÃ?½¸óh¼Ùˆ;­ÃŞ=¡&ÿ²FR¢»Ã;€=°ed½œÖº¼H¾“9îNĞ<£%6=&»<áë	¼Ú”±Aö„=ä½„n+=»O½¡Ä½il—:gIè;âŞÈ= GŸ=ÿª½»æ¼gà2¦	D¼-É=:‰M<!á<R;<Õ'¨=‚S<xë3ø!½l­°òXŠ½Q½ÇiÂ=e=®òAº0€t»Ú@;÷˜<.©N;îL¼Œ1%M¼<Œ"=†f«¯–¸ºDw¹t‡+<ôêVº}™ 1¹Vˆ»¹ç&½B#¯&Ô;íV†¼óåÀ¹ß¸<E´­*»”ç&²QÉ¼~72°}°Œcñ¯'ñ<¶¤Ó;ò*¼ªĞ«29ß$»bV=VèÔ=~}É=x±áz/½>›ê=£Õ(=pÂã<T‚=êË6°jƒV½Ó¡›=ón»Ê¶¼&Sa¼XN†°
+t;ÚŠ÷;Q7;L‡±Û+½0@I;er#=úäÈ³H:ë<0›Ô¬À/c¹n=;	<Ø—Ù¼¹u¼¤!<‰<ÅÄL¼Pm=Zı¤¯Ï‚"<wfu;ö3’;q¥8†Ãã=ËéJ<êô=±^C¼ğƒ½ÎÚ»Q„½ĞòŠ²êõ§;!½6d= Ô1ªšD<\™=™óè<è4¯º^½T°l*¼Ÿ7½S-º@½z¤Î/8ï0µt™<Y‘R¼òò¼3Bá¼½uŠ<ÉñÏ<Ù\:E{!<Æ_=ãz²Y%‰½\½±˜=NÂ«=sÄ¿¼°¦-<]U<1`¸<t=• °¢C†½)]³<pj§¹œ”¼¯œ½àB<×ÎË;ı#‡=É8t»†‘¶<q»í£²òr"<”·; 2; >=¿]T<8l=ÅJz¼V9¢2«–3=©öú¼F<ƒ(ª;èœ~<Ò=~¥Š<Ñÿ‰µ–İª¼Æ½™8²<ó©²8<¼Ú<ÔG\½©Z³Í×
+¼P5p®b¼Ò¥¼€µ¼¾Í½t€Û1è`8²ş˜½«H»3k“==Ûò»n
+Ä<Q˜•¼İ=+=ú°µ<?ı2=ğiÉ1›Ù<[ªq½¼r½²¬«<“¸S=2`ò0Ï`}¼©}­½„ì<¡+\°(>3İF=2¼=*Sj3K»½…ìÇ<Cq3<–n½8“+½æ×Ø¼nI¶¹œµ.ª†Ä<e|=ß€½¡J˜¸­	^»”o½‘<N0©<&³<*²ê<y:¼çµ¦½¢¨“½:p»±¶¼Ô*ıµ2i#<”l=Ü
+S=aúò»,D_¼las½â.Õ;Ï¹æ¼…‡‘½n‰½ËTQ=,=:97==Ú³=•¼G½¶Q•<–<À×©¼^w<Âv²Ò¨Ú½["?½E‡<[BO=îa»={³=^Tºğİ=Ç÷ç=ĞuÒ=q =¸È¸¼›¨<'tˆ<&€<==P±Z¸½î®=Ò]ª;Ü€a»÷Î#<5¹û5™”¶=(P°½ŠCº2áq<‘M…»¯=r™¸<™Ôq½—Ä½½ˆõO¼Â@½} ó¼tŸ®:0§Î­é^z¼0~Ú/_ºÿ¼JÙ=TÚ<¼=¸a =úö 0©Íø¼j=	í—=v=¯â
+<±8=„~Ë;çf<‘^¼6™¬»/"¶<‚ªc=, ½Ÿ==xIğ®±313Ó™=ëÆY=êI½ƒPU¼ì=Õ¼¨{Œ=€&3<”¥½@Ã’<”¡=:ê¼DÆ½=­¬<ï_˜» Úe:'kz¼å›6=Å8p½‡W7¼óî…6P§—=à«½¼hn»úH<8›•=Í€=LPX½¯1_=ußÀ=Ÿlá=kÕE½¾×²r>¦¼(’<C-Â=gFà¼¼ÛÊ¼ğÉ <å7¼ó³;k=¯×1Oa=àã»-‰R½³y®¼“l=(Ìş¼Ã€Ò=¶×=
+ê=â!²N·‘¼6VÙ;‡NK<soÇ»Ö¿>ŠÛy½yˆ²=ÅP<°=
+tr½ã0»‡€Ø²*Bval_22J        *Bval_24J       *PBval_27J@ÚF>s›¡=e@Ğ=s¼e>. >* Û½Ğ«»=Ú×N=û>(™N>½œ¼GÃ`> ˜+=åÏ¾-£=éd=*Bval_30J  €ÿ*!Bscalar_tensor_default_2J  €?*Bval_7Jÿÿÿÿÿÿÿÿ*Bval_8J       *Bval_25J        *Bval_26J       *Bval_35J       Zá
 team_features
 
 batch
@@ -701,12 +1068,11 @@ team_sizesZÌ
 USER_INPUT"=
 5pkg.torch.export.graph_signature.InputSpec.persistentNone"-
 !pkg.torch.onnx.original_node_namegame_idsb‰
-coins
-
-batch
-"?
-0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"*
-!pkg.torch.onnx.original_node_namediv_2jÖ
+coins
+	
+batch"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT".
+!pkg.torch.onnx.original_node_name	squeeze_2jÖ
 unknown_embedding
 
 
@@ -762,7 +1128,35 @@ USER_INPUT"=
 "<
 /pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
 5pkg.torch.export.graph_signature.InputSpec.persistentNone"<
-!pkg.torch.onnx.original_node_namep_player_encoder_4_biasjè
+!pkg.torch.onnx.original_node_namep_player_encoder_4_biasjê
+cold_start_encoder.0.weight
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"B
+!pkg.torch.onnx.original_node_namep_cold_start_encoder_0_weightjæ
+cold_start_encoder.0.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"@
+!pkg.torch.onnx.original_node_namep_cold_start_encoder_0_biasjæ
+cold_start_encoder.1.bias
+
+
+H"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"@
+!pkg.torch.onnx.original_node_namep_cold_start_encoder_1_biasjæ
+cold_start_encoder.3.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"@
+!pkg.torch.onnx.original_node_namep_cold_start_encoder_3_biasjè
 game_id_embedding.weight
 
 
@@ -825,55 +1219,66 @@ USER_INPUT"=
 "B
 /pkg.torch.export.graph_signature.InputSpec.kindCONSTANT_TENSOR"=
 5pkg.torch.export.graph_signature.InputSpec.persistentNone"6
-!pkg.torch.onnx.original_node_namec_lifted_tensor_1j]
-val_10
+!pkg.torch.onnx.original_node_namec_lifted_tensor_1jR
+scalar_tensor_default
+ "1
+$pkg.onnxscript.optimizer.folded_from	['val_6']j]
+val_11
 
 
 H"C
 $pkg.onnxscript.optimizer.folded_from['player_encoder.1.weight']j]
-val_12
+val_13
 
 H
 "C
-$pkg.onnxscript.optimizer.folded_from['player_encoder.4.weight']jD
-val_15
+$pkg.onnxscript.optimizer.folded_from['player_encoder.4.weight']ja
+val_17
+
+
+H"G
+$pkg.onnxscript.optimizer.folded_from['cold_start_encoder.1.weight']ja
+val_19
+
+H
+"G
+$pkg.onnxscript.optimizer.folded_from['cold_start_encoder.3.weight']jD
+val_22
  "2
 $pkg.onnxscript.optimizer.folded_from
-['val_14']jD
-val_17
+['val_21']jD
+val_24
  "2
 $pkg.onnxscript.optimizer.folded_from
-['val_16']j]
-val_20
+['val_23']j]
+val_27
 
 
 "C
 $pkg.onnxscript.optimizer.folded_from['player_attention.weight']jD
-val_23
+val_30
  "2
 $pkg.onnxscript.optimizer.folded_from
-['val_22']jS
-scalar_tensor_default
+['val_29']jU
+scalar_tensor_default_2
  "2
 $pkg.onnxscript.optimizer.folded_from
-['val_31']jU
-scalar_tensor_default_1
- "2
-$pkg.onnxscript.optimizer.folded_from
-['val_32']j
+['val_38']j
 val_7
 
 
-j
-val_18
+j
+val_8
+ j
+val_25
 
 
 j
-val_19
+val_26
 
 
 j
-val_28
+val_35
  j
 val_3
 
@@ -889,6 +1294,20 @@ $pkg.onnxscript.optimizer.folded_from
 	
 batch
 	players
+j$
+select
+
+batch
+	playersj-
+unsqueeze_1
+
+batch
+	players
+j$
+gt
+	
+batch
+	players
 j,
 
 layer_norm
@@ -896,7 +1315,7 @@ layer_norm
 batch
 	players
 j(
-val_11
+val_12
 
 batch
 	players
@@ -911,7 +1330,7 @@ layer_norm
 batch
 	players
 Hj(
-val_13
+val_14
 
 batch
 	players
@@ -925,8 +1344,48 @@ layer_norm
 
 batch
 	players
+j.
+layer_norm_1
+
+batch
+	players
+j(
+val_18
+
+batch
+	players
+Hj*
+linear_2
+
+batch
+	players
+Hj(
+relu_2
+
+batch
+	players
+Hj(
+val_20
+
+batch
+	players
+j*
+linear_3
+
+batch
+	players
+j(
+relu_3
+
+batch
+	players
 j'
 where
+
+batch
+	players
+j)
+where_1
 
 batch
 	players
@@ -934,11 +1393,11 @@ layer_norm
 arange
 
 	playersj$
-unsqueeze_1
+unsqueeze_2
 
 
 	playersj"
-unsqueeze_2
+unsqueeze_3
 
 batch
 j 
@@ -946,7 +1405,7 @@ layer_norm
 	
 batch
 	playersj-
-unsqueeze_3
+unsqueeze_4
 	
 batch
 	players
@@ -956,12 +1415,12 @@ layer_norm
 batch
 	players
 j(
-val_21
+val_28
 
 batch
 	players
 j*
-linear_2
+linear_4
 
 batch
 	players
@@ -991,12 +1450,12 @@ _to_copy_1
 
 batch
 	playersj-
-unsqueeze_4
+unsqueeze_5
 
 batch
 	players
 j(
-mul_45
+mul_70
 
 batch
 	players
@@ -1009,13 +1468,24 @@ _to_copy_1
 
 batch
 	players
-j)
-where_1
+j/
+bitwise_not_1
+	
+batch
+	players
+j,
+
+bitwise_or
+	
+batch
+	players
+j)
+where_2
 
 batch
 	players
 j(
-mul_57
+mul_91
 
 batch
 	players
@@ -1038,7 +1508,7 @@ _to_copy_2
 batch
 
  j
-val_26
+val_33
 	
 batch
 j
@@ -1053,14 +1523,14 @@ _to_copy_2
 sum_3
 	
 batchj
-eq_68
+eq_96
 		
 batchj"
-unsqueeze_6
+unsqueeze_8
 	
 batch
 j
-where_2
+where_3
 
 batch
 j!
@@ -1068,17 +1538,17 @@ _to_copy_2
 _to_copy_3
 
 batch
-j
-mul_75
+j
+mul_109
 
 batch
 j&
-unsqueeze_7
+unsqueeze_9
 
 batch
 
-j!
-mul_80
+j"
+mul_114
 
 batch
 
@@ -1099,11 +1569,11 @@ _to_copy_3
 
 batch
  j
-linear_3
+linear_5
 
 batch
  j
-relu_2
+relu_4
 
 batch
  j
@@ -1111,19 +1581,19 @@ _to_copy_3
 
 batch
 <j
-linear_4
+linear_6
 
 batch
 @j
-relu_3
+relu_5
 
 batch
 @j
-linear_5
+linear_7
 
 batch
-‚º
-0pkg.torch.export.ExportedProgram.graph_signature…
+‚†
+0pkg.torch.export.ExportedProgram.graph_signatureÑ
 # inputs
 p_unknown_embedding: PARAMETER target='unknown_embedding'
 p_unknown_encoded: PARAMETER target='unknown_encoded'
@@ -1136,6 +1606,12 @@ p_player_encoder_1_weight: PARAMETER target='player_encoder.1.weight'
 p_player_encoder_1_bias: PARAMETER target='player_encoder.1.bias'
 p_player_encoder_4_weight: PARAMETER target='player_encoder.4.weight'
 p_player_encoder_4_bias: PARAMETER target='player_encoder.4.bias'
+p_cold_start_encoder_0_weight: PARAMETER target='cold_start_encoder.0.weight'
+p_cold_start_encoder_0_bias: PARAMETER target='cold_start_encoder.0.bias'
+p_cold_start_encoder_1_weight: PARAMETER target='cold_start_encoder.1.weight'
+p_cold_start_encoder_1_bias: PARAMETER target='cold_start_encoder.1.bias'
+p_cold_start_encoder_3_weight: PARAMETER target='cold_start_encoder.3.weight'
+p_cold_start_encoder_3_bias: PARAMETER target='cold_start_encoder.3.bias'
 p_game_id_embedding_weight: PARAMETER target='game_id_embedding.weight'
 p_game_encoder_0_weight: PARAMETER target='game_encoder.0.weight'
 p_game_encoder_0_bias: PARAMETER target='game_encoder.0.bias'
@@ -1151,7 +1627,7 @@ team_sizes: USER_INPUT
 game_ids: USER_INPUT
 
 # outputs
-div_2: USER_OUTPUT
+squeeze_2: USER_OUTPUT
 ‚j
 2pkg.torch.export.ExportedProgram.range_constraints4{s24: VR[1, 256], s20: VR[1, 8], s98: VR[0, int_oo]}B
  

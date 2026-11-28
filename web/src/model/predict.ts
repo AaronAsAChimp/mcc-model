@@ -4,6 +4,10 @@ import { siteUrl } from '../lib/base-url';
 
 const MAX_GAMES = 8;
 
+// The model is trained on coins divided by this value (see COINS_SCALE in the
+// Python package), so its raw output has to be scaled back up for display.
+const COINS_SCALE = 35_000;
+
 interface PlayerFeatures {
 	id: number;
 	features: number[];
@@ -155,7 +159,7 @@ export async function predictEvent(input: PredictionInput): Promise<Prediction> 
 	const teams = input.teams
 		.map((team, teamIndex) => ({
 			slug: team.slug,
-			coins: coins[teamIndex]
+			coins: coins[teamIndex] * COINS_SCALE
 		}))
 		.sort((a, b) => b.coins - a.coins)
 		.map((team, index) => ({ ...team, place: index + 1 }));
