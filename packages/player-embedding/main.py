@@ -8,8 +8,8 @@ import torch
 from torch.utils.data import ConcatDataset, DataLoader, Dataset
 from torch.nn.utils.rnn import pad_sequence
 from games import GAME_IDS
-from team import FEATURES_PER_PLAYER, PLAYER_EMBEDDING_SIZE
-from mcc_tracker import COINS_SCALE, MccTracker
+from team import PLAYER_EMBEDDING_SIZE
+from mcc_tracker import COINS_SCALE, MccTracker, FEATURES_PER_PLAYER
 from evaluation import evaluate_model
 
 
@@ -367,23 +367,20 @@ class TeamPlacementPredictor(torch.nn.Module):
             torch.zeros(PLAYER_EMBEDDING_SIZE)
         )
         self.unknown_encoded = torch.nn.Parameter(torch.zeros(PLAYER_ATTN_SIZE))
-        self.player_attention = torch.nn.Linear(PLAYER_ATTN_SIZE, 1)
+
+        # Players with no MCC history have nothing for the history encoder to
+        # read. This path learns from the external stats instead (age, MCC
+        # Island, Pandora's Box), and stage 3 trains it on its own so the history
+        # path is left untouched.
+        self.player_attention_1 = torch.nn.Linear(PLAYER_ATTN_SIZE, 1)
+        self.player_attention_2 = torch.nn.Linear(PLAYER_ATTN_SIZE, 1)
+        self.player_attention_3 = torch.nn.Linear(PLAYER_ATTN_SIZE, 1)
+        self.player_attention_4 = torch.nn.Linear(PLAYER_ATTN_SIZE, 1)
         self.player_encoder = torch.nn.Sequential(
             torch.nn.LayerNorm(FEATURES_PER_PLAYER),
             torch.nn.Linear(FEATURES_PER_PLAYER, PLAYER_HIDDEN_SIZE),
             torch.nn.ReLU(),
             torch.nn.Dropout(0.2),
-            torch.nn.Linear(PLAYER_HIDDEN_SIZE, PLAYER_ATTN_SIZE),
-            torch.nn.ReLU(),
-        )
-        # Players with no MCC history have nothing for the history encoder to
-        # read. This path learns from the external stats instead (age, MCC
-        # Island, Pandora's Box), and stage 3 trains it on its own so the history
-        # path is left untouched.
-        self.cold_start_encoder = torch.nn.Sequential(
-            torch.nn.LayerNorm(FEATURES_PER_PLAYER),
-            torch.nn.Linear(FEATURES_PER_PLAYER, PLAYER_HIDDEN_SIZE),
-            torch.nn.ReLU(),
             torch.nn.Linear(PLAYER_HIDDEN_SIZE, PLAYER_ATTN_SIZE),
             torch.nn.ReLU(),
         )
@@ -410,19 +407,7 @@ class TeamPlacementPredictor(torch.nn.Module):
         game_ids: torch.Tensor
     ) -> torch.Tensor:
         unknown_mask = (player_ids == 0).unsqueeze(-1)
-        # Feature 16 is is_returning_competitor.
-        has_history = team_features[:, :, 16].unsqueeze(-1) > 0
-
-        # Encode each player's feature vector: (batch, max_players, 16)
-        encoded = torch.where(
-            has_history,
-            self.player_encoder(team_features),
-            self.cold_start_encoder(team_features),
-        )
-        # Unknown players use their own learned encoding instead of the
-        # feature-derived one. Padding positions also have id 0, but they are
-        # masked out below.
-        encoded = torch.where(unknown_mask, self.unknown_encoded, encoded)
+        encoded = self.player_encoder(team_features)
 
         # Mask out padded positions for both paths
         batch_size, max_players = team_features.shape[:2]
@@ -432,10 +417,23 @@ class TeamPlacementPredictor(torch.nn.Module):
         ) < team_sizes.unsqueeze(1)
         player_mask = player_mask.unsqueeze(-1).float()
 
-        attn_logits = self.player_attention(encoded)
-        attn_logits = attn_logits.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
-        player_attention = torch.softmax(attn_logits, dim=-1).unsqueeze(-1)
-        team_encoded = (encoded * player_attention).sum(dim=1)
+        attn_logits_1 = self.player_attention_1(encoded)
+        attn_logits_1 = attn_logits_1.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
+        player_attention_1 = torch.softmax(attn_logits_1, dim=-1).unsqueeze(-1)
+
+        attn_logits_2 = self.player_attention_2(encoded)
+        attn_logits_2 = attn_logits_2.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
+        player_attention_2 = torch.softmax(attn_logits_2, dim=-1).unsqueeze(-1)
+
+        attn_logits_3 = self.player_attention_3(encoded)
+        attn_logits_3 = attn_logits_3.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
+        player_attention_3 = torch.softmax(attn_logits_3, dim=-1).unsqueeze(-1)
+
+        attn_logits_4 = self.player_attention_4(encoded)
+        attn_logits_4 = attn_logits_4.squeeze(-1).masked_fill(~player_mask.squeeze(-1).bool(), float('-inf'))
+        player_attention_4 = torch.softmax(attn_logits_4, dim=-1).unsqueeze(-1)
+
+        team_encoded = (encoded * player_attention_1 * player_attention_2 * player_attention_3 * player_attention_4).sum(dim=1)
 
         individual_player_embeds = self.player_embeddings(player_ids)
         # A player with no MCC history has no trained embedding row, so fall back
@@ -465,6 +463,7 @@ class TeamPlacementPredictor(torch.nn.Module):
         game_embed = self.game_encoder(game_embed)
 
         combined = torch.cat([team_embed, team_encoded, game_embed], dim=1)
+
         return self.predictor(combined).squeeze(-1)
 
 
@@ -678,103 +677,7 @@ def train():
 
     print("Unknown token trained")
 
-    #
-    # Stage 3: teach the model to read Pandora's Box stats for players with no
-    # MCC history.
-    #
-    # Stages 1 and 2 only ever see full history, so the Pandora features never
-    # help the loss and the model learns to ignore them. This stage mixes in
-    # synthetic teams where a Pandora player's MCC history is blanked, leaving
-    # the Pandora stats as the only signal about that player.
-    #
-    for param in model.parameters():
-        param.requires_grad = False
-
-    # Only the cold-start path learns here. The history path, the embeddings, and
-    # the predictor keep their stage 1 behavior for players who have played MCC.
-    for param in model.cold_start_encoder.parameters():
-        param.requires_grad = True
-
-    pandora_train_data = DataLoader(
-        ConcatDataset([
-            train_set,
-            PandoraDataset(train_set.get_pandora_samples())
-        ]),
-        batch_size=batch_size,
-        shuffle=True,
-        collate_fn=collate_teams,
-    )
-    pandora_test_data = DataLoader(
-        ConcatDataset([
-            test_set,
-            PandoraDataset(test_set.get_pandora_samples()),
-        ]),
-        batch_size=batch_size,
-        shuffle=False,
-        collate_fn=collate_teams,
-    )
-    total_pandora_test_batches = math.ceil(len(pandora_test_data) / batch_size)
-
-    pandora_optimizer = torch.optim.Adam(
-        [param for param in model.parameters() if param.requires_grad],
-        lr=PANDORA_LR,
-        weight_decay=1e-4,
-    )
-    best_pandora_vloss = float('inf')
-    best_pandora_state = {
-        name: value.detach().clone() for name, value in model.state_dict().items()
-    }
-
-    for _ in range(PANDORA_EPOCHS):
-        model.train(True)
-        running_loss = 0
-
-        for features, player_ids, team_sizes, games_multi_hot, labels in pandora_train_data:
-            pandora_optimizer.zero_grad()
-
-            outputs = model(features, player_ids, team_sizes, games_multi_hot)
-            loss = loss_fn(outputs, labels)
-            loss.backward()
-
-            pandora_optimizer.step()
-
-            running_loss += loss.item()
-
-        model.eval()
-        running_vloss = 0.0
-
-        with torch.no_grad():
-            for vdata in pandora_test_data:
-                vfeatures, vplayer_ids, vteam_sizes, vgames, vlabels = vdata
-                voutputs = model(vfeatures, vplayer_ids, vteam_sizes, vgames)
-                running_vloss += loss_fn(voutputs, vlabels)
-
-        avg_vloss = running_vloss / total_pandora_test_batches
-        improved = ''
-
-        if avg_vloss < best_pandora_vloss:
-            best_pandora_vloss = avg_vloss
-            best_pandora_state = {
-                name: value.detach().clone() for name, value in model.state_dict().items()
-            }
-            improved = console_color(' ✓', fg=(0, 255, 0))
-
-        print(f"PANDORA train {running_loss / len(pandora_train_data)} valid {avg_vloss}{improved}")
-
-    model.load_state_dict(best_pandora_state)
-
-    with torch.no_grad():
-        cold_start_ids = tracker.get_cold_start_ids()
-        # Row 0 is the unknown id. Inference reads the parameter directly, but
-        # the embedding visualization projects the table, so keep them aligned.
-        model.player_embeddings.weight[0] = model.unknown_embedding
-        # Pandora-only players are gated to the unknown embedding at inference,
-        # so point their unused rows there too.
-        model.player_embeddings.weight[cold_start_ids] = model.unknown_embedding
-
-    torch.save(model.state_dict(), MODEL_FILENAME)
-    print("Pandora stage trained")
-
+    model.load_state_dict(torch.load(MODEL_FILENAME, weights_only=True))
 
     eval_data = DataLoader(
         test_set,

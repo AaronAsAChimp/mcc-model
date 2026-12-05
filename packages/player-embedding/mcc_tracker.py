@@ -61,6 +61,42 @@ class CoinStats:
             mean=mean_team_coins, var=team_coin_variance, max=int(max), min=int(min)
         )
 
+#     Feature Description
+# MCC player history (PlayerTracker.to_tensor)
+# 0   win_rate              Fraction of events where their team placed 1st
+# 1   top_2_rate            Fraction where their team made top 2
+# 2   avg_team_coins        Mean team coins per event (scaled by COINS_SCALE)
+# 3   best_team_coins       Max team coins (scaled)
+# 4   worst_team_coins      Min team coins (scaled)
+# 5   team_coin_volatility  Std dev of team coins (consistency, scaled)
+# 6   team_coins_slope      Team coins change per day over last 3 events (scaled)
+# 7   avg_player_coins      Mean individual coins per event (scaled)
+# 8   best_player_coins     Max individual coins (scaled)
+# 9   worst_player_coins    Min individual coins (scaled)
+# 10  player_coin_volatility  Std dev of individual coins (consistency, scaled)
+# 11  player_coins_slope    Individual coins change per day over last 3 events (scaled)
+# 12  n_participations      Log-scaled event count
+# 13  time_since_first      log-scaled days since first MCC, normalized by total era length
+# 14  recency               Events in the past year / 12 (MCC is roughly monthly)
+# 15  avg_teammate_overlap  Mean Jaccard similarity with prior teammates
+# 16  is_returning_competitor  1 has played before, 0 is first time
+# 17  age                   log-scaled days since birth, 0 if unavailable
+# 18  age_available         1 age is available, 0 if not
+#
+# MCC Island stats
+# 19  mcci_battlebox_win_rate   Battle Box win percentage
+# 20  mcci_skybattle_win_rate   Sky Battle win percentage
+# 21  mcci_tgttos_win_rate       TGTTOS win percentage
+# 22  mcci_available             1 all three MCCI stats are available, 0 otherwise
+#
+# Pandora's Box stats
+# 23  has_pandora_history    1 has participated in Pandora's Box, 0 otherwise
+# 24  pandora_win_rate       Pandora's Box win percentage
+# 25  pandora_best_placement Best individual placement
+# 26  pandora_avg_placement  Mean individual placement
+# 27  pandora_worst_placement Worst individual placement
+# 28  pandora_placement_volatility  Std dev of individual placements
+
 
 class PlayerTracker:
     event_count: int
@@ -257,6 +293,7 @@ class PlayerTracker:
         tensor[17] = age if age is not None else 0
         tensor[18] = 1 if age is not None else 0
 
+        # MCCI
         tensor[19] = mcci_battlebox_wins if mcci_battlebox_wins else 0
         tensor[20] = mcci_skybattle_wins if mcci_skybattle_wins else 0
         tensor[21] = mcci_tgttos_wins if mcci_tgttos_wins else 0
@@ -271,6 +308,14 @@ class PlayerTracker:
         tensor[28] = self.pandora.player_placement.var if self.pandora is not None else 0
 
         return tensor
+
+
+PLAYER_FEATURES = 19
+MCCI_FEATURES = 4
+PANDORAS_BOX_FEATURES = 6
+
+FEATURES_PER_PLAYER = PLAYER_FEATURES + MCCI_FEATURES + PANDORAS_BOX_FEATURES
+
 
 
 class MccTracker:
