@@ -2,13 +2,15 @@ from datetime import date
 
 import math
 import json
+from pathlib import Path
 from shared_core.data import PlayerDataFile, PlayerMapping
 import torch
-from torch.utils.data import ConcatDataset, DataLoader, Dataset, Subset
+from torch.utils.data import ConcatDataset, DataLoader, Dataset
 from torch.nn.utils.rnn import pad_sequence
 from games import GAME_IDS
 from team import FEATURES_PER_PLAYER, PLAYER_EMBEDDING_SIZE
 from mcc_tracker import COINS_SCALE, MccTracker
+from evaluation import evaluate_model
 
 
 # Stage 2 learns the unknown token on a frozen model. Every team in a training
@@ -223,6 +225,26 @@ class TeamDataset(Dataset):
 
     def get_pandora_samples(self) -> list[tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]]:
         return self._pandora_samples
+
+
+def collate_teams(batch):
+    """Custom collate for variable-size teams (4 or 5 players)."""
+    features = [item[0] for item in batch]
+    player_ids = [item[1] for item in batch]
+    game_ids = [item[2] for item in batch]
+    coins = torch.stack([item[3] for item in batch])
+
+    # Pad to the longest team in the batch
+    features_padded = pad_sequence(features, batch_first=True)
+    players_padded = pad_sequence(player_ids, batch_first=True, padding_value=0)
+
+    # Pad to the greatest number games in an event
+    games_padded = pad_sequence(game_ids, batch_first=True, padding_value=0)
+
+    # Actual team sizes for correct mean pooling
+    team_sizes = torch.tensor([f.size(0) for f in features])
+
+    return features_padded, players_padded, team_sizes, games_padded, coins
 
 
 def build_team_dataset(extract_filename: str, tracker: MccTracker, player_data: PlayerDataFile) -> tuple[int, TeamDataset, TeamDataset]:
@@ -446,26 +468,6 @@ class TeamPlacementPredictor(torch.nn.Module):
         return self.predictor(combined).squeeze(-1)
 
 
-def collate_teams(batch):
-    """Custom collate for variable-size teams (4 or 5 players)."""
-    features = [item[0] for item in batch]
-    player_ids = [item[1] for item in batch]
-    game_ids = [item[2] for item in batch]
-    coins = torch.stack([item[3] for item in batch])
-
-    # Pad to the longest team in the batch
-    features_padded = pad_sequence(features, batch_first=True)
-    players_padded = pad_sequence(player_ids, batch_first=True, padding_value=0)
-
-    # Pad to the greatest number games in an event
-    games_padded = pad_sequence(game_ids, batch_first=True, padding_value=0)
-
-    # Actual team sizes for correct mean pooling
-    team_sizes = torch.tensor([f.size(0) for f in features])
-
-    return features_padded, players_padded, team_sizes, games_padded, coins
-
-
 EXTRACTS_FILENAME = "data/extracts.sorted.jsonl"
 MODEL_FILENAME = "packages/player-embedding/model/model.pt"
 CONFIG_FILENAME = "packages/player-embedding/model/config.json"
@@ -491,7 +493,7 @@ def drop_players(
 
 
 def train():
-    num_epochs = 1200
+    num_epochs = 800
     batch_size = 16
     report_modulus = 8
     tracker: MccTracker = MccTracker()
@@ -772,6 +774,16 @@ def train():
 
     torch.save(model.state_dict(), MODEL_FILENAME)
     print("Pandora stage trained")
+
+
+    eval_data = DataLoader(
+        test_set,
+        batch_size=10, # This makes each batch 1 event
+        shuffle=False,
+        collate_fn=collate_teams
+    )
+
+    print(evaluate_model(model, eval_data).format())
 
 
 def run():
