@@ -20,12 +20,6 @@ UNKNOWN_TOKEN_EPOCHS = 300
 UNKNOWN_TOKEN_LR = 1e-3
 UNKNOWN_TOKEN_VALIDATION_SEEDS = (0, 1, 2, 3, 4)
 
-# Stage 3 fine-tunes the whole model on synthetic teams where a Pandora's Box
-# player has no MCC history. A low learning rate keeps the stage 1 predictions
-# intact while the feature encoder learns to read the Pandora stats.
-PANDORA_EPOCHS = 300
-PANDORA_LR = 1e-4
-
 
 def fg_color_rgb(r: int, g: int, b:int) -> str:
     return f'\033[38;2;{r};{g};{b}m'
@@ -41,23 +35,6 @@ def console_color(text: str, fg: tuple[int, int, int] | None = None, bg: tuple[i
         (bg_color_rgb(*bg) if bg is not None else '') + \
         text + \
         (reset() if bg is not None or fg is not None else '')
-
-#     Feature Description
-# 1    win_rate    Fraction of events where their team placed 1st
-# 2   dodgebolt_rate  Fraction where their team made top 2
-# 3   avg_placement   1 - (mean coins-1)/9 (higher = better)
-# 4   best_coins Best coins → inverted [0,1]
-# 5   worst_coins Worst placement
-# 6   placement_volatility    Std dev of coins (consistency)
-# 7   recent_trend    Coins slope over last 3 events
-# 8   n_participations    Log-scaled event count
-# 9   time_since_first   log-scaled days since first mcc
-# 10  recency Events in the past year
-# 11  avg_teammate_overlap    Mean Jaccard similarity with prior teammates
-# 12  is_returning_competitor 1 has played before, 0 is first time
-# 13  age  log-scaled days
-# 14  age_available  1 age is available, 0 if not
-
 
 with open('data/players.json', 'r') as player_json:
     PLAYER_DATA: PlayerMapping = json.load(player_json)
@@ -462,7 +439,7 @@ class TeamPlacementPredictor(torch.nn.Module):
         game_embed = (game_embeds * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1)
         game_embed = self.game_encoder(game_embed)
 
-        combined = torch.cat([team_embed, team_encoded, game_embed], dim=1)
+        combined = torch.cat([game_embed * team_embed, team_encoded, game_embed], dim=1)
 
         return self.predictor(combined).squeeze(-1)
 

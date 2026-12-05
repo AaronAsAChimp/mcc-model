@@ -64,7 +64,7 @@ class CoinStats:
 #     Feature Description
 # MCC player history (PlayerTracker.to_tensor)
 # 0   win_rate              Fraction of events where their team placed 1st
-# 1   top_2_rate            Fraction where their team made top 2
+# 1   top_2_rate            Fraction where their team made top 2 (aka made it into Dodgebolt)
 # 2   avg_team_coins        Mean team coins per event (scaled by COINS_SCALE)
 # 3   best_team_coins       Max team coins (scaled)
 # 4   worst_team_coins      Min team coins (scaled)
