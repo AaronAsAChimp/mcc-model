@@ -6,7 +6,7 @@ requires-python = ">=3.14"
 license = "MIT"
 # hatchling won't bundle a license file from outside the project root, so the
 # wheel carries the SPDX expression only; the text lives at the repo root.
-dependencies = []
+dependencies = ["pydantic>=2.14.4"]
 
 [build-system]
 requires = ["hatchling"]

@@ -3,8 +3,7 @@ from datetime import date, datetime
 import math
 from typing import Any, Optional
 
-from team import FEATURES_PER_PLAYER
-from shared_core.data import CompetitionStats, MccIslandStats, PandoraPlayerData, PlayerData, PlayerMapping, mcci_win_percentage
+from shared_core.data import CompetitionStats, MccIslandStats, PandoraPlayerData, PlayerData, PlayerMapping
 import torch
 
 
@@ -83,19 +82,27 @@ class CoinStats:
 # 17  age                   log-scaled days since birth, 0 if unavailable
 # 18  age_available         1 age is available, 0 if not
 #
-# MCC Island stats
-# 19  mcci_battlebox_win_rate   Battle Box win percentage
-# 20  mcci_skybattle_win_rate   Sky Battle win percentage
-# 21  mcci_tgttos_win_rate       TGTTOS win percentage
-# 22  mcci_available             1 all three MCCI stats are available, 0 otherwise
+# MCC Island stats (MccIslandStats.to_tensor)
+# 19  mcci_trophies_skill        Log-scaled skill trophy count
+# 20  mcci_battlebox_score_rate  Battle Box score per round
+# 21  mcci_battlebox_win_rate    Battle Box rounds won / rounds played
+# 22  mcci_battlebox_wool_rate   Wool placed + enemy wool broken per round
+# 23  mcci_skybattle_kill_rate   Sky Battle kills per game
+# 24  mcci_skybattle_score_rate  Sky Battle score per game
+# 25  mcci_tgttos_top_three_rate TGTTOS top-3 finishes per game
+# 26  mcci_tgttos_top_eight_rate TGTTOS top-8 finishes per game
+# 27  mcci_tgttos_score_rate     TGTTOS score per game
+# 28  mcci_hitw_wall_rate        Hole in the Wall walls dodged per game
+# 29  mcci_hitw_top_three_rate   Hole in the Wall top-3 finishes per game
+# 30  mcci_pw_medals             Log-scaled Parkour Warrior solo medals banked
 #
 # Pandora's Box stats
-# 23  has_pandora_history    1 has participated in Pandora's Box, 0 otherwise
-# 24  pandora_win_rate       Pandora's Box win percentage
-# 25  pandora_best_placement Best individual placement
-# 26  pandora_avg_placement  Mean individual placement
-# 27  pandora_worst_placement Worst individual placement
-# 28  pandora_placement_volatility  Std dev of individual placements
+# 31  has_pandora_history    1 has participated in Pandora's Box, 0 otherwise
+# 32  pandora_win_rate       Pandora's Box win percentage
+# 33  pandora_best_placement Best individual placement
+# 34  pandora_avg_placement  Mean individual placement
+# 35  pandora_worst_placement Worst individual placement
+# 36  pandora_placement_volatility  Std dev of individual placements
 
 
 class PlayerTracker:
@@ -128,10 +135,16 @@ class PlayerTracker:
     @classmethod
     def from_player_data(cls, name: str, player_data: PlayerData):
         birthday = player_data.get('birthday')
+        # players.json stores MCC Island stats as JSON objects, so validate on the
+        # way in to get the typed model the feature builder expects.
+        island_raw = player_data.get('island')
+        island_stats = (
+            MccIslandStats.model_validate(island_raw) if island_raw is not None else None
+        )
 
         return cls(
             name=name,
-            island_stats=player_data.get('island'),
+            island_stats=island_stats,
             pandora_stats=player_data.get('pandora'),
             birthday=date.fromisoformat(birthday) if birthday is not None else None
         )
@@ -179,7 +192,7 @@ class PlayerTracker:
         return time_since_first
 
     def to_tensor(self, now: date) -> torch.Tensor:
-        tensor = torch.Tensor(FEATURES_PER_PLAYER)
+        tensor = torch.zeros(FEATURES_PER_PLAYER)
 
         #
         # Placement
@@ -257,18 +270,11 @@ class PlayerTracker:
         #
         # MCC Island
         #
-        
-        mcci_battlebox_wins = None
-        mcci_skybattle_wins = None
-        mcci_tgttos_wins = None
 
         if self.island is not None:
-            mcci_battlebox = self.island.get('battlebox')
-            mcci_battlebox_wins = mcci_win_percentage(mcci_battlebox) if mcci_battlebox else None
-            mcci_skybattle = self.island.get('skybattle')
-            mcci_skybattle_wins = mcci_win_percentage(mcci_skybattle) if mcci_skybattle else None
-            mcci_tgttos = self.island.get('tgttos')
-            mcci_tgttos_wins = mcci_win_percentage(mcci_tgttos) if mcci_tgttos else None
+            self.island.to_tensor(
+                tensor[PLAYER_FEATURES:PLAYER_FEATURES + MCCI_FEATURES]
+            )
 
         tensor[0] = (wins / n) if n != 0 else 0
         tensor[1] = ((wins + seconds) / n) if n != 0 else 0
@@ -294,24 +300,24 @@ class PlayerTracker:
         tensor[18] = 1 if age is not None else 0
 
         # MCCI
-        tensor[19] = mcci_battlebox_wins if mcci_battlebox_wins else 0
-        tensor[20] = mcci_skybattle_wins if mcci_skybattle_wins else 0
-        tensor[21] = mcci_tgttos_wins if mcci_tgttos_wins else 0
-        tensor[22] = 1 if mcci_battlebox_wins is not None and mcci_skybattle_wins is not None and mcci_tgttos_wins is not None else 0
+        # (Written into the slice before the event features above.)
 
         # Pandora's Box
-        tensor[23] = 1 if self.pandora is not None else 0 # has participated in Pandora's Box
-        tensor[24] = self.pandora.win_percentage if self.pandora is not None else 0
-        tensor[25] = self.pandora.player_placement.max if self.pandora is not None else 0
-        tensor[26] = self.pandora.player_placement.mean if self.pandora is not None else 0
-        tensor[27] = self.pandora.player_placement.min if self.pandora is not None else 0
-        tensor[28] = self.pandora.player_placement.var if self.pandora is not None else 0
+        pandora_offset = PLAYER_FEATURES + MCCI_FEATURES
+        pandora = self.pandora
+
+        tensor[pandora_offset] = 1 if pandora is not None else 0 # has participated in Pandora's Box
+        tensor[pandora_offset + 1] = pandora.win_percentage if pandora is not None else 0
+        tensor[pandora_offset + 2] = pandora.player_placement.max if pandora is not None else 0
+        tensor[pandora_offset + 3] = pandora.player_placement.mean if pandora is not None else 0
+        tensor[pandora_offset + 4] = pandora.player_placement.min if pandora is not None else 0
+        tensor[pandora_offset + 5] = pandora.player_placement.var if pandora is not None else 0
 
         return tensor
 
 
 PLAYER_FEATURES = 19
-MCCI_FEATURES = 4
+MCCI_FEATURES = MccIslandStats.FEATURES
 PANDORAS_BOX_FEATURES = 6
 
 FEATURES_PER_PLAYER = PLAYER_FEATURES + MCCI_FEATURES + PANDORAS_BOX_FEATURES

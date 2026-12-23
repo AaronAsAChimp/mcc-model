@@ -1,0 +1,3563 @@
+{
+	"lastupdate": "2026-12-16T23:51:12.052448+00:00",
+	"statistics": [
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_leap_champions",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_leap_7_completion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_leap_5_completion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_leap_3_completion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_leap_2_completion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_survival_players_eliminated",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_survival_final_duel_wins",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_obstacles_completed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_leap_6_completion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_survival_leap_4_completion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_players_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_player_kills_assisted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_blocks_placed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_blocks_broken",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_total_score_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_melee_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_ranged_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_explosive_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_chests_looted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_golden_chests_looted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_survived_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_survived_two_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_survival_top_two",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_team_placement_1",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_team_placement_2",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_team_placement_3",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_team_placement_4",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_team_placement_5",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_team_placement_6",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_team_placement_7",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_team_placement_8",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_sky_sniper",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_wings_to_fly",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_creeper_coffin",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_untouchable_champion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_personal_feast",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "sky_battle_solos_survival_first_place",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "sky_battle_solos_survival_top_three",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "sky_battle_solos_players_killed",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_5_kill_game",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_6_kill_game",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_solos_7_kill_game",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_rounds_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_team_second_place",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_players_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_player_kills_assisted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_melee_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_ranged_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_explosive_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_total_score_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_first_place_individual",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_top_three_individual",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_times_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_enemy_wool_broken",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_wool_placed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_blind_brawl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_aerial_assault",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_stealthy_takedown",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_ace",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_ace_from_afar",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_leave_it_to_me",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_untouchable_assassin",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_flawless_battle",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_arena_demolitions_expert",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "battle_box_arena_players_killed",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "battle_box_arena_team_rounds_won",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "battle_box_arena_team_first_place",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_rockets_fired",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_team_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_deaths",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_top_eight",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "rocket_spleef_xp_earned",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "rocket_spleef_first_place",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "rocket_spleef_top_five",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "rocket_spleef_direct_hits",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "rocket_spleef_survive_60s",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_melee_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_top_three",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_players_outlived",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_fast_triple_kill",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_fast_punch",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_win_above_half_durability",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_win_without_updraft",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_eliminate_5_players",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_survive_60s_without_gliding",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "rocket_spleef_distant_direct",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_team_second_place",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_player_kills_assisted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_melee_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_ranged_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_explosive_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_total_score_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_first_place_individual",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_top_three_individual",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_times_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_enemy_wool_broken",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_wool_placed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "battle_box_xp_earned",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_rounds_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_team_rounds_won",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_team_first_place",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_players_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_players_killed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_blind_brawl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_aerial_assault",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_stealthy_takedown",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_ace",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_ace_from_afar",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_leave_it_to_me",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_untouchable_assassin",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_flawless_battle",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_demolitions_expert",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_rounds_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_team_second_place",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_team_third_place",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_team_fourth_place",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_players_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_player_kills_assisted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_melee_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_ranged_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_explosive_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_total_score_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_first_place_individual",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_top_three_individual",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_top_five_individual",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_times_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_enemy_wool_broken",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_wool_placed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_blind_brawl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_aerial_assault",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_stealthy_takedown",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_ace",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_ace_from_afar",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_leave_it_to_me",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_untouchable_assassin",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_flawless_battle",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_demolitions_expert",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "battle_box_quads_players_killed",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "battle_box_quads_team_rounds_won",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "battle_box_quads_team_first_place",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "battle_box_quads_ultimate_ace",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_top_eight",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_top_fifty_percent",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_total_score_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_players_outlived",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_survived_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_survived_two_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "hole_in_the_wall_xp_earned",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "hole_in_the_wall_first_place",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "hole_in_the_wall_top_three",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "hole_in_the_wall_walls_dodged",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_top_five",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_blaze_of_glory",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_bullet_time",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_monster_catcher",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_slimey_rivalry",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_fish_catcher",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "hole_in_the_wall_hot_potato_survivor",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_players_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_player_kills_assisted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_blocks_placed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_blocks_broken",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_total_score_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_melee_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_ranged_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_explosive_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_chests_looted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_golden_chests_looted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_survived_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_survived_two_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_survival_top_five",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_survival_top_eight",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_survival_top_ten",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_survival_top_fifty_percent",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_team_placement_1",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_team_placement_2",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_team_placement_3",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_team_placement_4",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_team_placement_5",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_team_placement_6",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_team_placement_7",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_team_placement_8",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_sky_sniper",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_wings_to_fly",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_creeper_coffin",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_untouchable_champion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_personal_feast",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "sky_battle_quads_survival_first_place",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "sky_battle_quads_survival_top_three",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "sky_battle_quads_players_killed",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_sky_lord",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_fallen_warrior",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_quads_team_crusher",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_xp_earned",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_unique_daily_standard_cmpl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_unique_daily_advanced_cmpl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_unique_daily_expert_cmpl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_standard_cmpl_below_five_min",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_standard_cmpl_below_three_min",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_standard_cmpl_below_two_min",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_advanced_cmpl_below_five_min",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_total_expert_cmpls",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_total_standard_cmpls",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_solo_medals_banked",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_solo_total_medals_banked",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_unique_rot_standard_cmpl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_unique_rot_advanced_cmpl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_unique_rot_expert_cmpl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_unique_standard_cmpl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_unique_advanced_cmpl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_unique_expert_cmpl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_advanced_cmpl_below_four_min",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_solo_total_advanced_cmpls",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "game_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "game_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "boosted_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "spooky_stashes",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "shinies",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "island_exchange_sales",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "total_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "community_contribution",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "trophies",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "trophies_skill",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "trophies_style",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "trophies_fishing",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "trophies_bonus",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "crown_level",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "royal_reputation",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "halloween_hub_activities_played",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_wayfinder_xp_temperate",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_wayfinder_xp_tropical",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_wayfinder_xp_barren",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_sunken_xp",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_trash_common",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_trash_uncommon",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_trash_rare",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_trash_epic",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_trash_legendary",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_trash",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_pearl",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_treasure",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_spirit",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_common",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_uncommon",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_rare",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_epic",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_legendary",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_mythic",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_average",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_large",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_massive",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_fish_gargantuan",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_pearl_1",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_pearl_2",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_pearl_3",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_spirit_spirit",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_spirit_refined",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_spirit_pure",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_treasure_common",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_treasure_uncommon",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_treasure_rare",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_treasure_epic",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_treasure_legendary",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_treasure_mythic",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "fishing_catch_caught_any",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_players_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_player_kills_assisted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_blocks_placed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_blocks_broken",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_total_score_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_melee_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_ranged_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_explosive_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_chests_looted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_golden_chests_looted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_survived_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_survived_two_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_survival_top_five",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_survival_top_eight",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_survival_top_ten",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_survival_top_fifty_percent",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_team_placement_1",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_team_placement_2",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_team_placement_3",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_team_placement_4",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_sky_sniper",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_wings_to_fly",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_creeper_coffin",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_untouchable_champion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_personal_feast",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_sky_lord",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_fallen_warrior",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_team_crusher",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_survival_first_place",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_survival_top_three",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_mini_quads_players_killed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_survive_1m",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_survive_3m",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "dynaball_xp_earned",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "dynaball_players_eliminated",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "dynaball_wins",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "dynaball_survive_2m",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "dynaball_blocks_destroyed",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_players_stuck",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_blocks_placed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_spawners_destroyed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_survive_4m",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_fast_triple_kill",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_powder_bomb_crate",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_repair_200",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_only_survivor",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_only_survivor_against_3",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_eliminate_5",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "dynaball_airstrike_eliminate_2",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_daily_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_daily_medals_banked",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_1_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_1_medals_banked",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_2_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_2_medals_banked",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_3_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_3_medals_banked",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_4_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_4_medals_banked",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_5_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_5_medals_banked",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_6_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_6_medals_banked",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_7_xp_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "pw_main_7_medals_banked",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_daily_standard_cmpl",
+			"rotations": [
+				"DAILY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_daily_advanced_cmpl",
+			"rotations": [
+				"DAILY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_daily_expert_cmpl",
+			"rotations": [
+				"DAILY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_1_standard_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_1_advanced_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_1_expert_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_2_standard_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_2_advanced_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_2_expert_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_3_standard_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_3_advanced_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_3_expert_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_4_standard_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_4_advanced_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_4_expert_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_5_standard_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_5_advanced_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_5_expert_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_6_standard_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_6_advanced_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_6_expert_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_7_standard_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_7_advanced_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "pw_main_7_expert_cmpl",
+			"rotations": [
+				"MONTHLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_top_eight",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_top_fifty_percent",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_round_top_three",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_round_top_eight",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_round_top_fifty_percent",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_total_score_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_times_died",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_players_punched_into_void",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_blocks_placed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_blocks_broken",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "tgttos_xp_earned",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "tgttos_first_place",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "tgttos_top_three",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "tgttos_round_first_place",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "tgttos_chickens_punched",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_top_five",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_round_top_five",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_triple_champion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_ultimate_comeback",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_slapdown",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_pave_the_way",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_got_the_worm",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_victorious_pacifist",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_jackpot",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "tgttos_untouchable_speedster",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_red",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_orange",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_yellow",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_lime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_green",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_cyan",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_aqua",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_blue",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_purple",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "faction_pink",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_spirit_blossom_race_1",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_spirit_blossom_race_2",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_spirit_blossom_race_3",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_spirit_blossom_race_4",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_winter_race_1_practice",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_winter_race_1_scheduled",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_winter_race_2_practice",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_winter_race_2_scheduled",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_winter_race_1_wins",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "event_winter_race_2_wins",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_games_played",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_playtime",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_survival_top_three",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_blocks_placed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_blocks_broken",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_total_score_earned",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_melee_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_ranged_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_explosive_kills",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_chests_looted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_golden_chests_looted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_survived_two_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "sky_battle_xp_earned",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_survival_first_place",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_survival_expert",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_survival_quest",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_players_eliminated",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_players_killed",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_player_kills_assisted",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_survived_minute",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_sky_sniper",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_wings_to_fly",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_creeper_coffin",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_untouchable_champion",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": false,
+			"key": "sky_battle_personal_feast",
+			"rotations": [
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "crypt_collectors_games_played",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "crypt_collectors_playtime",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "crypt_collectors_high_score",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "fatal_footrace_games_played",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "fatal_footrace_playtime",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "fatal_footrace_high_score",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "bat_busters_games_played",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "bat_busters_playtime",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "bat_busters_high_score",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "tricky_tower_games_played",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "tricky_tower_playtime",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		},
+		{
+			"forLeaderboard": true,
+			"key": "tricky_tower_high_score",
+			"rotations": [
+				"DAILY",
+				"WEEKLY",
+				"MONTHLY",
+				"YEARLY",
+				"LIFETIME"
+			]
+		}
+	]
+}

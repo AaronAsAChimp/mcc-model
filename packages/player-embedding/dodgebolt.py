@@ -1,6 +1,7 @@
 import torch
 
-from team import PLAYER_EMBEDDING_SIZE, PLAYERS_PER_TEAM, FEATURES_PER_PLAYER
+from team import PLAYER_EMBEDDING_SIZE, PLAYERS_PER_TEAM
+from mcc_tracker import FEATURES_PER_PLAYER
 
 # Build a model that, given the shooter and remaining playeres, give the probabilities of their target
 # Do a weighted random choice of target

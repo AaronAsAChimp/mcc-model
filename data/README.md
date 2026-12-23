@@ -30,5 +30,9 @@ Attribution string:
 - `extracts.orig.jsonl` — an older snapshot kept for reference.
 - `players.json`, `games.json`, `schemas/` — derived and hand-maintained
   reference data covering the same source.
+- `mcc-island-statistics.json` — a snapshot of the MCC Island API's statistic
+  catalog, regenerated with `packages/data-processing/main.py
+  statistics-catalog`. Capturing the MCCI data is still a priority, but it is
+  no longer urgent now that MCC Island is not shutting down.
 
 Some player data also originates from the MCC Island API.

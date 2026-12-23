@@ -41,14 +41,103 @@
 						"format": "date",
 						"description": "The last time this players MCC Island stats were updated as an ISO 8601 formatted date"
 					},
+					"trophies_skill": {
+						"type": "integer",
+						"minimum": 0
+					},
 					"battlebox": {
-						"$ref": "#/$defs/islandgame"
+						"type": "object",
+						"description": "Battlebox stats",
+						"properties": {
+							"battle_box_total_score_earned": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"battle_box_rounds_played": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"battle_box_team_rounds_won": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"battle_box_wool_placed": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"battle_box_enemy_wool_broken": {
+								"type": "integer",
+								"minimum": 0
+							}
+						}
 					},
 					"tgttos": {
-						"$ref": "#/$defs/islandgame"
+						"type": "object",
+						"description": "To get to the other side stats",
+						"properties": {
+							"tgttos_top_three": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"tgttos_top_eight": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"tgttos_games_played": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"tgttos_total_score_earned": {
+								"type": "integer",
+								"minimum": 0
+							}
+						}
 					},
 					"skybattle": {
-						"$ref": "#/$defs/islandgame"
+						"type": "object",
+						"description": "Skybattle stats",
+						"properties": {
+							"sky_battle_players_killed": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"sky_battle_games_played": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"sky_battle_total_score_earned": {
+								"type": "integer",
+								"minimum": 0
+							}
+						}
+					},
+					"holeinthewall": {
+						"type": "object",
+						"description": "Hole in the wall stats",
+						"properties": {
+							"hole_in_the_wall_walls_dodged": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"hole_in_the_wall_games_played": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"hole_in_the_wall_top_three": {
+								"type": "integer",
+								"minimum": 0
+							}
+						}
+					},
+					"parkourwarrior": {
+						"type": "object",
+						"description": "Parkour warrior stats",
+						"properties": {
+							"pw_solo_total_medals_banked": {
+								"type": "integer",
+								"minimum": 0
+							}
+						}
 					}
 				}
 			},
@@ -59,21 +148,6 @@
 		"additionalProperties": false
 	},
 	"$defs": {
-		"islandgame": {
-			"type": "object",
-			"properties": {
-				"games": {
-					"type": "integer",
-					"description": "The number of times the player has played this game.",
-					"minimum": 0
-				},
-				"wins": {
-					"type": "integer",
-					"description": "The number of times the player has won this game.",
-					"minimum": 0
-				}
-			}
-		},
 		"pandorastats": {
 			"type": "object",
 			"properties": {

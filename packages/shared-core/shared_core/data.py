@@ -1,7 +1,22 @@
+from datetime import datetime
 import json
-from typing import Mapping, NotRequired, Optional, TextIO, TypedDict
+import math
+from typing import TYPE_CHECKING, ClassVar, Mapping, NotRequired, Optional, TextIO, TypedDict
+
+from pydantic import BaseModel
 
 from dataclasses import dataclass
+
+if TYPE_CHECKING:
+    from torch import Tensor
+
+
+def _rate(total: int | None, count: int | None) -> float:
+    """Ratio of a lifetime total to an opportunity count. Missing/short data is 0."""
+    if total is None or count is None or count == 0:
+        return 0.0
+
+    return total / count
 
 
 class ExtractsFile:
@@ -34,22 +49,128 @@ class ExtractsFile:
 
         return True
 
-class MccIslandGame(TypedDict):
-    games: NotRequired[int | None]
-    wins: NotRequired[int | None]
 
-def mcci_win_percentage(stat: MccIslandGame):
-    games = float(stat.get('games', 0))
-    wins = float(stat.get('wins', 0))
 
-    return wins / games if games != 0 else 0
+class MccIslandBattlebox(BaseModel):
+    FEATURES: ClassVar[int] = 3
 
-class MccIslandStats(TypedDict):
-    lastupdate: str
-    battlebox: NotRequired[MccIslandGame | None]
-    tgttos: NotRequired[MccIslandGame | None]
-    skybattle: NotRequired[MccIslandGame | None]
+    # Every field is optional because the API returns null for games a player
+    # has never touched, and older snapshots used different key names.
+    battle_box_total_score_earned: int | None = None
+    battle_box_rounds_played: int | None = None
+    battle_box_team_rounds_won: int | None = None
+    battle_box_wool_placed: int | None = None
+    battle_box_enemy_wool_broken: int | None = None
 
+    def to_tensor(self, tensor: "Tensor"):
+        rounds_played = self.battle_box_rounds_played
+        wool = (self.battle_box_wool_placed or 0) + (
+            self.battle_box_enemy_wool_broken or 0
+        )
+
+        tensor[0] = _rate(self.battle_box_total_score_earned, rounds_played)
+        tensor[1] = _rate(self.battle_box_team_rounds_won, rounds_played)
+        tensor[2] = _rate(wool, rounds_played)
+
+
+class MccIslandSkyBattle(BaseModel):
+    FEATURES: ClassVar[int] = 2
+
+    sky_battle_players_killed: int | None = None
+    sky_battle_games_played: int | None = None
+    sky_battle_total_score_earned: int | None = None
+
+    def to_tensor(self, tensor: "Tensor"):
+        games_played = self.sky_battle_games_played
+
+        tensor[0] = _rate(self.sky_battle_players_killed, games_played)
+        tensor[1] = _rate(self.sky_battle_total_score_earned, games_played)
+
+
+class MccIslandTgttos(BaseModel):
+    FEATURES: ClassVar[int] = 3
+
+    tgttos_top_three: int | None = None
+    tgttos_top_eight: int | None = None
+    tgttos_games_played: int | None = None
+    tgttos_total_score_earned: int | None = None
+
+    def to_tensor(self, tensor: "Tensor"):
+        games_played = self.tgttos_games_played
+
+        tensor[0] = _rate(self.tgttos_top_three, games_played)
+        tensor[1] = _rate(self.tgttos_top_eight, games_played)
+        tensor[2] = _rate(self.tgttos_total_score_earned, games_played)
+
+
+class MccIslandHoleInTheWall(BaseModel):
+    FEATURES: ClassVar[int] = 2
+
+    hole_in_the_wall_walls_dodged: int | None = None
+    hole_in_the_wall_games_played: int | None = None
+    hole_in_the_wall_top_three: int | None = None
+
+    def to_tensor(self, tensor: "Tensor"):
+        games_played = self.hole_in_the_wall_games_played
+
+        tensor[0] = _rate(self.hole_in_the_wall_walls_dodged, games_played)
+        tensor[1] = _rate(self.hole_in_the_wall_top_three, games_played)
+
+
+class MccIslandParkourWarrior(BaseModel):
+    FEATURES: ClassVar[int] = 1
+
+    pw_solo_total_medals_banked: int | None = None
+
+    def to_tensor(self, tensor: "Tensor"):
+        if self.pw_solo_total_medals_banked is not None:
+            tensor[0] = math.log1p(self.pw_solo_total_medals_banked)
+
+
+class MccIslandStats(BaseModel):
+    FEATURES: ClassVar[int] = (
+        1
+        + MccIslandBattlebox.FEATURES
+        + MccIslandSkyBattle.FEATURES
+        + MccIslandTgttos.FEATURES
+        + MccIslandHoleInTheWall.FEATURES
+        + MccIslandParkourWarrior.FEATURES
+    )
+
+    lastupdate: datetime
+    trophies_skill: int | None = None
+    battlebox: Optional[MccIslandBattlebox] = None
+    skybattle: Optional[MccIslandSkyBattle] = None
+    tgttos: Optional[MccIslandTgttos] = None
+    holeinthewall: Optional[MccIslandHoleInTheWall] = None
+    parkourwarrior: Optional[MccIslandParkourWarrior] = None
+
+    def to_tensor(self, tensor: "Tensor"):
+        """Writes the MCCI feature block into a view of length FEATURES.
+
+        Offsets are fixed so a player missing one game still leaves that game's
+        slots at zero rather than shifting later games around.
+        """
+        offset = 0
+        tensor[offset] = (
+            math.log1p(self.trophies_skill) if self.trophies_skill is not None else 0
+        )
+
+        offset += 1
+
+        for game, stats in (
+            (MccIslandBattlebox, self.battlebox),
+            (MccIslandSkyBattle, self.skybattle),
+            (MccIslandTgttos, self.tgttos),
+            (MccIslandHoleInTheWall, self.holeinthewall),
+            (MccIslandParkourWarrior, self.parkourwarrior),
+        ):
+            if stats is not None:
+                stats.to_tensor(tensor[offset:offset + game.FEATURES])
+            else:
+                tensor[offset:offset + game.FEATURES] = 0
+
+            offset += game.FEATURES
 
 
 @dataclass

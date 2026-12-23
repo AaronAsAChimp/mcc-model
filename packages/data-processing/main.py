@@ -1,17 +1,18 @@
 #!/usr/bin/env python
 import asyncio
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, UTC
 from enum import StrEnum, auto
 import os
 import time
 from typing import Optional, TextIO
 from playwright.async_api import Page, async_playwright
 from dataclasses import dataclass, asdict
+from pydantic import BaseModel
 from shared_core.data import PlayerDataFile
 import logging
 import json
 
-from tour.mcci import populate_mcc_island_data
+from tour.mcci import fetch_statistics_catalog, populate_mcc_island_data
 from tour.mcc import populate_player_igns, populate_player_uuids
 from tour.pandoras_box import pandora_load
 
@@ -36,6 +37,9 @@ IGNORED_PAGES = set(
 def json_serial(obj):
     """JSON serializer for objects not serializable by default json code"""
 
+    if isinstance(obj, BaseModel):
+        # MCC Island stats are validated models in memory but plain stat objects on disk.
+        return obj.model_dump(mode="json", exclude_none=True)
     if isinstance(obj, (datetime, date)):
         return obj.isoformat()
     raise TypeError("Type %s not serializable" % type(obj))
@@ -738,18 +742,36 @@ def gather_player_data():
 
     async def _get_data():
         # UUIDs are looked up by IGN so populate those first.
-        # await populate_player_igns(player_mapping)
+        await populate_player_igns(player_mapping)
 
         await asyncio.gather(
-            # populate_player_uuids(player_mapping),
-            # populate_mcc_island_data(player_mapping),
-            pandora_load(player_mapping),
+            populate_player_uuids(player_mapping),
+            populate_mcc_island_data(player_mapping),
+            # pandora_load(player_mapping),
         )
 
     asyncio.run(_get_data())
 
     with open("data/players.json", 'w') as player_file:
-        json.dump(player_mapping, player_file, indent='\t', sort_keys=True)
+        json.dump(player_mapping, player_file, indent='\t', sort_keys=True, default=json_serial)
+
+def gather_statistics_catalog():
+    # The catalog is a one-shot reference dump, not per-player data, so it gets
+    # its own file rather than living inside players.json.
+    catalog = asyncio.run(fetch_statistics_catalog())
+
+    with open("data/mcc-island-statistics.json", 'w') as catalog_file:
+        json.dump(
+            {
+                "lastupdate": datetime.now(UTC).isoformat(),
+                "statistics": catalog,
+            },
+            catalog_file,
+            indent='\t',
+            sort_keys=True,
+        )
+
+    print(f"Wrote {len(catalog)} statistics to data/mcc-island-statistics.json")
 
 if __name__ == "__main__":
     from argparse import ArgumentParser
@@ -762,6 +784,9 @@ if __name__ == "__main__":
 
     run_parser = subparser.add_parser('players')
     run_parser.set_defaults(func=gather_player_data)
+
+    catalog_parser = subparser.add_parser('statistics-catalog')
+    catalog_parser.set_defaults(func=gather_statistics_catalog)
 
     args = parser.parse_args()
     args.func()
