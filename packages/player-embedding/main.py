@@ -682,8 +682,8 @@ def run():
                 "railroadrush",
                 "acerace",
                 "sandsoftime",
-                "rocketspleefrush",
-                "gridrunners"
+                # "rocketspleefrush",
+                # "gridrunners"
             ],
 
             "teams": {
